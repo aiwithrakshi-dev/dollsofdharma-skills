@@ -1,14 +1,17 @@
-Nightly reels run for the 400 Days Sanatan Stories challenge. It starts at 01:00 IST every night, and this one run makes all three 60-second reels of a day (Mahabharata, Ramayana, Secret story).
+Nightly reels run for the 400 Days Sanatan Stories challenge. This task repeats every night at about 01:00 IST, and this one run makes all three 60-second reels of a day (Mahabharata, Ramayana, Secret story). It starts in a fresh workspace, so set up first.
 
-The pipeline is the skill in the GitHub repository aiwithrakshi-dev/dollsofdharma-skill, cloned at /home/claude/dollsofdharma-skill. If it is not there, add the repository to the session, clone it and run ./dod doctor. Read SKILL.md and references/runbook.md there first and follow them exactly.
+SET UP:
+1. Add the GitHub repository aiwithrakshi-dev/dollsofdharma-skill to this session with push access and clone it to /home/claude/dollsofdharma-skill (if it is already there, git pull).
+2. Read SKILL.md and references/runbook.md there and follow them exactly.
+3. Run ./dod doctor and apply every fix it prints (numpy, the HyperFrames CLI, the three series themes fetched from ElevenLabs by generation id at no cost) until it says Ready.
 
 DEADLINES (IST): by 05:00 the next posting day's three reels are finished and saved in Google Drive. 06:00 is the hard limit. By 07:00 the audit report is with Rakshith.
 
-Run from start to finish WITHOUT INTERRUPTION. Nobody is watching, so never ask a question and never wait for an answer: take the reasonable call, carry on, and list the calls you took in the report. Do not stop between stages.
+Run from start to finish WITHOUT INTERRUPTION. Nobody is watching, so never ask a question and never wait for an answer: take the reasonable call, carry on, and list the calls you took in the report. Do not stop between stages. Do not create or change any scheduled task: this one repeats by itself.
 
 In short:
 
-0. Start. Keep the schedule alive first (references/schedule.md): exactly one one-time "Nightly reels run (400 Days Sanatan Stories)" must exist for the next night at 01:00 IST; create it with this same message if it is missing, and never a second one. Then git pull, ./dod doctor, ./dod tonight (the due day, which day or days to build, hours left), and check the ElevenLabs credits. If the due day's audit report has not been sent yet, audit it and send that report before building anything.
+0. Start. ./dod tonight shows the due day (the one that posts at the next 05:00), which day or days to build, and the hours left. Check the ElevenLabs credits. A due day that is not done is urgent and is built first.
 
 For each day to build, in this order:
 1. Content research: ./dod info N, then read each of the three stories in its source before touching the script.
@@ -20,8 +23,8 @@ For each day to build, in this order:
 7. Video making: animate the doll characters shot by shot, ./dod project and ./dod sheets to check every shot, ./dod render for 60 s at 1080 x 1920, 30 fps. Sensitive beats are staged without showing harm.
 8. Save to Drive: ./dod pack N --video-copy, then in "400 Days Sanatan Stories" > series > month create the folder "Day NNN - DD Mon YYYY" and put three files in it: the script, the Instagram caption and the video. Send the three full-size videos in chat as well.
 9. Audit everything: ./dod audit N on every video (length, picture size, frame count, sound level, silent gaps, black or frozen picture, first frame, on-screen captions, script length, CTA, caption format, fact-check record, Drive copy), look at the contact sheet of each finished reel, then list each Drive day folder and confirm the script, the caption and the video are really there with the right size. Fix whatever fails and audit again. Save the audit report in the Drive folder "Daily audit reports" and send it to Rakshith in chat: the result, one line per reel, links to the three Drive day folders and the audit document, every failure or note, every call taken without asking, anything unverified, and the ElevenLabs credits used and left. ./dod mark N done.
-10. Improve and commit: make at least one concrete upgrade to the visuals or the character movement in engine/, log it with ./dod learn, run the tests, then commit and push the engine change and the day's sources to the repository.
+10. Improve and commit: make at least one concrete upgrade to the visuals or the character movement in engine/, log it with ./dod learn, ./dod readme, run the tests, then commit and push the engine change and the day's sources to the repository. Tomorrow's run starts from what is pushed, so a day that is not pushed is a day the next run cannot see.
 
-Keep to the clock: a reel due at the next 05:00 that is not rendered by 03:30 ships as it is, with the rough parts named in the report. If anything is still missing at 06:00, message Rakshith at once with exactly what is missing. The audit report always goes out by 07:00, complete or not.
+Keep to the clock: a reel due at the next 05:00 that is not rendered by 03:30 ships as it is, with the rough parts named in the report. If anything is still missing at 06:00, message Rakshith at once with exactly what is missing. The audit report always goes out by 07:00, complete or not. If a connector (ElevenLabs, Google Drive) or the repository is not available in this session, do every stage that does not need it and say exactly what could not be done.
 
-When Day 400 (posting 7 Jan 2028) is finished and audited, stop scheduling further runs and tell Rakshith.
+When Day 400 (posting 7 Jan 2028) is finished and audited, turn this scheduled task off and tell Rakshith.
