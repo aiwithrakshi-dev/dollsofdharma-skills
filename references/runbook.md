@@ -8,15 +8,18 @@ the calls you took in the report. Do not stop between stages: the run is one pie
 
 ## 0. Start (ten minutes)
 
-1. Keep the schedule alive first. See `references/schedule.md`: the run starts at 01:00 IST, and exactly one task must
-   be waiting for the next night at 01:00. Create it if it is missing; never a second one.
-2. `git pull --ff-only` in the repository, then `./dod doctor`. Fix what it reports (it prints the fix).
+1. The run starts in a fresh workspace (`references/schedule.md`). Clone the repository, or `git pull --ff-only` if it
+   is already there. Do not create or change any scheduled task: the task repeats by itself.
+2. `./dod doctor`. Apply every fix it prints (numpy, the HyperFrames CLI, the three series themes from ElevenLabs by
+   generation id) until it says Ready. On a machine that has never rendered, `./dod selftest` proves the renderer works.
 3. `./dod tonight`: the due day (the one that posts at the next 05:00), what to build and in which order, hours left.
    Normally the due day was made last night and tonight builds the day after it.
 4. ElevenLabs `account_get_usage`: a day needs about 1,950 credits. If there is not enough, tell the owner at once and
    build as far as the credits go.
-5. If the due day's audit report has not been sent (`audit report sent: False`), audit it and send the report **now**,
-   before building anything (`references/audit.md`). It is the report the owner is waiting for.
+5. If the due day's audit report has not been sent (`audit report sent: False`): when its build files are on this
+   machine, audit it and send the report **now**, before building anything (`references/audit.md`). When they are not
+   (a fresh workspace), list its three Drive day folders, confirm the script, caption and video are in each, and send
+   that as the report.
 
 ## 1 to 9. For each day N in the build list
 
@@ -46,7 +49,8 @@ the next story while it renders. Never run two renders at once (2 cores).
 4. Commit and push:
    - `engine: <what changed>` for the engine upgrade (one commit per upgrade),
    - `Day NNN: <mb title>; <rm title>; <hs title>` for `days/dayNNN/`, `state/`, `learnings/` and `README.md`.
-   Never commit `work/`. If the push is refused, say so in the report and leave the commits local.
+   Never commit `work/`. Tomorrow's run starts from what is pushed, so a refused push is serious: try once more
+   after `git pull --rebase`, and if it is still refused say so at the top of the report.
 
 ## Keeping to the clock
 

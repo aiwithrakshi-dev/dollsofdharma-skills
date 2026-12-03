@@ -1,6 +1,7 @@
 """dod: one command for every stage of a day's three reels.
 
   dod doctor                      can this machine run the pipeline?
+  dod selftest [--no-render]      build and render a 10 s piece of Day 1 with silent audio (no credits)
   dod tonight                     the due day, what to build tonight, hours left
   dod status                      which days are done
   dod info N                      calendar rows and Drive folders of day N
@@ -29,6 +30,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="dod", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor")
+    p = sub.add_parser("selftest"); p.add_argument("--no-render", action="store_true")
     sub.add_parser("tonight")
     sub.add_parser("status")
     sub.add_parser("readme")
@@ -51,6 +53,8 @@ def main(argv=None):
 
     if a.cmd == "doctor":
         return 0 if tools.doctor() else 1
+    if a.cmd == "selftest":
+        return 0 if tools.selftest(render=not a.no_render) else 1
     if a.cmd == "tonight":
         plan.tonight()
     elif a.cmd == "status":

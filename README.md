@@ -200,7 +200,7 @@ The deadlines are fixed. The times between them are the plan, not a measurement.
 
 | Time (IST) | What happens |
 |:---:|---|
-| **01:00** | The one scheduled run starts: schedules the next night, `dod doctor`, `dod tonight`, credit check |
+| **01:00** | The one daily scheduled run starts in a fresh workspace: clones this repository, `dod doctor`, `dod tonight`, credit check |
 | 01:10 | This morning's reels (made last night) are audited and the report is sent if it has not gone yet |
 | 01:15 | Research, fact check and scripts for the day being built; three narrations; three mixes |
 | 02:15 | Sets and animation; contact sheets; renders one after another (about 20 minutes a reel) |
@@ -310,6 +310,7 @@ is time; what cannot be fixed is reported as it is. Example: [`days/day001/audit
 | Command | Does |
 |---|---|
 | `./dod doctor` | checks that this machine can run everything, and prints the fix for what is missing |
+| `./dod selftest` | builds and renders a 10-second piece of Day 1 with silent audio: proves the renderer, costs nothing |
 | `./dod tonight` | the due day, what to build tonight, hours left to each deadline |
 | `./dod status` | which days are done |
 | `./dod info N` | calendar rows and Drive folders of day N |
@@ -337,6 +338,7 @@ Codes: `mb` Mahabharata, `rm` Ramayana, `hs` Secret story.
 git clone https://github.com/aiwithrakshi-dev/dollsofdharma-skill
 cd dollsofdharma-skill
 ./dod doctor
+./dod selftest
 ./dod tonight
 python3 -m unittest discover -s tests
 ```

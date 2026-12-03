@@ -178,3 +178,81 @@ def readme():
         f.write_text(new, encoding="utf-8")
     print("README progress section is up to date")
     return True
+
+
+SELFTEST_BEATS = [[0.25, 5.31], [7.34, 9.46], [11.74, 17.74], [20.27, 24.02], [26.79, 31.48], [34.5, 37.19], [40.45, 44.71], [48.22, 50.18], [53.94, 58.4]]
+
+
+def selftest(render=True):
+    """Prove that this machine can build and render, without narration or credits: Day 1 Mahabharata with silent audio.
+
+    Builds the project, takes a contact sheet at two moments and renders one 10 s piece in <work>/_selftest, then
+    writes state/selftest.json. Run it on a new machine, and after any change to the renderer set-up."""
+    import os
+    import subprocess
+    import sys
+    import time
+
+    t_all = time.time()
+    work = core.WORK / "_selftest"
+    aud = work / "day001" / "audio"
+    aud.mkdir(parents=True, exist_ok=True)
+    steps = []
+
+    def step(name, fn):
+        t0 = time.time()
+        try:
+            detail = fn() or "ok"
+            ok = True
+        except BaseException as e:  # SystemExit from the tools counts as a failure here
+            ok, detail = False, f"{type(e).__name__}: {str(e)[:300]}"
+        steps.append(dict(step=name, ok=ok, seconds=round(time.time() - t0, 1), detail=str(detail)[:300]))
+        print(f"{'OK  ' if ok else 'FAIL'} {name} ({steps[-1]['seconds']} s): {steps[-1]['detail']}", flush=True)
+        return ok
+
+    def silent_audio():
+        for f in ("mb_mix.wav", "mb_narration.wav", "mb_score.wav"):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "60", "-c:a", "pcm_s16le", str(aud / f)], check=True)
+        core.write_json(aud / "mb_mixinfo.json", {"take": 0, "placed": SELFTEST_BEATS, "points": [[0.0, 0.25], [60.0, 0.25]]})
+        return "silent 60 s audio and Day 1 beats written"
+
+    env = dict(os.environ, DOD_WORK=str(work))
+    dod = [sys.executable, str(core.REPO / "scripts" / "dod.py")]
+
+    def sub(*args, timeout=900):
+        r = subprocess.run(dod + list(args), env=env, capture_output=True, text=True, timeout=timeout)
+        if r.returncode != 0:
+            raise RuntimeError((r.stdout + r.stderr).strip()[-300:])
+        return (r.stdout.strip().splitlines() or ["ok"])[-1]
+
+    def sheet():
+        sub("sheets", "1", "mb", "8,22", "--cols", "2", "--width", "270")
+        f = work / "day001" / "audit" / "mb_shots" / "sheet.jpg"
+        if not f.exists() or f.stat().st_size < 5000:
+            raise RuntimeError("no contact sheet")
+        return f"{f} ({f.stat().st_size} bytes)"
+
+    def piece():
+        seg = work / "day001" / "out" / "mb" / "seg_20.mp4"
+        if seg.exists():
+            seg.unlink()
+        subprocess.run(dod + ["render", "1", "mb", "--segs", "20", "--force"], env=env, capture_output=True, text=True, timeout=1500)
+        if not seg.exists():
+            raise RuntimeError("the 10 s piece was not rendered")
+        v, _, _ = hf.probe(seg)
+        if not (v.get("width") == 1080 and v.get("height") == 1920 and str(v.get("nb_frames")) == "300"):
+            raise RuntimeError(f"wrong format: {v.get('width')}x{v.get('height')} {v.get('nb_frames')} frames")
+        return f"1080x1920, 300 frames, {seg.stat().st_size / 1e6:.1f} MB"
+
+    ok = step("doctor", lambda: "ready" if doctor() else (_ for _ in ()).throw(RuntimeError("doctor reports problems")))
+    ok = step("lint Day 1", lambda: sub("lint", "1")) and ok
+    ok = step("silent audio", silent_audio) and ok
+    ok = step("project", lambda: sub("project", "1", "mb", "--audio")) and ok
+    ok = step("contact sheet (Chrome, WebGL)", sheet) and ok
+    if render:
+        ok = step("render one 10 s piece (HyperFrames)", piece) and ok
+    result = dict(ok=bool(ok), at=core.now_ist().isoformat(timespec="seconds"), host=os.uname().nodename, repo=str(core.REPO),
+                  hyperframes=" ".join(hf.hf_cmd()), chrome=hf.chrome(), seconds=round(time.time() - t_all, 1), steps=steps)
+    core.write_json(core.STATE / "selftest.json", result)
+    print(f"\nSELFTEST {'PASSED' if ok else 'FAILED'} in {result['seconds']} s -> state/selftest.json")
+    return bool(ok)

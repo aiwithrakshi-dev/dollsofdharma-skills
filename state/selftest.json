@@ -1,0 +1,41 @@
+{
+ "ok": true,
+ "at": "2026-12-03T23:08:59+05:30",
+ "host": "vm",
+ "repo": "/home/claude/dollsofdharma-skill",
+ "hyperframes": "node /home/claude/vendor/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs",
+ "chrome": "/usr/bin/google-chrome",
+ "seconds": 10.4,
+ "steps": [
+  {
+   "step": "doctor",
+   "ok": true,
+   "seconds": 0.8,
+   "detail": "ready"
+  },
+  {
+   "step": "lint Day 1",
+   "ok": true,
+   "seconds": 0.2,
+   "detail": "lint: clean"
+  },
+  {
+   "step": "silent audio",
+   "ok": true,
+   "seconds": 0.5,
+   "detail": "silent 60 s audio and Day 1 beats written"
+  },
+  {
+   "step": "project",
+   "ok": true,
+   "seconds": 1.0,
+   "detail": "11 captions: t0@0.0-5.8 t1@7.4-10.0 t2@11.8-15.6 t3@15.8-18.3 t4@20.4-24.6 t5@26.9-29.3 t6@29.5-32.0 t7@34.6-37.7 t8@40.5-45.3 t9@48.7-52.1 t10@53.8-60.0"
+  },
+  {
+   "step": "contact sheet (Chrome, WebGL)",
+   "ok": true,
+   "seconds": 7.9,
+   "detail": "/home/claude/work/_selftest/day001/audit/mb_shots/sheet.jpg (47321 bytes)"
+  }
+ ]
+}

@@ -14,6 +14,7 @@ in headless Chrome); ffmpeg does audio and video. Start any session with:
 
 ```
 ./dod doctor     # can this machine run it? prints the fix for anything missing
+./dod selftest   # on a new machine: build and render a 10 s piece of Day 1 with silent audio (no credits)
 ./dod tonight    # the due day, what to build, hours left to the deadlines
 ```
 
@@ -21,6 +22,7 @@ in headless Chrome); ffmpeg does audio and video. Start any session with:
 
 1. **Deadlines (IST):** files in Drive by 05:00, hard limit 06:00, audit report with the user by 07:00.
 2. **Unattended runs never ask a question** and never stop between stages. Take the reasonable call and list it in the report.
+   Every night starts in a fresh workspace: what is not pushed to this repository or saved in Drive is gone by morning.
 3. **One day in hand:** the reels that post tomorrow were made last night; tonight builds the day after. `dod tonight` decides.
 4. **Facts first:** read the story in its source before scripting; never state tradition as scripture. See `references/research-and-script.md`.
 5. **No harm on screen:** deaths, drownings and violence are staged by cutting away, light, silhouette or reaction.
