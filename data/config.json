@@ -1,0 +1,85 @@
+{
+ "start": "2026-12-04",
+ "days": 400,
+ "timezone": "Asia/Kolkata",
+ "deadlines": {
+  "drive": "05:00",
+  "hard_limit": "06:00",
+  "audit_report": "07:00",
+  "ship_rough_after": "03:30"
+ },
+ "handle": "@theeternalminute",
+ "handle_confirmed": false,
+ "voice": {
+  "name": "rakshith",
+  "provider": "elevenlabs",
+  "model": "eleven_v4",
+  "takes": 1,
+  "note": "The cloned voice id is not kept in this public repository. Find it with creative_list_voices (name 'rakshith') or read it from the scheduled task text."
+ },
+ "series": {
+  "mb": {
+   "drive": "Mahabharata",
+   "screen": "MAHABHARATA",
+   "file": "Mahabharata",
+   "tag": "mahabharata",
+   "bg": "#0b1230",
+   "theme_generation_id": "0GkYnbojgx9KxbNhJNah"
+  },
+  "rm": {
+   "drive": "Ramayana",
+   "screen": "RAMAYANA",
+   "file": "Ramayana",
+   "tag": "ramayana",
+   "bg": "#f2c98a",
+   "theme_generation_id": "2KDUQZaM8XipZ6ct1L7p"
+  },
+  "hs": {
+   "drive": "Secret Stories",
+   "screen": "HIDDEN STORIES",
+   "file": "Hidden story",
+   "tag": "hiddenstories",
+   "bg": "#0a0a14",
+   "theme_generation_id": "9D6qzxkUlDgK528r8pJF"
+  }
+ },
+ "themes": {
+  "flow_id": "PpQyq3UShj8WnoOMICOJ",
+  "model": "eleven_music_v2_5",
+  "params": {
+   "duration_seconds": 60,
+   "lyrics_type": "instrumental",
+   "instrumental": true
+  },
+  "note": "Theme mp3 files are not committed. If engine/themes/<code>.mp3 is missing, creative_get_generations on the generation id gives a download link (no credits)."
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seconds": 60,
+  "segment_seconds": 10
+ },
+ "audio": {
+  "mix_lufs": -14.3,
+  "voice_start": 0.25,
+  "voice_end": 58.4,
+  "music_low": 0.25,
+  "music_high": 0.8
+ },
+ "drive_copy": {
+  "max_bytes": 7300000,
+  "video_kbps": [
+   840,
+   780,
+   700
+  ],
+  "audio_kbps": 112,
+  "preset": "slower",
+  "tune": "animation",
+  "note": "The Drive connector carries about 7.5 MB of file per call: 7.27 MB was accepted and 9.3 MB refused on 3 Dec 2026."
+ },
+ "hyperframes": {
+  "version": "0.10.10"
+ }
+}

@@ -1,0 +1,132 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      --ink: #fff4dc;
+      --accent: #ffc83a;
+      --outline: #2a0d16;
+    }
+    /* Every word sits inside the area Reels, Shorts and TikTok leave clear. */
+    .line {
+      position: absolute;
+      left: 120px;
+      top: 304px;
+      width: 768px;
+      z-index: 3;
+      text-align: center;
+      font-family: "League Gothic", "Oswald", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+    /* For shots where the sky band is busy. */
+    .line.low {
+      top: 436px;
+    }
+    /* The two big title cards sit a little lower, clear of the top edge. */
+    .line.title {
+      top: 344px;
+    }
+    .row {
+      display: block;
+      line-height: 1.02;
+      white-space: nowrap;
+    }
+    .w {
+      display: inline-block;
+      font-size: 112px;
+      letter-spacing: 0.012em;
+      color: var(--ink);
+      -webkit-text-stroke: 9px var(--outline);
+      paint-order: stroke fill;
+      text-shadow: 0 7px 0 var(--outline);
+      padding: 0 8px 10px;
+    }
+    .w.acc {
+      color: var(--accent);
+    }
+    .w.big {
+      font-size: 268px;
+      letter-spacing: 0.006em;
+      -webkit-text-stroke-width: 12px;
+      text-shadow: 0 10px 0 var(--outline);
+      line-height: 0.92;
+    }
+    .w.small {
+      font-size: 74px;
+      letter-spacing: 0.05em;
+      -webkit-text-stroke-width: 7px;
+      text-shadow: 0 5px 0 var(--outline);
+    }
+    .w.mid {
+      font-size: 150px;
+    }
+    .w.tag {
+      font-size: 46px;
+      letter-spacing: 0.14em;
+      -webkit-text-stroke-width: 5px;
+      text-shadow: 0 4px 0 var(--outline);
+      padding-bottom: 14px;
+    }
+    .w.follow {
+      font-size: 62px;
+      letter-spacing: 0.06em;
+      color: var(--outline);
+      background: var(--accent);
+      -webkit-text-stroke-width: 0;
+      text-shadow: none;
+      border-radius: 14px;
+      padding: 10px 26px 8px;
+      margin-top: 22px;
+    }
+    .row.mask {
+      overflow: hidden;
+      padding-top: 6px;
+    }
+  </style>
+  <!-- The story, one line at a time. Each line is a clip; each row of copy is a variable. -->
+  <div
+    id="root"
+    data-composition-id="titles"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='__VARS__'
+  >
+__BLOCKS__
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    document.fonts.ready.then(() => {
+      // Copy set on the host (data-variable-values) replaces the defaults written above.
+      const vars = window.__hyperframes && window.__hyperframes.getVariables ? window.__hyperframes.getVariables() : {};
+      document.querySelectorAll("[data-composition-id='titles'] [data-var-text]").forEach((el) => {
+        const v = vars[el.getAttribute("data-var-text")];
+        if (typeof v === "string" && v.length) el.textContent = v;
+      });
+      // Shrink any row that is wider than the safe area, so edited copy still fits.
+      document.querySelectorAll(".w").forEach((el) => {
+        const w = el.getBoundingClientRect().width;
+        if (w > 760) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * 760) / w + "px";
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const rows = (id) => ["a", "b", "c", "d"].map((k) => "#" + id + k).filter((s) => document.querySelector(s));
+      // Three ways in, so no two neighbouring lines arrive alike.
+      const blurIn = (id, t) =>
+        rows(id).forEach((s, i) => tl.fromTo(s, { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, t + i * 0.1));
+      const rise = (id, t) =>
+        rows(id).forEach((s, i) => tl.fromTo(s, { yPercent: 115 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, t + i * 0.09));
+      const stamp = (id, t) =>
+        rows(id).forEach((s, i) => {
+          tl.set(s, { opacity: 0 }, 0);
+          tl.set(s, { opacity: 1 }, t + i * 0.12);
+          tl.fromTo(s, { scale: 1.45 }, { scale: 1, duration: 0.2, ease: "power4.out" }, t + i * 0.12);
+        });
+      const out = (id, tEnd) => tl.to(rows(id), { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, tEnd - 0.24);
+
+      const curtain = (id, t) => { const r = rows(id); tl.fromTo(r[0], { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out" }, t); if (r[1]) tl.fromTo(r[1], { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, t + 0.45); };
+      __CALLS__
+      window.__timelines["titles"] = tl;
+    });
+  </script>
+</template>

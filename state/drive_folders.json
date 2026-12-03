@@ -1,0 +1,292 @@
+{
+ "root": {
+  "title": "400 Days Sanatan Stories",
+  "id": "1i-mZJGhVqGFUz6rfaoX9abiwtZ1r8Zp5"
+ },
+ "start": "2026-12-04",
+ "series": {
+  "Mahabharata": {
+   "code": "mb",
+   "id": "1051LLYPBagCLbNCH96gZC9clVrM-_Twe",
+   "months": [
+    {
+     "name": "01 December 2026 (Days 001-028)",
+     "first": 1,
+     "last": 28,
+     "id": "1OrGGDbVn4duM4-DDIG_eJMGCkws2sAO1"
+    },
+    {
+     "name": "02 January 2027 (Days 029-059)",
+     "first": 29,
+     "last": 59,
+     "id": "1L6CU-RZxn0sMfvwIDGtZ4eX4wrcy5cfj"
+    },
+    {
+     "name": "03 February 2027 (Days 060-087)",
+     "first": 60,
+     "last": 87,
+     "id": "1agZOI2uUQfWKsu5H-Ds1N65Z4sXeLluh"
+    },
+    {
+     "name": "04 March 2027 (Days 088-118)",
+     "first": 88,
+     "last": 118,
+     "id": "1qdDrsxA8TW0A7u5zbLOEF6z6USwHtPbI"
+    },
+    {
+     "name": "05 April 2027 (Days 119-148)",
+     "first": 119,
+     "last": 148,
+     "id": "1XMT51ELZiwpbEgWU3SbidicbYdif5UOi"
+    },
+    {
+     "name": "06 May 2027 (Days 149-179)",
+     "first": 149,
+     "last": 179,
+     "id": "1dwredLGHGJvvZ_dHj8AkA5GnEb_vNhbs"
+    },
+    {
+     "name": "07 June 2027 (Days 180-209)",
+     "first": 180,
+     "last": 209,
+     "id": "1Bc5cXjnVgr1EYeKHiGUdsX_w1GAVIe2g"
+    },
+    {
+     "name": "08 July 2027 (Days 210-240)",
+     "first": 210,
+     "last": 240,
+     "id": "1w0bAmgzgLfacHrWTyKzXAD36wcfZs5eR"
+    },
+    {
+     "name": "09 August 2027 (Days 241-271)",
+     "first": 241,
+     "last": 271,
+     "id": "1-Ot8wxaIOp7mdVhM-nZ9b9JuOdysoizS"
+    },
+    {
+     "name": "10 September 2027 (Days 272-301)",
+     "first": 272,
+     "last": 301,
+     "id": "1h-rDosUXDDa5A1yt61CzXPeisoSDKDMZ"
+    },
+    {
+     "name": "11 October 2027 (Days 302-332)",
+     "first": 302,
+     "last": 332,
+     "id": "1x143KCP8hRcJ0CmiGSCcAg8q7DWQhs4J"
+    },
+    {
+     "name": "12 November 2027 (Days 333-362)",
+     "first": 333,
+     "last": 362,
+     "id": "1UAdafjihsZSgpuIxa4mSHjC2PDKsyQc6"
+    },
+    {
+     "name": "13 December 2027 (Days 363-393)",
+     "first": 363,
+     "last": 393,
+     "id": "1jHPwVjq-u3zqkjSMsM7DrxNeyrboWLZu"
+    },
+    {
+     "name": "14 January 2028 (Days 394-400)",
+     "first": 394,
+     "last": 400,
+     "id": "1ib-h1zBYBZtg806zyviBA_3ULhE5H5m8"
+    }
+   ],
+   "days": {
+    "1": "1RVc4FDD5IRVZdfzXZ7Q81pjCkZZ2ptrZ"
+   }
+  },
+  "Ramayana": {
+   "code": "rm",
+   "id": "1BnEzoWG5rOTtX17IM7GzUcDwtR8DVWW6",
+   "months": [
+    {
+     "name": "01 December 2026 (Days 001-028)",
+     "first": 1,
+     "last": 28,
+     "id": "1xgbAdP-1JMmU0QCNwYcsQjhf4ssdM-3N"
+    },
+    {
+     "name": "02 January 2027 (Days 029-059)",
+     "first": 29,
+     "last": 59,
+     "id": "1eM5vZpjN5rUyivSMR83e3UhP4VMekkg0"
+    },
+    {
+     "name": "03 February 2027 (Days 060-087)",
+     "first": 60,
+     "last": 87,
+     "id": "1-KC3_Lnv_vQ6W8oumvuAVTFTYF1pnG8-"
+    },
+    {
+     "name": "04 March 2027 (Days 088-118)",
+     "first": 88,
+     "last": 118,
+     "id": "134CSByt786mz2F0xFWRelSgYIVJN_8ZK"
+    },
+    {
+     "name": "05 April 2027 (Days 119-148)",
+     "first": 119,
+     "last": 148,
+     "id": "16sKDFYgZXvCa47M8r6IUG6zwek5L1HF9"
+    },
+    {
+     "name": "06 May 2027 (Days 149-179)",
+     "first": 149,
+     "last": 179,
+     "id": "1hm7KRrd-zUSyd_VgqDs6e6XZXPOO9zEd"
+    },
+    {
+     "name": "07 June 2027 (Days 180-209)",
+     "first": 180,
+     "last": 209,
+     "id": "19uYSIxqUv_IEWhUabar76xApo4M6rzF5"
+    },
+    {
+     "name": "08 July 2027 (Days 210-240)",
+     "first": 210,
+     "last": 240,
+     "id": "1n_wSG86ewrFS8vgsQ2ukxC7BN2Xf5rfM"
+    },
+    {
+     "name": "09 August 2027 (Days 241-271)",
+     "first": 241,
+     "last": 271,
+     "id": "1UDw6m30Iz1E3Yi5HrRhy_2wRR86hYAYA"
+    },
+    {
+     "name": "10 September 2027 (Days 272-301)",
+     "first": 272,
+     "last": 301,
+     "id": "1ilACDQxf7qRyFGPfQrLheXl5lLaFEtx7"
+    },
+    {
+     "name": "11 October 2027 (Days 302-332)",
+     "first": 302,
+     "last": 332,
+     "id": "1Y9ddFL_dmcvwVPXmcbTsHZSksmt4wrsG"
+    },
+    {
+     "name": "12 November 2027 (Days 333-362)",
+     "first": 333,
+     "last": 362,
+     "id": "1f_udmrGb3X_UZmoazF9ZganTz9_o7omG"
+    },
+    {
+     "name": "13 December 2027 (Days 363-393)",
+     "first": 363,
+     "last": 393,
+     "id": "1uxzM2H9Q-GJNbbISqDCFU_3XpkFzjaUa"
+    },
+    {
+     "name": "14 January 2028 (Days 394-400)",
+     "first": 394,
+     "last": 400,
+     "id": "1UPG1RRH_3Yhkrsaat6GNBRz-Lt78qvSV"
+    }
+   ],
+   "days": {
+    "1": "1X4hRk08JejbJrkcy2j2RmpNKp-vt2gho"
+   }
+  },
+  "Secret Stories": {
+   "code": "hs",
+   "id": "1JCsrJ5MFIpcXWGllItakpQydHUoZLjUE",
+   "months": [
+    {
+     "name": "01 December 2026 (Days 001-028)",
+     "first": 1,
+     "last": 28,
+     "id": "1GfcgRiV5OiTDJcbu18aJwo-tx5vRy9E4"
+    },
+    {
+     "name": "02 January 2027 (Days 029-059)",
+     "first": 29,
+     "last": 59,
+     "id": "178Ue3w7KwKi2jXmNjQ5fSmmcf96rHP7c"
+    },
+    {
+     "name": "03 February 2027 (Days 060-087)",
+     "first": 60,
+     "last": 87,
+     "id": "12uJN7M0K6QKrvCzkf9W_5gCOewvqFK0h"
+    },
+    {
+     "name": "04 March 2027 (Days 088-118)",
+     "first": 88,
+     "last": 118,
+     "id": "1kGKLiVcPzSXI7GTpxfS5Bd1PA9xt1EAZ"
+    },
+    {
+     "name": "05 April 2027 (Days 119-148)",
+     "first": 119,
+     "last": 148,
+     "id": "1zRr3Qu-ucDOijuCrQlyhOLrPMDf_BrGj"
+    },
+    {
+     "name": "06 May 2027 (Days 149-179)",
+     "first": 149,
+     "last": 179,
+     "id": "1VULbs4rMc2QidSmoMvcjR669gUkrCe1V"
+    },
+    {
+     "name": "07 June 2027 (Days 180-209)",
+     "first": 180,
+     "last": 209,
+     "id": "17HCzg59AdeFFncU8xb_-Ird_sHeWtApj"
+    },
+    {
+     "name": "08 July 2027 (Days 210-240)",
+     "first": 210,
+     "last": 240,
+     "id": "1dFFxvtKuPxlte1iyiWFvvJAxpFxkjQ8I"
+    },
+    {
+     "name": "09 August 2027 (Days 241-271)",
+     "first": 241,
+     "last": 271,
+     "id": "1pVW0TNBVs9BFVuqlkeqoJ5v1mqwfR4pN"
+    },
+    {
+     "name": "10 September 2027 (Days 272-301)",
+     "first": 272,
+     "last": 301,
+     "id": "1MMjpdkJTtUFB10NyUf2OtiBVJhUuGQj2"
+    },
+    {
+     "name": "11 October 2027 (Days 302-332)",
+     "first": 302,
+     "last": 332,
+     "id": "1er69lB-jm5Owa9y3qeZEI_MlgGBwOBNz"
+    },
+    {
+     "name": "12 November 2027 (Days 333-362)",
+     "first": 333,
+     "last": 362,
+     "id": "1Wf9eymJnX7A-MbX5Osi0H09zEm6DGnzS"
+    },
+    {
+     "name": "13 December 2027 (Days 363-393)",
+     "first": 363,
+     "last": 393,
+     "id": "1oMQHZAGkN1uA6UvhQio6VSCNBsxHnHaB"
+    },
+    {
+     "name": "14 January 2028 (Days 394-400)",
+     "first": 394,
+     "last": 400,
+     "id": "1yPgumjJsYNkXRkFEGgXAoeOvTNq5yGDO"
+    }
+   ],
+   "days": {
+    "1": "13w2WKAmz-ztbyUhZa6G-O3LaY_K8x2Lu"
+   }
+  }
+ },
+ "audit_reports": {
+  "title": "Daily audit reports",
+  "id": "1JHEBYHYx1AL5tlmTZNqRXwN_xdylKGRB"
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "day": 1,
+ "date": "2026-12-04",
+ "weekday": "Friday",
+ "made_at": "2026-12-03T21:37:38+05:30",
+ "verdict": "PASS with notes",
+ "fails": 0,
+ "warns": 3,
+ "films": {
+  "mb": {
+   "series": "Mahabharata",
+   "title": "Eight gods stole one cow",
+   "verdict": "PASS with notes",
+   "fails": 0,
+   "warns": 1,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 001 Mahabharata - Eight gods stole one cow.mp4, 63.3 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.5 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.2 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 89 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "9 of 9 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "11 captions over 9 of 9 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 27 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "117 spoken words (want 85 to 140), hook 16 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Tomorrow: Ganga drowns her seven sons. Follow so you don't miss it."
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "5 lines, 5 lowercase hashtags, 500 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Adi Parva (Sambhava), how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "WARN",
+     "detail": "no research file for this day (not re-checked online)"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.25 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.988 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "12 frames looked at: hook readable, captions clear, figures in frame. Minor: the caption at 41 s sits over a tree top and the top of Ganga's head."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "3 files: script 1, caption 1, video 1, video 7.25 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 001 - 04 Dec 2026",
+   "folder_id": "1RVc4FDD5IRVZdfzXZ7Q81pjCkZZ2ptrZ"
+  },
+  "rm": {
+   "series": "Ramayana",
+   "title": "The curse that became the first poem",
+   "verdict": "PASS with notes",
+   "fails": 0,
+   "warns": 1,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 001 Ramayana - The curse that became the first poem.mp4, 53.1 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.5 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.0 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 137 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "9 of 9 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "12 captions over 9 of 9 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 23 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "118 spoken words (want 85 to 140), hook 14 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Tomorrow: Is there a perfect man? Follow so you don't miss it."
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "5 lines, 5 lowercase hashtags, 507 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Bala Kanda, sarga 2, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "WARN",
+     "detail": "no research file for this day (not re-checked online)"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.27 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.990 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "12 frames looked at: hook readable, captions clear, figures in frame. Minor: the close-up of the fallen bird at 26 s is abstract."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "3 files: script 1, caption 1, video 1, video 7.27 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 001 - 04 Dec 2026",
+   "folder_id": "1X4hRk08JejbJrkcy2j2RmpNKp-vt2gho"
+  },
+  "hs": {
+   "series": "Secret Stories",
+   "title": "The boy who waited at Death's door",
+   "verdict": "PASS with notes",
+   "fails": 0,
+   "warns": 1,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 001 Hidden story - The boy who waited at the door of Death.mp4, 48.2 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.4 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.2 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 73 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "15 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 29 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "131 spoken words (want 85 to 140), hook 14 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Tomorrow: The boy who did not know his father's name. Follow so you don't miss i"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "5 lines, 5 lowercase hashtags, 531 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Katha Upanishad, chapter 1, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "WARN",
+     "detail": "no research file for this day (not re-checked online)"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.21 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.993 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "12 frames looked at: hook readable, captions clear, figures in frame. Minor: the caption at 41 s touches the tip of Yama's crown."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "3 files: script 1, caption 1, video 1, video 7.21 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 001 - 04 Dec 2026",
+   "folder_id": "13w2WKAmz-ztbyUhZa6G-O3LaY_K8x2Lu"
+  }
+ }
+}

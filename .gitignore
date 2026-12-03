@@ -1,0 +1,10 @@
+# build area: audio, HyperFrames projects, renders, Drive copies, audit sheets
+work
+work/
+# series themes are generated audio; fetch them again from the generation ids in data/config.json
+engine/themes/*.mp3
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+*.tmp

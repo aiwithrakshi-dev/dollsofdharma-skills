@@ -1,0 +1,329 @@
+T: Eight gods stole one cow
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: the eight Vasus are cursed by Vasishtha and born to Ganga.
+V: Eight gods stole one cow. One of them paid for it with a whole human life.
+O: 8 GODS, 1 STOLEN COW
+X: Eight glowing figures drag a white cow out of a hermitage at night; a sage's eyes snap open.
+B: The eight Vasus were gods of the sky. One day the wife of a Vasu wanted the sage Vasishtha's magic cow, so the eight stole it. Vasishtha cursed them all: you will be born on earth as men. They begged the river goddess Ganga to be their mother and to free them the moment they were born. She agreed. Seven would be freed at once. But the eighth, the one who led the theft, had to live a full life on earth. The world would know him as Bhishma.
+C: The Mahabharata begins with a theft in heaven. Eight Vasus steal Vasishtha's cow, are cursed to be born as men, and ask Ganga to be their mother.
+H: vasus ganga
+
+T: Ganga drowns her seven sons
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text. Shantanu's promise never to question her is the condition of the marriage.
+V: She drowned seven of her own babies, and the king was forbidden to ask why.
+O: SHE DROWNED 7 SONS
+X: Close on a queen's hands lowering a baby into a river at dusk; the king stands frozen behind her.
+B: King Shantanu fell in love with a woman on the riverbank. She would marry him on one condition: never question anything I do. He agreed. Their first son was born, and she carried him to the river and drowned him. Then the second. Then five more. Shantanu said nothing. At the eighth child he broke. Stop! Who are you? She turned. I am Ganga. Those seven were cursed gods, and I set them free. You have broken your promise, so I must go. And she left, taking the eighth child with her.
+C: King Shantanu marries Ganga and promises never to question her. She drowns seven newborn sons, the cursed Vasus, until he stops her at the eighth.
+H: ganga shantanu
+
+T: Bhishma's terrible vow
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text. The name Bhishma means "the one of the terrible vow".
+V: A prince gave up his throne and his future children so his father could marry again.
+O: THE VOW THAT SHOOK HEAVEN
+X: A young prince raises his right hand to the sky; flowers start falling around him like rain.
+B: Ganga returned the eighth child, grown and trained: Prince Devavrata, heir to Hastinapura. Years later his father Shantanu fell in love with Satyavati, a fisherman's daughter. Her father set a price: her son must be king, not Devavrata. Shantanu refused, and fell silent with grief. Devavrata went to the fisherman himself. I give up the throne. Not enough, said the fisherman. Your sons may claim it. Then I will never marry and never have a child. The gods rained flowers and cried Bhishma: the terrible vow. His father gave him one gift in return: he would die only when he chose.
+C: Devavrata gives up the throne of Hastinapura and vows lifelong celibacy so that his father Shantanu can marry Satyavati. From that day he is called Bhishma.
+H: bhishma hastinapura
+
+T: Bhishma carries off three princesses
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: the princesses of Kashi are won for Vichitravirya.
+V: The man who swore never to marry rode off with three brides.
+O: 3 BRIDES, 1 CHARIOT
+X: One chariot bursts out of a wedding hall with three princesses aboard; a hundred kings scramble for their weapons.
+B: Bhishma's young half-brother Vichitravirya was king, and he needed a queen. The king of Kashi was holding a ceremony for his three daughters to choose husbands: Amba, Ambika and Ambalika. Bhishma arrived alone. He announced: I am taking all three for my brother. Stop me if you can. Every king in the hall attacked him at once. He broke their bows, cut down their banners and drove on. Two sisters married the king. But the eldest, Amba, said something that changed Bhishma's fate: I had already chosen another man.
+C: Bhishma rides alone into the svayamvara at Kashi and wins Amba, Ambika and Ambalika for his brother Vichitravirya, defeating every king present.
+H: bhishma amba
+
+T: Amba's revenge
+S: Udyoga Parva (Ambopakhyana)
+F: 95
+N: In the text. Amba is reborn as Drupada's child Shikhandi, who faces Bhishma at Kurukshetra.
+V: She burned herself alive so she could come back and kill one man.
+O: SHE DIED TO KILL BHISHMA
+X: A woman walks calmly into a tall fire in a forest, eyes fixed on the camera.
+B: Bhishma let Amba go to the king she loved, Shalva. He rejected her: another man won you. She returned to Bhishma: then you marry me. He could not, because of his vow. With nowhere to go, Amba asked the warrior sage Parashurama to fight for her. He fought Bhishma for twenty-three days, and neither won. So Amba turned to Shiva with years of penance. He promised: in your next life you will cause Bhishma's death. She built a fire and stepped in. She was born again as Shikhandi, and she kept that appointment.
+C: Rejected by Shalva and refused by Bhishma, Amba wins a promise from Shiva, enters the fire, and is reborn as Shikhandi to bring about Bhishma's death.
+H: amba shikhandi
+
+T: A blind prince, a pale prince and a wise one
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: Vyasa fathers Dhritarashtra, Pandu and Vidura by the custom of niyoga.
+V: One prince was born blind because his mother closed her eyes.
+O: WHY THE KING WAS BLIND
+X: A queen squeezes her eyes shut in terror as a huge shadow with matted hair falls across her.
+B: King Vichitravirya died young with no children. The throne of Hastinapura was empty. Queen Satyavati called her first son, the sage Vyasa, to give the two widows heirs. Vyasa came straight from years of penance: wild hair, burning eyes. The first queen, Ambika, shut her eyes in fear. Her son Dhritarashtra was born blind. The second, Ambalika, turned white with fright. Her son Pandu was born pale. Asked to go again, the queen sent her maid, who was calm and unafraid. Her son was the wisest man of the age: Vidura.
+C: With the throne empty, the sage Vyasa fathers three sons: blind Dhritarashtra, pale Pandu and wise Vidura, born to a maid.
+H: vyasa dhritarashtra
+
+T: Gandhari ties the blindfold
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text she does it out of devotion. Reading it as a protest is a modern view.
+V: She learned her husband was blind, so she chose never to see again.
+O: SHE CHOSE DARKNESS
+X: A bride's hands fold a strip of silk and tie it over her own eyes; the wedding lamps blur out.
+B: Gandhari was a princess of Gandhara, famous for her devotion to Shiva and a boon of a hundred sons. Bhishma chose her for Dhritarashtra, the blind prince of Hastinapura. When she heard that the man she was to marry could not see, she took a cloth, folded it, and bound her own eyes. She would not enjoy what her husband could not. She wore that blindfold for the rest of her life. Her brother Shakuni brought her to Hastinapura himself. He would stay for a very long time.
+C: Gandhari, princess of Gandhara, blindfolds herself for life on learning that her husband Dhritarashtra is blind. Her brother Shakuni comes with her to Hastinapura.
+H: gandhari shakuni
+
+T: Kunti's secret son
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: Karna is born with armour and earrings and set afloat.
+V: A teenage princess tested a mantra, and the Sun god appeared at her door.
+O: THE SON SHE HID
+X: A basket with a glowing baby in golden armour drifts down a river at dawn.
+B: Young Kunti served the sage Durvasa so well that he gave her a mantra: call any god, and he will give you a son. She was curious. One morning she looked at the rising sun and spoke the words. Surya stood before her. She begged him to leave, but the mantra could not be undone. A boy was born wearing golden armour and earrings. Unmarried and terrified, Kunti laid him in a basket and gave him to the river. A charioteer and his wife found him. They named him Vasusena. The world would call him Karna.
+C: Kunti tests Durvasa's mantra, calls the Sun god Surya, and bears a son with golden armour and earrings. She sets the baby afloat, and a charioteer raises him: Karna.
+H: karna kunti
+
+T: The curse on King Pandu
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: the sage Kindama, in the form of a deer, curses Pandu.
+V: One arrow at a deer meant the king could never touch his wives again.
+O: ONE ARROW, ONE CURSE
+X: An arrow strikes a stag in a forest; as it falls, it changes into a dying sage.
+B: Pandu was king of Hastinapura and a great hunter. In the forest he saw two deer together and shot them. The stag fell, and spoke with a human voice. He was the sage Kindama, who had taken that form with his wife. You killed me in a moment of love, he said. So you will die the moment you approach your wife in love. Pandu gave up his throne that day. He went to live in the forest with his queens, Kunti and Madri. A king with two wives, and no way to have an heir.
+C: King Pandu shoots a deer that is really the sage Kindama, and is cursed to die if he ever approaches his wives in love. He gives up the throne and retires to the forest.
+H: pandu kindama
+
+T: Five sons from five gods
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text, including baby Bhima shattering a rock.
+V: The five Pandavas were not Pandu's sons. Each had a god for a father.
+O: 5 SONS, 5 GODS
+X: Five beams of light fall from the sky onto a forest hut, one after another.
+B: Pandu could never father a child. Then Kunti told him about her mantra. With his blessing she called Dharma, the god of justice, and Yudhishthira was born. She called Vayu, the wind, and bore Bhima. As a baby he fell from her lap onto a rock, and the rock broke. She called Indra, king of the gods, and Arjuna was born. Then she shared the mantra with Madri, who called the twin Ashvins and bore Nakula and Sahadeva. Five sons, five divine fathers. And in the palace, their aunt Gandhari was still waiting.
+C: Using Kunti's mantra, the Pandavas are born: Yudhishthira from Dharma, Bhima from Vayu, Arjuna from Indra, and the twins Nakula and Sahadeva from the Ashvins.
+H: pandavas kunti
+
+T: A hundred sons from a lump of flesh
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: Vyasa divides the lump into a hundred and one pieces kept in jars of ghee.
+V: The hundred Kauravas were grown in jars.
+O: 100 SONS IN 100 JARS
+X: A dark hall with a hundred and one clay jars in rows; one jar begins to crack.
+B: Gandhari carried her child for two years. Then news came: Kunti had given birth first. In despair Gandhari struck her own belly, and a hard lump of flesh came out. Vyasa had promised her a hundred sons. He had the lump sprinkled with cool water, and it split into a hundred and one pieces. Each was sealed in a jar of ghee. Two years later the first jar opened. Duryodhana was born, and jackals howled across the city. Vidura warned the king: give up this one child and save your family. Dhritarashtra could not.
+C: Gandhari's two-year pregnancy ends in a lump of flesh that Vyasa divides into a hundred and one jars. Duryodhana is born first, under terrible omens.
+H: kauravas duryodhana
+
+T: The death of Pandu
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text. Madri follows Pandu and leaves her twins with Kunti.
+V: For years the king kept away from his wives. One spring day he forgot.
+O: THE CURSE COMES TRUE
+X: A king reaches for his queen's hand among spring blossoms; the petals stop in mid-air.
+B: The curse said Pandu would die if he approached a wife in love. For years he lived carefully in the forest with Kunti, Madri and the five boys. Then came a spring day. The trees were in flower, and Pandu was walking alone with Madri. He forgot the curse. She tried to stop him. He died in her arms. Madri blamed herself. She asked Kunti to raise her twins as her own, and she followed Pandu onto the pyre. Kunti walked back to Hastinapura with five fatherless boys, into a palace that did not want them.
+C: King Pandu forgets Kindama's curse and dies in Madri's arms. Madri follows him in death, and Kunti returns to Hastinapura with the five Pandavas.
+H: pandu kunti
+
+T: Bhima is poisoned
+S: Adi Parva (Sambhava)
+F: 85
+N: The poisoning is in every version. The Naga-world drink that gives Bhima his strength is in the popular text; the critical edition sets it aside.
+V: Duryodhana's first murder attempt was against a child, with poisoned sweets.
+O: POISONED AND DROWNED
+X: A sleeping boy, tied with vines, is rolled off a riverbank into dark water.
+B: Young Bhima was too strong. He beat the Kaurava boys at every game. Duryodhana decided to kill him. At a riverside picnic he fed Bhima sweets mixed with poison. When Bhima collapsed, Duryodhana tied him with vines and threw him into the Ganga. Bhima sank. In the popular telling, he sank all the way to the world of the Nagas. Their snakes bit him, and the venom destroyed the poison. The Naga king let him drink a potion of strength. Bhima walked home days later, stronger than before. And he knew who had done it.
+C: Duryodhana feeds young Bhima poisoned sweets and throws him into the Ganga. In the popular telling, the Nagas cure him and give him the strength of ten thousand elephants.
+H: bhima duryodhana
+
+T: The stranger and the ball in the well
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: Drona lifts the ball with blades of grass.
+V: A poor stranger pulled a ball out of a deep well using only blades of grass.
+O: GRASS BLADES AS ARROWS
+X: A blade of grass flies down a well and sticks into a ball; a second blade sticks into the first.
+B: The princes of Hastinapura were playing when their ball fell into a dry well. They stood around it, helpless. A thin, dark man was watching. Shame on your training, he said. He picked a handful of grass and spoke a mantra. He threw one blade, and it pierced the ball. The next pierced the first, and the next, until he had a chain, and he pulled the ball out. The boys ran to tell their grandfather. Bhishma knew at once who it was. He made the stranger their teacher. His name was Drona.
+C: Drona arrives in Hastinapura and retrieves the princes' ball from a well with a chain of grass blades. Bhishma appoints him teacher of the Kauravas and Pandavas.
+H: drona hastinapura
+
+T: Drona and Drupada: a broken friendship
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text, including the flour-and-water "milk" given to Ashwatthama.
+V: A king told his childhood friend: a beggar cannot be friends with a king.
+O: FRIENDS BECOME ENEMIES
+X: A ragged man stands before a golden throne; the king on it waves him away without looking.
+B: As boys, Drona and Prince Drupada studied together. Drupada promised: when I am king, half of what I have is yours. Years passed. Drona was so poor that his son Ashwatthama cried for milk, and other children gave him flour mixed with water. He danced with joy, thinking he had tasted milk. Drona went to Drupada, now king of Panchala, and greeted him as a friend. Drupada laughed. Friendship is for equals. Drona walked out without a word. He would come back with an army of students.
+C: Drona, too poor to give his son Ashwatthama milk, asks his childhood friend King Drupada for help and is humiliated. He leaves, planning his revenge.
+H: drona drupada
+
+T: I see only the bird
+S: Adi Parva (Sambhava)
+F: 90
+N: In the text Arjuna says he sees only the bird's head. "Only the eye" is the popular wording.
+V: Drona asked one question, and every prince except one got it wrong.
+O: WHAT DO YOU SEE?
+X: Extreme close-up of an archer's eye; reflected in it, a small wooden bird on a branch.
+B: Drona set a wooden bird high in a tree. Aim at it, he told his students, and wait. He called Yudhishthira first. What do you see? The tree, the bird, my brothers, and you. Step back, said Drona. He asked each prince, and each gave the same kind of answer. Then Arjuna. Do you see the tree? No. Your brothers? No. Then what? Only the head of the bird. Shoot. The arrow took the bird's head clean off. Drona embraced him. That day he promised to make Arjuna the greatest archer alive.
+C: Drona tests his students with a wooden bird in a tree. Only Arjuna sees nothing but the target.
+H: arjuna drona
+
+T: Ekalavya's thumb
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: Ekalavya, a Nishada prince, learns before a clay image of Drona.
+V: The best archer in the forest cut off his own thumb because his teacher asked.
+O: THE PRICE WAS HIS THUMB
+X: A severed thumb rests on a green leaf, held out in two steady hands.
+B: Ekalavya was a prince of the forest people. He asked Drona to teach him. Drona refused. So Ekalavya made a clay statue of Drona and practised in front of it every day. One day the princes' dog began to bark at him. He shot seven arrows into its mouth without hurting it. Arjuna saw the dog and went pale. You promised no one would be better than me. Drona found the boy. If I am your teacher, pay my fee. Anything. Your right thumb. Ekalavya cut it off, smiling, and laid it at Drona's feet.
+C: Refused by Drona, the Nishada prince Ekalavya masters archery before a clay image of him. Drona then demands his right thumb as his fee, and Ekalavya gives it.
+H: ekalavya drona
+
+T: The crocodile and the secret weapon
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: Drona rewards Arjuna with the Brahmashira weapon.
+V: A crocodile dragged the teacher under, and only one student moved.
+O: ONLY ONE STUDENT MOVED
+X: A crocodile's jaws close on a man's leg in a river; five arrows are already in the air.
+B: Drona was bathing in the Ganga when a crocodile seized his leg. He could have freed himself. Instead he shouted to his students: save me! The princes froze on the bank. Arjuna did not. He put five arrows into the crocodile under the water before the others could lift their bows. It was a test, and only he had passed. Drona gave him a prize no one else would get: the Brahmashira, a weapon that could burn the world. Never use it on a human enemy, Drona warned.
+C: When a crocodile seizes Drona in the Ganga, only Arjuna reacts, killing it with five arrows. Drona rewards him with the Brahmashira weapon.
+H: arjuna brahmastra
+
+T: Karna walks into the arena
+S: Adi Parva (Sambhava)
+F: 95
+N: In the text: Duryodhana crowns Karna king of Anga on the spot.
+V: A stranger matched everything Arjuna did. Then they asked who his father was.
+O: WHO IS YOUR FATHER?
+X: An arena falls silent as a warrior in golden armour strides in and slaps his arm in challenge.
+B: The princes were showing their skills before the whole city. Arjuna was the star. Then a voice rang out at the gate: I can do all of that. A warrior in golden armour walked in and matched every feat. He challenged Arjuna to a duel. The teacher Kripa stopped him. Name your family. A prince fights only his equal. The stranger looked at the ground. Then Duryodhana stood up. If he must be a king, I make him one. He crowned Karna king of Anga. Karna asked what he wanted in return. Only your friendship.
+C: At the princes' tournament Karna matches Arjuna feat for feat, is shamed for his birth, and is crowned king of Anga by Duryodhana.
+H: karna arjuna
+
+T: The teacher's fee: a captured king
+S: Adi Parva (Sambhava)
+F: 90
+N: In the text Drona asks for Drupada as his fee. That the Kauravas try first and fail is in the popular text.
+V: Drona asked his students for only one fee: bring me a king, alive.
+O: BRING ME THE KING
+X: A king in chains is pushed to his knees before a thin man in white, who smiles.
+B: The training was over. Drona named his fee: capture Drupada, king of Panchala, and bring him to me. In the popular telling, Duryodhana and his brothers charged first and were beaten back. Then Arjuna went in. He leapt onto Drupada's chariot and took him alive. Drona looked at his old friend in chains. You said friendship needs equals. I am keeping half your kingdom. Now we are equals. He set Drupada free. The king went home with one thought: I need a son who can kill Drona.
+C: As his teacher's fee, Drona has Arjuna capture King Drupada of Panchala, takes half his kingdom, and frees him. Drupada begins to plan his revenge.
+H: drona drupada
+
+T: Draupadi is born from fire
+S: Adi Parva (Chaitraratha)
+F: 95
+N: In the text: Dhrishtadyumna and Draupadi rise from Drupada's sacrificial fire.
+V: She was not born. She walked out of a fire, fully grown.
+O: BORN FROM FIRE
+X: A dark-skinned young woman steps out of a tall sacrificial flame, untouched by it.
+B: King Drupada wanted a son who could kill Drona. He found two sages to perform a great fire ritual. As the offering was poured, a young man rose out of the flames in armour, sword in hand: Dhrishtadyumna. Then, from the altar, came a woman. She was dark and beautiful, and her scent carried for miles. A voice spoke from the sky: she will bring the warrior kings to their end. They named her Krishnaa, the dark one. The world knows her as Draupadi.
+C: King Drupada's fire ritual produces two children: Dhrishtadyumna, born to kill Drona, and Draupadi, of whom a voice says she will bring the end of the warrior kings.
+H: draupadi drupada
+
+T: The palace built to burn
+S: Adi Parva (Jatugriha)
+F: 95
+N: In the text: the house at Varanavata is built of lac and other things that burn.
+V: Duryodhana gave his cousins a beautiful palace, made of things that burn.
+O: A PALACE MADE TO BURN
+X: A hand scrapes a palace wall with a fingernail; under the paint, shiny red wax.
+B: The people loved Yudhishthira, and Duryodhana could not bear it. He persuaded the king to send the Pandavas to a festival in the town of Varanavata. A palace was waiting for them there. Its walls were lac, resin, hemp and ghee under fresh paint. The plan was simple: let them settle in, then set it alight at night. As they left Hastinapura, their uncle Vidura spoke to Yudhishthira in a language the spies did not know. A wise man knows the weapon that is not made of iron. Yudhishthira understood: fire.
+C: Duryodhana sends the Pandavas to Varanavata, to a palace built of lac and resin so that it can be burned. Vidura warns Yudhishthira in a riddle.
+H: pandavas lakshagriha
+
+T: Escape from the house of lac
+S: Adi Parva (Jatugriha)
+F: 95
+N: In the text, including the Nishada woman and her five sons who die in the fire.
+V: The Pandavas escaped the fire. Six innocent people did not.
+O: THE 6 WHO BURNED
+X: A burning palace at night; at the bottom of the frame, five figures and a woman vanish into a hole in the ground.
+B: Vidura sent a miner in secret. For a year the Pandavas lived in the house of lac while he dug a tunnel under it. One night Kunti gave a feast for the poor. A forest woman and her five sons ate and drank, and fell asleep inside. That night Bhima himself set the palace on fire, and the family escaped through the tunnel. In the morning the town found six burned bodies: a mother and five sons. Hastinapura mourned the Pandavas. Duryodhana celebrated. And in the forest, the Pandavas walked on, officially dead.
+C: The Pandavas escape the burning house of lac through Vidura's tunnel. A forest woman and her five sons die in the fire and are taken for them.
+H: pandavas vidura
+
+T: Bhima and the demon's sister
+S: Adi Parva (Hidimba-vadha)
+F: 95
+N: In the text: Bhima kills Hidimba, marries Hidimbi, and Ghatotkacha is born.
+V: A demon sent his sister to kill five sleeping men. She fell in love with one of them.
+O: THE DEMON'S SISTER
+X: A giant woman's shadow falls over five sleepers in a forest; one man sits awake, watching her.
+B: Deep in the forest the family slept while Bhima kept watch. A man-eating demon, Hidimba, smelled them. He sent his sister Hidimbi to kill them. She saw Bhima and could not do it. She took a beautiful form and warned him instead. Her brother came roaring. Bhima dragged him away so the noise would not wake his mother, and broke him in two. Hidimbi asked Kunti for Bhima's hand. They married, and had a son with a bald head like a pot: Ghatotkacha. He promised his father: call me when you need me.
+C: The demon Hidimba sends his sister Hidimbi to kill the sleeping Pandavas, but she falls in love with Bhima. Bhima kills Hidimba, and their son is Ghatotkacha.
+H: bhima ghatotkacha
+
+T: Bhima and the man-eater of Ekachakra
+S: Adi Parva (Baka-vadha)
+F: 95
+N: In the text: Bhima eats the demon's meal, then kills Baka.
+V: A whole town paid a demon in rice, buffaloes and one human, every time he was hungry.
+O: ONE HUMAN PER MEAL
+X: A cart heaped with rice rolls toward a cave; Bhima sits on top of it, eating.
+B: The Pandavas hid in the town of Ekachakra, dressed as poor brahmins. One day they heard their hosts weeping. A demon named Baka ruled the town. His price for peace was a cartload of rice, two buffaloes and one human being. Today it was this family's turn. Father, mother and daughter each begged to go. The little son picked up a blade of grass: I will kill him with this. Kunti said: I have five sons. One will go. Bhima drove the cart to the cave, ate the food himself, and then broke Baka's back.
+C: In Ekachakra, a family must send one member to the demon Baka. Kunti sends Bhima instead, who eats the demon's meal and kills him.
+H: bhima bakasura
+
+T: The archery test for Draupadi's hand
+S: Adi Parva (Svayamvara)
+F: 85
+N: The contest is in the text. Draupadi refusing Karna is in the popular text, not the critical edition; the fish seen in water is a later image.
+V: Every king in India failed the test. A beggar in the back row stood up.
+O: THE BEGGAR WHO WON
+X: A man in a torn brahmin's cloth lifts a giant bow that kings lie collapsed around.
+B: King Drupada set a test for his daughter's hand. A massive bow. A target high above, seen through a turning wheel. Five arrows. King after king could not even string the bow. Some were thrown to the ground by it. Then a young brahmin walked out of the crowd. The kings laughed. He strung the bow in a moment and sent five arrows through the target. Draupadi placed her garland on him. The kings drew their swords in fury. Beside the brahmin, his huge brother tore a tree out of the ground. It was Arjuna and Bhima.
+C: At Draupadi's svayamvara, the assembled kings fail Drupada's archery test. Arjuna, disguised as a brahmin, strings the bow and hits the target.
+H: draupadi arjuna
+
+T: Share it equally: how Draupadi got five husbands
+S: Adi Parva (Svayamvara / Vaivahika)
+F: 95
+N: In the text: Kunti speaks before she sees what her sons have brought.
+V: Five words from a mother gave one woman five husbands.
+O: SHARE IT EQUALLY
+X: A mother with her back turned, stirring a pot; behind her, in the doorway, two sons and a bride.
+B: Arjuna and Bhima came home to the potter's hut where the family was hiding. They called out: Mother, look what we brought today! Kunti was inside. She thought it was the day's alms. Without turning, she said: share it equally among yourselves. Then she saw Draupadi. A mother's word could not be made false, and nobody knew what to do. Yudhishthira looked at his brothers, and saw that all of them already loved her. He decided: she will be wife to all five. Her father Drupada was horrified. It took Vyasa himself to explain why.
+C: Kunti, thinking her sons have brought alms, tells them to share it equally. What they have brought is Draupadi, and her word makes Draupadi the wife of all five Pandavas.
+H: draupadi kunti
+
+T: The boon behind the five husbands
+S: Adi Parva (Vaivahika)
+F: 95
+N: In the text: Vyasa tells Drupada of the boon asked five times and of the five Indras.
+V: In her last life she asked Shiva for a husband. She asked five times.
+O: SHE ASKED 5 TIMES
+X: A young woman prays before Shiva; five identical glowing figures appear behind her, one at a time.
+B: King Drupada refused to give one daughter to five men. So Vyasa took him aside and told him a story. In her last life Draupadi was a sage's daughter who could not find a husband. She prayed to Shiva: give me a husband. In her hurry she said it five times. Shiva smiled. You asked five times. In your next life you will have five. Vyasa told him one thing more. The five brothers were five Indras born on earth, and she was their goddess of fortune. Drupada agreed. She married one brother each day.
+C: Vyasa explains Draupadi's five husbands to Drupada: in her last life she asked Shiva for a husband five times, and the Pandavas are five former Indras.
+H: draupadi shiva
+
+T: A wasteland for a kingdom
+S: Adi Parva (Viduragamana / Rajyalambha)
+F: 95
+N: In the text: the Pandavas receive Khandavaprastha and build Indraprastha.
+V: The Pandavas were given half the kingdom: the half with nothing in it.
+O: THEY GOT THE DESERT
+X: Five brothers stand at the edge of a thorny wasteland; behind them a city gate closes.
+B: The Pandavas were alive, married into the house of Panchala, and too strong to ignore. Bhishma and Vidura told the blind king: give them their share. Dhritarashtra agreed. He gave them Khandavaprastha, a wild stretch of forest and thorn where nobody lived. Yudhishthira accepted without complaint. With Krishna beside them, they cleared the land and built walls, gardens, lakes and palaces. People poured in from every kingdom. They named the city Indraprastha, because it shone like the city of Indra. And Duryodhana heard about it.
+C: Dhritarashtra divides the kingdom and gives the Pandavas the wasteland of Khandavaprastha. With Krishna's help they build the city of Indraprastha.
+H: indraprastha pandavas
+
+T: The rule Arjuna broke
+S: Adi Parva (Arjuna-vanavasa)
+F: 90
+N: In the text. Most versions say twelve years of exile; some manuscripts say twelve months.
+V: Arjuna broke one rule to save a stranger's cows, and exiled himself for it.
+O: ONE RULE, ONE EXILE
+X: Arjuna stops at a closed door, hand raised; behind him a brahmin points at cattle being driven away.
+B: Five brothers, one wife. The sage Narada warned them with a story of two demon brothers who killed each other over one woman. So the Pandavas made a rule: when Draupadi is with one brother, no other may enter. Whoever does must go into exile. One day thieves stole a brahmin's cattle. He ran to Arjuna for help. Arjuna's weapons were in the room where Yudhishthira sat with Draupadi. He went in, took his bow, and saved the cows. Then he came back and said: I broke the rule. Yudhishthira forgave him. Arjuna left anyway.
+C: To avoid quarrels over Draupadi, the Pandavas make a rule of privacy. Arjuna breaks it to fetch his bow and save a brahmin's cattle, and goes into exile.
+H: arjuna draupadi

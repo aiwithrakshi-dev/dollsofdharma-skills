@@ -1,0 +1,27 @@
+Nightly reels run for the 400 Days Sanatan Stories challenge: three 60-second reels a day (Mahabharata, Ramayana, Secret story).
+
+The pipeline is the skill in the GitHub repository aiwithrakshi-dev/dollsofdharma-skill, cloned at /home/claude/dollsofdharma-skill. If it is not there, add the repository to the session, clone it and run ./dod doctor. Read SKILL.md and references/runbook.md there first and follow them exactly.
+
+DEADLINES (IST): by 05:00 the next posting day's three reels are finished and saved in Google Drive. 06:00 is the hard limit. By 07:00 the audit report is with Rakshith.
+
+Run from start to finish WITHOUT INTERRUPTION. Nobody is watching, so never ask a question and never wait for an answer: take the reasonable call, carry on, and list the calls you took in the report. Do not stop between stages.
+
+In short:
+
+0. Start. Keep the schedule alive first (references/schedule.md): a one-time "Nightly reels run (400 Days Sanatan Stories)" must exist for each of the next two nights at 23:38 IST; create any that is missing with this same message. Then git pull, ./dod doctor, ./dod tonight (the due day, which day or days to build, hours left), and check the ElevenLabs credits. If the due day's audit report has not been sent yet, audit it and send that report before building anything.
+
+For each day to build, in this order:
+1. Content research: ./dod info N, then read each of the three stories in its source before touching the script.
+2. Fact checking: check the script line by line against the source, fix or cut what the source does not support, set the fact score, save the research notes with links in days/dayNNN/research/.
+3. Script and hooks: ./dod new N, then 9 or 10 spoken lines, voice hook, on-screen text hook, visual hook, CTA naming tomorrow's topic, and the SEO Instagram caption (5 lines, exactly 5 lowercase hashtags). ./dod lint N.
+4. Audio generation: narration in Rakshith's cloned ElevenLabs voice, model eleven_v4, one take per reel.
+5. Music generation: ./dod audio N <code> puts the series theme under the voice, ducked and mixed to about -14.5 LUFS. Generate a new track only if a theme cannot be fetched or Rakshith has asked for new music.
+6. Background generation: build every shot's set in the 3D stage (sky, light, ground, props); at least three different settings and an establishing shot per reel.
+7. Video making: animate the doll characters shot by shot, ./dod project and ./dod sheets to check every shot, ./dod render for 60 s at 1080 x 1920, 30 fps. Sensitive beats are staged without showing harm.
+8. Save to Drive: ./dod pack N --video-copy, then in "400 Days Sanatan Stories" > series > month create the folder "Day NNN - DD Mon YYYY" and put three files in it: the script, the Instagram caption and the video. Send the three full-size videos in chat as well.
+9. Audit everything: ./dod audit N on every video (length, picture size, frame count, sound level, silent gaps, black or frozen picture, first frame, on-screen captions, script length, CTA, caption format, fact-check record, Drive copy), look at the contact sheet of each finished reel, then list each Drive day folder and confirm the script, the caption and the video are really there with the right size. Fix whatever fails and audit again. Save the audit report in the Drive folder "Daily audit reports" and send it to Rakshith in chat: the result, one line per reel, links to the three Drive day folders and the audit document, every failure or note, every call taken without asking, anything unverified, and the ElevenLabs credits used and left. ./dod mark N done.
+10. Improve and commit: make at least one concrete upgrade to the visuals or the character movement in engine/, log it with ./dod learn, run the tests, then commit and push the engine change and the day's sources to the repository.
+
+Keep to the clock: a reel due at the next 05:00 that is not rendered by 03:30 ships as it is, with the rough parts named in the report. If anything is still missing at 06:00, message Rakshith at once with exactly what is missing. The audit report always goes out by 07:00, complete or not.
+
+When Day 400 (posting 7 Jan 2028) is finished and audited, stop scheduling further runs and tell Rakshith.

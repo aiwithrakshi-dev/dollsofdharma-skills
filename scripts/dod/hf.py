@@ -1,0 +1,160 @@
+"""sheets, render, verify: everything that drives the browser renderer (HyperFrames) and checks its output."""
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+from . import core, project
+
+SCRIPTS = Path(__file__).resolve().parents[1]
+
+
+def hf_cmd():
+    """The HyperFrames CLI. $DOD_HF, then a vendored checkout, then the pinned npm release."""
+    if os.environ.get("DOD_HF"):
+        return os.environ["DOD_HF"].split()
+    for base in (os.environ.get("DOD_VENDOR"), "/home/claude/vendor", str(Path.home() / "vendor")):
+        if base:
+            cli = Path(base) / "hyperframes/skills/hyperframes/scripts/plugin-cli.mjs"
+            if cli.exists():
+                return ["node", str(cli)]
+    return ["npx", "--yes", "hyperframes@" + core.config()["hyperframes"]["version"]]
+
+
+def chrome():
+    for c in (os.environ.get("DOD_CHROME"), "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"):
+        if c and Path(c).exists():
+            return c
+    hits = sorted((Path.home() / ".cache").glob("**/chrome-linux*/chrome")) + sorted((Path.home() / ".cache").glob("**/chrome-headless-shell"))
+    return str(hits[0]) if hits else None
+
+
+def node_modules():
+    """A node_modules folder that holds puppeteer-core (the HyperFrames CLI brings one)."""
+    cands = [os.environ.get("DOD_NODE_MODULES"), str(SCRIPTS / "node_modules")]
+    caches = [os.environ.get("NPM_CONFIG_CACHE"), str(Path.home() / ".npm"), "/home/claude/.npm"]
+    try:
+        caches.insert(1, subprocess.run(["npm", "config", "get", "cache"], capture_output=True, text=True, timeout=20).stdout.strip())
+    except Exception:
+        pass
+    for cache in caches:
+        if cache:
+            cands += [str(p.parent) for p in sorted(Path(cache).glob("_npx/*/node_modules/puppeteer-core"))]
+    for c in cands:
+        if c and (Path(c) / "puppeteer-core").exists():
+            return c
+    return None
+
+
+def default_times(n, code):
+    """One frame early in every caption window, plus the first and last frames of the reel."""
+    _, films = core.load_films(n)
+    M = core.read_json(core.build(n) / "audio" / f"{code}_mixinfo.json")
+    times = {0.2, 59.5}
+    if M:
+        for c in project.caption_times(films[code], M["placed"]):
+            times.add(round(min(59.5, c["t0"] + 0.9), 2))
+            if c["t1"] - c["t0"] > 4:
+                times.add(round(min(59.5, (c["t0"] + c["t1"]) / 2), 2))
+    return sorted(times)
+
+
+def sheets(n, code, times=None, cols=5, width=360, out=None):
+    """Screenshot the project at the given times (seconds) and tile them into <out>/sheet.jpg."""
+    P = core.build(n) / code
+    if not (P / "index.html").exists():
+        raise SystemExit(f"{P} has no project: run `dod project {n} {code}` first")
+    times = times or default_times(n, code)
+    out = Path(out) if out else core.build(n) / "audit" / f"{code}_shots"
+    out.mkdir(parents=True, exist_ok=True)
+    nm, ch = node_modules(), chrome()
+    if not nm or not ch:
+        raise SystemExit("puppeteer-core or Chrome not found: run `dod doctor`")
+    env = dict(os.environ, DOD_NODE_MODULES=nm, DOD_CHROME=ch)
+    r = subprocess.run(["node", str(SCRIPTS / "shots.mjs"), str(P), str(out), ",".join(str(t) for t in times), str(cols), str(width)],
+                       env=env, capture_output=True, text=True)
+    print(r.stdout[-1500:])
+    if r.returncode != 0:
+        print(r.stderr[-1500:])
+        raise SystemExit("contact sheet failed")
+    print("look at:", out / "sheet.jpg")
+    return out / "sheet.jpg"
+
+
+def probe(path):
+    j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
+                                  capture_output=True, text=True).stdout or "{}")
+    v = next((s for s in j.get("streams", []) if s.get("codec_type") == "video"), {})
+    a = next((s for s in j.get("streams", []) if s.get("codec_type") == "audio"), {})
+    return v, a, j.get("format", {})
+
+
+def render(n, code, segs=None, force=False):
+    """Render in 10 s pieces (each resumable), join them, add the mix. Writes out/<code>/final.mp4 and out/<file name>."""
+    _, films = core.load_films(n)
+    F = films[code]
+    cfg = core.config()["video"]
+    step, total = cfg["segment_seconds"], cfg["seconds"]
+    P = core.build(n) / code
+    OUT = core.build(n) / "out" / code
+    OUT.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, HYPERFRAMES_NO_TELEMETRY="1", DO_NOT_TRACK="1")
+    todo = [int(s) for s in segs] if segs else list(range(0, total, step))
+    for s in todo:
+        f = OUT / f"seg_{s:02d}.mp4"
+        if f.exists() and f.stat().st_size > 0 and not force:
+            print("skip", f.name)
+            continue
+        tmp = OUT / f"tmp_{s}.mp4"
+        print(f"=== {code} piece {s}-{s + step} s start {core.now_ist():%H:%M:%S}", flush=True)
+        r = subprocess.run(hf_cmd() + ["render", "--browser-gpu", "--quality", "delivery", "--start", str(s), "--end", str(s + step), "-o", str(tmp)],
+                           cwd=P, env=env, capture_output=True, text=True)
+        for line in (r.stdout + r.stderr).splitlines():
+            if any(k in line for k in ("rendered in", "✗", "Fix:", "rror")):
+                print("   ", line.strip()[:300])
+        if tmp.exists() and tmp.stat().st_size > 0:
+            os.replace(tmp, f)
+            print(f"=== {code} piece {s} done {core.now_ist():%H:%M:%S}", flush=True)
+        else:
+            print(f"=== {code} piece {s} FAILED", flush=True)
+    want = [OUT / f"seg_{s:02d}.mp4" for s in range(0, total, step)]
+    missing = [f.name for f in want if not f.exists()]
+    if missing:
+        print("not joined, pieces missing:", ", ".join(missing))
+        return None
+    (OUT / "list.txt").write_text("".join(f"file '{f}'\n" for f in want), encoding="utf-8")
+    mix = core.build(n) / "audio" / f"{code}_mix.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(OUT / "list.txt"), "-an", "-c", "copy", str(OUT / "picture.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(OUT / "picture.mp4"), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-t", str(total), "-movflags", "+faststart", str(OUT / "final_tmp.mp4")], check=True)
+    os.replace(OUT / "final_tmp.mp4", OUT / "final.mp4")
+    named = core.build(n) / "out" / F["out"]
+    shutil.copy(OUT / "final.mp4", named)
+    print("ALL DONE", code, named)
+    verify(n, code)
+    return named
+
+
+def master(n, code):
+    _, films = core.load_films(n)
+    named = core.build(n) / "out" / films[code]["out"]
+    if named.exists():
+        return named
+    f = core.build(n) / "out" / code / "final.mp4"
+    return f if f.exists() else None
+
+
+def verify(n, code):
+    """Quick format check of the finished reel. The full check is `dod audit`."""
+    m = master(n, code)
+    if not m:
+        print(code, "no finished video")
+        return False
+    cfg = core.config()["video"]
+    v, a, fmt = probe(m)
+    ok = (v.get("width") == cfg["width"] and v.get("height") == cfg["height"] and str(v.get("nb_frames")) == str(cfg["fps"] * cfg["seconds"])
+          and abs(float(fmt.get("duration", 0)) - cfg["seconds"]) <= 0.1 and a.get("codec_name") == "aac")
+    print(f"{code} {'OK' if ok else 'NOT OK'}: {m.name}, {v.get('width')}x{v.get('height')}, {v.get('nb_frames')} frames, "
+          f"{float(fmt.get('duration', 0)):.2f} s, {a.get('codec_name')}, {m.stat().st_size / 1e6:.1f} MB")
+    return ok

@@ -1,0 +1,64 @@
+# The nightly run
+
+Deadlines (IST): **05:00** the day's three reels are finished and in Drive. **06:00** hard limit: if anything is missing,
+the owner gets a message saying exactly what. **07:00** the audit report is with the owner.
+
+Nobody is watching. **Never ask a question and never wait for an answer.** Take the reasonable call, carry on, and list
+the calls you took in the report. Do not stop between stages: the run is one piece of work from research to report.
+
+## 0. Start (ten minutes)
+
+1. Keep the schedule alive first. See `references/schedule.md`: there must be a run scheduled for each of the next two
+   nights. Create what is missing; never a second one for the same night.
+2. `git pull --ff-only` in the repository, then `./dod doctor`. Fix what it reports (it prints the fix).
+3. `./dod tonight`: the due day (the one that posts at the next 05:00), what to build and in which order, hours left.
+   Normally the due day was made last night and tonight builds the day after it.
+4. ElevenLabs `account_get_usage`: a day needs about 1,950 credits. If there is not enough, tell the owner at once and
+   build as far as the credits go.
+5. If the due day's audit report has not been sent (`audit report sent: False`), audit it and send the report **now**,
+   before building anything (`references/audit.md`). It is the report the owner is waiting for.
+
+## 1 to 9. For each day N in the build list
+
+| Stage | Commands | Reference |
+|---|---|---|
+| 1 Content research | `./dod info N`; read each story in its source | `research-and-script.md` |
+| 2 Fact checking | write `days/dayNNN/research/<code>.txt` | `research-and-script.md` |
+| 3 Script, hooks, captions | `./dod new N`; edit `days/dayNNN/films.py`; `./dod lint N` | `research-and-script.md`, `story-authoring.md` |
+| 4 Audio generation | narration to `work/dayNNN/audio/<code>_take1.mp3` | `audio.md` |
+| 5 Music and mix | `./dod audio N <code>` | `audio.md` |
+| 6 Backgrounds | sets and looks in `days/dayNNN/stories/<code>.js` | `story-authoring.md` |
+| 7 Video making | `./dod project N <code> --audio`; `./dod sheets N <code>`; fix; `./dod render N <code>` | `story-authoring.md` |
+| 8 Save to Drive | `./dod pack N --video-copy`; create folders; upload; `./dod folder N <code> <id>`; send masters in chat | `drive.md` |
+| 9 Audit and report | `./dod audit N` twice (see reference); upload report; message; `./dod mark N done` | `audit.md` |
+
+Work the three reels in parallel where it saves time: write all three scripts, generate all three narrations, then
+author the stories; start rendering the first reel in the background as soon as its contact sheet is clean and write
+the next story while it renders. Never run two renders at once (2 cores).
+
+## 10. Improve, log, commit
+
+1. Make at least one concrete upgrade to the visuals or the character movement in `engine/world/*.js` (backlog in
+   `learnings/LEARNINGS.md`). Use it in tonight's reels and check it in the contact sheets. If it misbehaves, drop it for
+   tonight and log why: an upgrade never puts 05:00 at risk.
+2. `./dod learn "<what changed>" "<what it fixed, how it was checked, what to try next>"`.
+3. `python3 -m unittest discover -s tests`.
+4. Commit and push:
+   - `engine: <what changed>` for the engine upgrade (one commit per upgrade),
+   - `Day NNN: <mb title>; <rm title>; <hs title>` for `days/dayNNN/`, `state/` and `learnings/`.
+   Never commit `work/`. If the push is refused, say so in the report and leave the commits local.
+
+## Keeping to the clock
+
+- `./dod tonight` again after each render to see the hours left.
+- A reel due at the next 05:00 that is not rendered by 03:30: stop polishing, render what passes the contact sheet,
+  ship it, and name the rough parts in the report.
+- Still missing something at 06:00: message the owner at once with exactly what is missing and when it will be there.
+- The audit report goes out as soon as the audit is done, and never later than 07:00, complete or not.
+
+## If something is broken
+
+- A connector is missing or refuses: do every stage that does not need it, mark the day `partial`, say what was not done.
+- The work area is gone: `./dod new N` rebuilds it; themes come back from ElevenLabs by generation id; earlier days'
+  renders are in Drive and in the owner's chat, they are not needed again.
+- The repository is gone: clone it again and run `./dod doctor`. `references/schedule.md` covers a machine from nothing.

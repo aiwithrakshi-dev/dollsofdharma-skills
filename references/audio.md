@@ -1,0 +1,38 @@
+# Audio: narration, music, mix
+
+## Narration (ElevenLabs)
+
+- Voice: Rakshith's cloned voice. The id is not kept in this public repository: find it with `creative_list_voices`
+  (name "rakshith") or read it from the scheduled task text. Model `eleven_v4`.
+- One generation per reel, `generations_count` 1. The text is the reel's `lines`, **each line as its own paragraph**
+  (blank line between them): the mixer finds the lines by the pauses between paragraphs.
+- `creative_get_generations` returns a `preview_url`. Download it with curl to `work/dayNNN/audio/<code>_take1.mp3`.
+- A speech call is paid when it starts. Never call again as a retry. A second take (`_take2.mp3`) only for a real flaw:
+  a mispronounced name, a swallowed word, a wrong emphasis that changes the meaning.
+- The narration is measured, not listened to. Name any unusual names in the report as unverified pronunciation.
+- About 650 credits per reel, about 1,950 a day. Check `account_get_usage` at the start of a run.
+
+## Music
+
+Each series has one 60 s instrumental theme, reused every day so the series has a sound. `engine/themes/<code>.mp3`
+are not committed; `dod new` copies them into the day's audio folder as `<code>_score_raw.mp3`.
+
+If a theme file is missing: `creative_get_generations` on the generation id in `data/config.json`
+(`series.<code>.theme_generation_id`) gives a download link at no cost. Generate a new track (music node,
+`eleven_music_v2_5`, 60 s, instrumental, about 1,600 credits) only if that fails or the owner asked for new music.
+
+## Mix
+
+```
+./dod audio N <code> [take]
+```
+
+- Splits the take into its lines: of all the pauses, it picks the set that makes seconds-per-syllable most even.
+- Places the lines from 0.25 s to 58.4 s, rests shorter early and longer late (the pictures carry more at the end).
+- Voice chain: high-pass 70 Hz, compressor, limiter. Theme: lifted where it is quieter than -27 dB so there is always
+  a bed, ducked to 0.25 under each line and raised up to 0.80 in the rests, faded over the last 0.35 s.
+- Output about -14.5 LUFS, true peak about -1 dBTP: `<code>_mix.wav`, `<code>_narration.wav`, `<code>_score.wav` and
+  `<code>_mixinfo.json` (`placed`: start and end of every line, which become the beats `B` of the story file).
+
+If it stops with "too long for 60 s", cut words from `lines` and generate the narration again; do not speed the voice up.
+If it stops with "found fewer pauses than lines", the text was not sent one paragraph per line.

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# ./dod <command> ...   see ./dod --help
+exec python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/scripts/dod.py" "$@"
