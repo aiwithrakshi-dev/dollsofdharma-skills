@@ -200,23 +200,24 @@ The deadlines are fixed. The times between them are the plan, not a measurement.
 
 | Time (IST) | What happens |
 |:---:|---|
-| **23:38** | The scheduled run starts: keeps the next two nights scheduled, `dod doctor`, `dod tonight`, credit check |
-| 23:45 | Tomorrow's reels (made last night) are audited and the report is sent if it has not gone yet |
-| 23:50 | Research, fact check and scripts for the day being built; three narrations; three mixes |
-| 01:00 | Sets and animation; contact sheets; renders one after another (about 20 minutes a reel) |
-| 03:00 | Drive folders and uploads; audit; report; engine upgrade; commit and push |
+| **01:00** | The one scheduled run starts: schedules the next night, `dod doctor`, `dod tonight`, credit check |
+| 01:10 | This morning's reels (made last night) are audited and the report is sent if it has not gone yet |
+| 01:15 | Research, fact check and scripts for the day being built; three narrations; three mixes |
+| 02:15 | Sets and animation; contact sheets; renders one after another (about 20 minutes a reel) |
 | 03:30 | Cut-off: anything due at 05:00 that is still being polished ships as it is, and the report says so |
+| 04:15 | Drive folders and uploads; audit; report; engine upgrade; commit and push |
 | **05:00** | **Deadline: the day's three reels are in Drive** |
 | **06:00** | **Hard limit: if anything is missing, the owner is told exactly what** |
 | **07:00** | **The audit report is with the owner** |
 
-**One day in hand.** Each night builds the day *after* tomorrow's, so a bad night never empties the morning.
+**One day in hand.** One run makes all three reels, and each run builds *tomorrow's* reels, not this morning's:
+this morning's were made the night before. A bad night never empties the morning.
 
-| Night of | Reels already in Drive for | Builds | Posts on |
+| Run at 01:00 on | Already in Drive for that morning | Builds | Which posts on |
 |---|---|---|---|
-| 3 Dec | Day 1 (4 Dec) | Day 2 | 5 Dec |
-| 4 Dec | Day 2 (5 Dec) | Day 3 | 6 Dec |
-| 5 Dec | Day 3 (6 Dec) | Day 4 | 7 Dec |
+| 4 Dec | Day 1 | Day 2 | 5 Dec |
+| 5 Dec | Day 2 | Day 3 | 6 Dec |
+| 6 Dec | Day 3 | Day 4 | 7 Dec |
 
 If a day is missing, `dod tonight` puts it first and marks it urgent.
 

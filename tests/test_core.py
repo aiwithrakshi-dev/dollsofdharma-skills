@@ -61,6 +61,15 @@ class Planner(unittest.TestCase):
         self.assertTrue(p["due_done"])
         self.assertEqual([n for n, _ in p["build"]], [2])
 
+    def test_one_am_run(self):
+        p = plan.plan(at(2026, 12, 4, 1, 0), {"1": {"status": "done", "audit_sent": "x"}}, START)
+        self.assertEqual(p["due"], 1)
+        self.assertEqual([n for n, _ in p["build"]], [2])
+        self.assertEqual(p["hours"]["drive"], 4.0)
+        p = plan.plan(at(2026, 12, 5, 1, 0), {"1": {"status": "done"}, "2": {"status": "done"}}, START)
+        self.assertEqual(p["due"], 2)
+        self.assertEqual([n for n, _ in p["build"]], [3])
+
     def test_after_midnight_the_due_day_is_today(self):
         p = plan.plan(at(2026, 12, 4, 0, 20), {"1": {"status": "done"}}, START)
         self.assertEqual(p["due"], 1)

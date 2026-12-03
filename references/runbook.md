@@ -8,8 +8,8 @@ the calls you took in the report. Do not stop between stages: the run is one pie
 
 ## 0. Start (ten minutes)
 
-1. Keep the schedule alive first. See `references/schedule.md`: there must be a run scheduled for each of the next two
-   nights. Create what is missing; never a second one for the same night.
+1. Keep the schedule alive first. See `references/schedule.md`: the run starts at 01:00 IST, and exactly one task must
+   be waiting for the next night at 01:00. Create it if it is missing; never a second one.
 2. `git pull --ff-only` in the repository, then `./dod doctor`. Fix what it reports (it prints the fix).
 3. `./dod tonight`: the due day (the one that posts at the next 05:00), what to build and in which order, hours left.
    Normally the due day was made last night and tonight builds the day after it.

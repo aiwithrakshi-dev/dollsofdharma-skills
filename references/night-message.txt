@@ -1,4 +1,4 @@
-Nightly reels run for the 400 Days Sanatan Stories challenge: three 60-second reels a day (Mahabharata, Ramayana, Secret story).
+Nightly reels run for the 400 Days Sanatan Stories challenge. It starts at 01:00 IST every night, and this one run makes all three 60-second reels of a day (Mahabharata, Ramayana, Secret story).
 
 The pipeline is the skill in the GitHub repository aiwithrakshi-dev/dollsofdharma-skill, cloned at /home/claude/dollsofdharma-skill. If it is not there, add the repository to the session, clone it and run ./dod doctor. Read SKILL.md and references/runbook.md there first and follow them exactly.
 
@@ -8,7 +8,7 @@ Run from start to finish WITHOUT INTERRUPTION. Nobody is watching, so never ask 
 
 In short:
 
-0. Start. Keep the schedule alive first (references/schedule.md): a one-time "Nightly reels run (400 Days Sanatan Stories)" must exist for each of the next two nights at 23:38 IST; create any that is missing with this same message. Then git pull, ./dod doctor, ./dod tonight (the due day, which day or days to build, hours left), and check the ElevenLabs credits. If the due day's audit report has not been sent yet, audit it and send that report before building anything.
+0. Start. Keep the schedule alive first (references/schedule.md): exactly one one-time "Nightly reels run (400 Days Sanatan Stories)" must exist for the next night at 01:00 IST; create it with this same message if it is missing, and never a second one. Then git pull, ./dod doctor, ./dod tonight (the due day, which day or days to build, hours left), and check the ElevenLabs credits. If the due day's audit report has not been sent yet, audit it and send that report before building anything.
 
 For each day to build, in this order:
 1. Content research: ./dod info N, then read each of the three stories in its source before touching the script.
