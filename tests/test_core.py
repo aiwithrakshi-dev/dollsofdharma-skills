@@ -127,5 +127,24 @@ class CaptionRules(unittest.TestCase):
         self.assertTrue(caption_problems(self.GOOD.replace("Source: X.\n", ""), 7))
 
 
+class ReadmeProgress(unittest.TestCase):
+    def test_block(self):
+        from dod import tools
+        block = tools.progress_block()
+        self.assertIn("of 400 days done", block)
+        self.assertIn("| Day | Posts | Mahabharata | Ramayana | Secret story | Audit |", block)
+
+    def test_readme_has_markers_and_media(self):
+        from dod import tools
+        text = (core.REPO / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(text.count(tools.PROGRESS_START), 1)
+        self.assertEqual(text.count(tools.PROGRESS_END), 1)
+        import re
+        for rel in set(re.findall(r'(?:src|href)="(docs/media/[^"]+)"', text)):
+            self.assertTrue((core.REPO / rel).exists(), f"README points at a missing file: {rel}")
+        for rel in set(re.findall(r"\]\(((?:days|references|learnings)/[^)#]+|SKILL\.md|LICENSE)\)", text)):
+            self.assertTrue((core.REPO / rel).exists(), f"README links to a missing file: {rel}")
+
+
 if __name__ == "__main__":
     unittest.main()

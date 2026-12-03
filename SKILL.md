@@ -42,7 +42,7 @@ in headless Chrome); ffmpeg does audio and video. Start any session with:
 | 7 | Video making | `./dod project N <code> --audio`, `./dod sheets N <code>`, fix, `./dod render N <code>` | same |
 | 8 | Save to Drive | `./dod pack N --video-copy`, create day folders, upload, `./dod folder N <code> <id>` | `references/drive.md` |
 | 9 | Audit and report | `./dod audit N`, look at sheets, list Drive folders, `./dod audit N --drive ...`, send report, `./dod mark N done` | `references/audit.md` |
-| 10 | Improve and commit | upgrade `engine/`, `./dod learn ...`, `python3 -m unittest discover -s tests`, commit, push | `references/runbook.md` |
+| 10 | Improve and commit | upgrade `engine/`, `./dod learn ...`, `./dod readme`, `python3 -m unittest discover -s tests`, commit, push | `references/runbook.md` |
 
 The full order of a night, with the clock rules, is `references/runbook.md`. Read it before an unattended run.
 

@@ -140,3 +140,41 @@ def learn(title, text):
     with open(f, "a", encoding="utf-8") as fh:
         fh.write(f"\n## {stamp}: {title.strip()}\n\n{text.strip()}\n")
     print("added to", f)
+
+
+PROGRESS_START, PROGRESS_END = "<!-- progress:start -->", "<!-- progress:end -->"
+
+
+def progress_block(last=7):
+    """The README's progress section: how many days are done and the latest days in a table."""
+    p = core.progress()
+    done = sorted(int(k) for k, v in p.items() if v.get("status") == "done")
+    total = core.total_days()
+    out = [f"**{len(done)} of {total} days done** ({3 * len(done)} of {3 * total} reels)."
+           + (f" Latest: Day {done[-1]}, posting {core.post_date(done[-1]).strftime('%d %b %Y')}." if done else ""), ""]
+    if done:
+        out += ["| Day | Posts | Mahabharata | Ramayana | Secret story | Audit |", "|---|---|---|---|---|---|"]
+        for n in done[-last:][::-1]:
+            try:
+                _, films = core.load_films(n)
+                titles = [films[c]["title"] for c in core.CODES]
+            except SystemExit:
+                titles = [core.row(n, c)["topic"] for c in core.CODES]
+            out.append(f"| {n} | {core.post_date(n).strftime('%d %b %Y')} | " + " | ".join(titles) + f" | {p[str(n)].get('audit_verdict') or '-'} |")
+    return "\n".join(out)
+
+
+def readme():
+    """Rewrite the progress section of README.md (between the two progress markers)."""
+    f = core.REPO / "README.md"
+    text = f.read_text(encoding="utf-8")
+    if PROGRESS_START not in text or PROGRESS_END not in text:
+        print("README.md has no progress markers; nothing changed")
+        return False
+    head, rest = text.split(PROGRESS_START, 1)
+    _, tail = rest.split(PROGRESS_END, 1)
+    new = head + PROGRESS_START + "\n" + progress_block() + "\n" + PROGRESS_END + tail
+    if new != text:
+        f.write_text(new, encoding="utf-8")
+    print("README progress section is up to date")
+    return True

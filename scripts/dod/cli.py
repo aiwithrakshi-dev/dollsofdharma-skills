@@ -16,6 +16,7 @@
   dod audit N [--drive file.json] [--no-ssim]    full audit and report
   dod mark N done|partial [--doc URL] [--note TEXT]   record the outcome in state/progress.json
   dod learn "title" "text"        add a dated entry to learnings/LEARNINGS.md
+  dod readme                      refresh the progress section of README.md
 codes: mb (Mahabharata), rm (Ramayana), hs (Secret / hidden story)
 """
 import argparse
@@ -30,6 +31,7 @@ def main(argv=None):
     sub.add_parser("doctor")
     sub.add_parser("tonight")
     sub.add_parser("status")
+    sub.add_parser("readme")
     for name in ("info", "new"):
         p = sub.add_parser(name)
         p.add_argument("n", type=int)
@@ -53,6 +55,8 @@ def main(argv=None):
         plan.tonight()
     elif a.cmd == "status":
         tools.status()
+    elif a.cmd == "readme":
+        tools.readme()
     elif a.cmd == "info":
         plan.info(a.n)
     elif a.cmd == "new":

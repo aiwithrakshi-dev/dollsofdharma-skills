@@ -42,10 +42,10 @@ the next story while it renders. Never run two renders at once (2 cores).
    `learnings/LEARNINGS.md`). Use it in tonight's reels and check it in the contact sheets. If it misbehaves, drop it for
    tonight and log why: an upgrade never puts 05:00 at risk.
 2. `./dod learn "<what changed>" "<what it fixed, how it was checked, what to try next>"`.
-3. `python3 -m unittest discover -s tests`.
+3. `./dod readme` (refreshes the progress section of the README), then `python3 -m unittest discover -s tests`.
 4. Commit and push:
    - `engine: <what changed>` for the engine upgrade (one commit per upgrade),
-   - `Day NNN: <mb title>; <rm title>; <hs title>` for `days/dayNNN/`, `state/` and `learnings/`.
+   - `Day NNN: <mb title>; <rm title>; <hs title>` for `days/dayNNN/`, `state/`, `learnings/` and `README.md`.
    Never commit `work/`. If the push is refused, say so in the report and leave the commits local.
 
 ## Keeping to the clock
