@@ -25,7 +25,7 @@ def doctor():
         import numpy
         add("python numpy", True, numpy.__version__)
     except Exception:
-        add("python numpy", False, "not importable", "pip install numpy")
+        add("python numpy", False, "not importable", "pip install numpy   (add --break-system-packages if pip refuses)")
     cmd = hf.hf_cmd()
     add("HyperFrames CLI", True, " ".join(cmd), "")
     ch = hf.chrome()
