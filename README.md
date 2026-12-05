@@ -377,10 +377,11 @@ and fire, faces, an automatic staging check) is in [`learnings/LEARNINGS.md`](le
 ## Progress
 
 <!-- progress:start -->
-**2 of 400 days done** (6 of 1200 reels). Latest: Day 2, posting 05 Dec 2026.
+**3 of 400 days done** (9 of 1200 reels). Latest: Day 3, posting 06 Dec 2026.
 
 | Day | Posts | Mahabharata | Ramayana | Secret story | Audit |
 |---|---|---|---|---|---|
+| 3 | 06 Dec 2026 | Bhishma's terrible vow | The king who had everything except a son | The boy who was meant to die at sixteen | PASS |
 | 2 | 05 Dec 2026 | Ganga drowns her seven sons | Is there a perfect man? | The boy who did not know his father's name | PASS |
 | 1 | 04 Dec 2026 | Eight gods stole one cow | The curse that became the first poem | The boy who waited at Death's door | PASS with notes |
 <!-- progress:end -->
