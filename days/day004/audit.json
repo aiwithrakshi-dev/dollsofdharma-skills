@@ -1,0 +1,374 @@
+{
+ "day": 4,
+ "date": "2026-12-07",
+ "weekday": "Monday",
+ "made_at": "2026-12-06T02:24:01+05:30",
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 0,
+ "films": {
+  "mb": {
+   "series": "Mahabharata",
+   "title": "Bhishma carries off three princesses",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 004 Mahabharata - Bhishma carries off three princesses.mp4, 66.0 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.4 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.0 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 152 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "13 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 26 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "127 spoken words (want 85 to 140), hook 12 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Tomorrow: Amba's revenge. Follow so you don't miss it."
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "5 lines, 5 lowercase hashtags, 588 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Adi Parva (Sambhava), how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "13 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.28 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.987 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Looked at all 12 frames. The hook reads in the first frame: three princesses in a row in the chariot, Bhishma behind them, the hall and the kings behind. Captions are clear of every face. Rough parts: the princesses rise into the chariot rather than being lifted by hand; the pursuing kings wear no visible armour."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "3 files: script 1, caption 1, video 1, video 7.28 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 004 - 07 Dec 2026",
+   "folder_id": "1MbolNT1Y_LoU0C61BbSXXvKAzYQKrsTT"
+  },
+  "rm": {
+   "series": "Ramayana",
+   "title": "The sage who had never seen a woman",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 004 Ramayana - The sage who had never seen a woman.mp4, 63.6 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.4 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.0 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 138 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "14 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 23 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "130 spoken words (want 85 to 140), hook 12 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Tomorrow: A bowl of payasam and four princes. Follow so you don't miss it."
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "5 lines, 5 lowercase hashtags, 643 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 90%, source: Bala Kanda, sargas 9 to 11, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "13 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.22 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.988 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Looked at all 12 frames. The hook reads: the horned young sage on the left, three dancers on the right. Captions are clear of every face. Rough part: in the rain shot the bowing king overlaps the sage's shoulder."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "3 files: script 1, caption 1, video 1, video 7.22 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 004 - 07 Dec 2026",
+   "folder_id": "1eoXdEA_VAhpdQJnj32eBzYaWz-rI-aOd"
+  },
+  "hs": {
+   "series": "Secret Stories",
+   "title": "Why the moon grows and shrinks",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 004 Hidden story - Why the moon grows and shrinks.mp4, 42.1 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.4 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.2 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 58 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "15 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 29 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "128 spoken words (want 85 to 140), hook 11 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Tomorrow: The sage who drank the ocean. Follow so you don't miss it."
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "5 lines, 5 lowercase hashtags, 628 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 90%, source: Mahabharata, Shalya Parva (Balarama's pilgrimage), how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "12 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.23 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.994 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Looked at all 12 frames. The hook reads: full moon, ring of twenty-seven stars, Rohini red at lower right. Captions are clear of every figure. Rough part: the cloud floor of Daksha's court is very bright."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "3 files: script 1, caption 1, video 1, video 7.23 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 004 - 07 Dec 2026",
+   "folder_id": "1kstLHnJnfput8JaUKt9_h5ZUB_BK1dyU"
+  }
+ }
+}

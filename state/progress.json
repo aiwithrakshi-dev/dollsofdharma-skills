@@ -39,5 +39,18 @@
   },
   "audit_doc": "https://docs.google.com/document/d/1g2I_NPI6V6KK0_hdxklEO27pPp_isBMw5-TYBgsdOsE/edit",
   "note": "Built by hand in the working chat on 5 Dec, in Drive at 10:37 IST, a day before posting. The scheduled run failed at start on 4 and 5 Dec."
+ },
+ "4": {
+  "status": "done",
+  "posts": "2026-12-07",
+  "made": "2026-12-06",
+  "audit_sent": "2026-12-06",
+  "audit_verdict": "PASS",
+  "drive": {
+   "mb": "1MbolNT1Y_LoU0C61BbSXXvKAzYQKrsTT",
+   "rm": "1eoXdEA_VAhpdQJnj32eBzYaWz-rI-aOd",
+   "hs": "1kstLHnJnfput8JaUKt9_h5ZUB_BK1dyU"
+  },
+  "audit_doc": "https://docs.google.com/document/d/1ityDcWwdtr1avNNXZGrgmezQkIdLqSzVhwGkFlpFyT0/edit"
  }
 }

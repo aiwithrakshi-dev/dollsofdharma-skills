@@ -1,0 +1,24 @@
+# Calls taken without asking
+- Built one day ahead, as planned: Day 4 posts on Monday 7 Dec. Day 3, which posts today, was already in Drive with its audit sent.
+- Mahabharata: the calendar script had every king attack Bhishma in the hall. In the text the kings arm themselves and chase him on the road, so the line became "The kings put on their armour and chased him, raining arrows".
+- Mahabharata: Amba's words are placed before the wedding, as in the text. The single combat on the road with Shalva (called Salya in Ganguli's translation) is left out for time. The text says heads were cut off in the fight; the reel shows only broken bows and falling banners, and no one is struck.
+- Ramayana: "he thought they were strange and beautiful sages" was replaced by the welcome with fruit and water that Valmiki describes. That detail, and the boat in the calendar's visual hook, belong to the Mahabharata's telling of the story, not to these sargas.
+- Ramayana: "only this pure young sage could bring it" became "the priests told King Romapada: bring that young sage here". "Years later" was cut, because the text gives no interval.
+- Ramayana: the text's courtesans are called "court dancers" in the narration, on screen and in the Instagram caption.
+- Ramayana: the sage's small horn is shown but not spoken of. It comes from his name and from the Mahabharata's telling.
+- Hidden story: "stars" became "constellations". "Treat your wives alike" was added to Daksha's terms, because the text makes it part of the softened curse. The worship of Mahadeva at Prabhasa and the name Somnath are left out. Fact score kept at 90.
+- All three scripts were trimmed to 127 to 130 words, so there is a rest of about 1.5 to 1.9 seconds between lines.
+- The script documents now take the source, the fact note and the visual hook from films.py where the fact check moved away from the calendar row. data/calendar.json was not changed.
+- Engine upgrades made and used tonight: idle life on every doll (breath, blink, head drift), rain, a moon with phases, banners, a chariot rig, a fire with a bright core and embers. Pipeline: the contact sheets now show the on-screen captions; the audit document carries these run notes.
+- The repository this session could reach is aiwithrakshi-dev/dollsofdharma-skill (without the final s of the task text). Everything was pushed there.
+
+# Not verified
+- Pronunciation. The narration was measured, not listened to. Names to check by ear: Vichitravirya, Ambalika, Kashi (Mahabharata); Rishyashringa, Romapada, Shanta, Dasharatha, Ayodhya, payasam (Ramayana); Daksha, Soma, Rohini, Sarasvati (hidden story).
+- Each story rests on one translation of its source, read in full tonight: K. M. Ganguli for the two Mahabharata passages, Desiraju Hanumanta Rao's prose for the three sargas of Valmiki. Section numbers (Adi Parva 102, Shalya Parva 35) are Ganguli's; other editions number differently.
+- The Instagram handle @theeternalminute is still marked unconfirmed in data/config.json.
+
+# ElevenLabs
+- Credits used tonight: 2,177 (narration 729 + 717 + 731, one take per reel; the three series themes were fetched at no cost). Left: 21,045 of 196,360. The allowance resets on 6 Dec at about 14:45 IST.
+
+# Times (IST, 6 Dec)
+- Run started 00:55. In Drive: Mahabharata 01:46, Ramayana 02:05, hidden story 02:18. Audit passed 02:24.

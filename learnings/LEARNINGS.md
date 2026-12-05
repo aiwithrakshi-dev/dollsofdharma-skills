@@ -42,21 +42,20 @@ What had to be fixed by hand, and the rule each fix became:
 
 ## Backlog: movement and visual upgrades to make, one or two a night
 
-1. Blink and eye darts on every doll (setEyes on a seeded timer), so held shots are alive.
+1. ~~Blink on every doll, so held shots are alive.~~ Done on Day 4 (`idle`). Still to do: eye darts.
 2. Head turns that lead body turns by a few frames; heads track whoever is speaking.
 3. Walk cycle: add a bob, a lean into the direction of travel and arm counter-swing with ease in and out.
 4. Anticipation and settle on big gestures (a small opposite move before, an overshoot after).
-5. Breathing: a slow chest and shoulder rise on idle figures.
+5. ~~Breathing on idle figures.~~ Done on Day 4 (`idle`).
 6. Cloth and hair secondary motion: sash, hem and bun lag behind turns.
 7. Camera: slow push-ins and small handheld drift inside shots instead of locked frames; rack between two subjects.
 8. Light: a rim light on the lead figure; ground contact shadows; dust or pollen motes in shafts of light.
-9. Water, fire and sky: richer river surface, embers from fires, drifting clouds and a moving sun or moon.
+9. Water, fire and sky: richer river surface, drifting clouds and a moving sun. (Embers and a fire with a bright core, rain, and a moon with phases: done on Day 4.)
 10. Faces: brows and mouth shapes for anger, grief, wonder (stern exists; add the rest).
 11. Automatic staging check in Node (no browser): import a story, call `poseAt(t)` every half second, and flag frames
     where no cast member is inside the camera frustum, where the lead's head is in the caption band, or where the camera
     is inside a prop. It would catch empty and badly framed shots before a contact sheet is even made.
-12. Captions in the contact sheets: `dod sheets` shows the 3D picture only; load the caption layer too so overlaps with
-    faces are caught before rendering instead of in the audit.
+12. ~~Captions in the contact sheets.~~ Done on Day 4 (`scripts/shots.mjs`).
 13. Sound effects: a small set of generated effects (river, fire, wind, a bell) placed on the beats.
 
 ## 05 Dec 2026: Engine: horse, lamp, palace
@@ -66,3 +65,11 @@ makeHorse() (gallop), makeLamp() (set on/flicker) and makePalace() added to engi
 ## 05 Dec 2026: Engine: chariot and linga
 
 makeChariot() (wheels, roll) and makeLinga() moved from the Day 3 stories into engine/world/stage.js so later stories reuse them. Three staging rules added from Day 3: nothing between camera and subject; a blow that must not land is shot high and wide; riders behind a team are shot at chest height.
+
+## 06 Dec 2026: Engine: idle life, rain, a moon with phases, banners, a chariot rig, a fire with a heart
+
+Day 4. idle(d, t, k) in stage.js gives every visible doll a slow breath, a blink on a seeded timer and a small drift of the head; it writes a new neck group (dolls.js), the tilt height and the eyelids as plain functions of t, so it never accumulates and never fights a shot's own head turns. All three Day 4 stories call it for every visible doll after the shot acts. makeRain (instanced streaks, amount 0 to 1) ended the drought in the Ramayana reel; makeMoon (a shader disc with a lit fraction and a lit side, soft maria, a halo) carried the hidden story; makeBanner (wave, topple) and makeRig (chariot and team with run(tau, amt)) came out of the Mahabharata chase and are used by two reels. makeFire was one opaque cone that read as a traffic cone: it is now five tongues drawn core last, with logs, a halo and embers. Checked in the contact sheets of all three reels. Next: head turns that lead body turns, a walk with a lean, a rim light on the lead figure.
+
+## 06 Dec 2026: Sheets: the captions are in the contact sheet now
+
+Day 4. dod sheets used to show the 3D picture alone, because the caption layer is a sub-composition that only the HyperFrames runtime loads. scripts/shots.mjs now loads compositions/titles.html into the page, loads the caption font, runs its timeline and shows each caption clip only inside its own window, so a caption that covers a face is caught before twenty minutes of rendering instead of in the audit. DOD_SHEET_CAPTIONS=0 gives the bare picture. Framing lessons from the first Day 4 sheets (all three reels made the same mistakes): a crowned doll of scale 1.3 is 4 units tall and 2 wide, so two of them need the camera 13 to 14 units away; riders stand short in front and tall behind; aim at the top of the tallest head minus 0.06 x distance; small features (a horn, a crescent) are modelled half again as large and pale. Render housekeeping: killing only the Python of a render leaves its HyperFrames child holding the render lock (runbook, If something is broken).
