@@ -62,12 +62,14 @@ def run(n, video_copy=False, redo=False):
         label = r["series"]
         doc = (f"<h1>Day {n} · {label} · {e(F['title'])}</h1><p>Posting date: {info['weekday']} {info['date']}. "
                "Video: 60 seconds, 1080 x 1920, narrated in Rakshith's voice.</p>")
-        doc += f"<h2>Source and fact score</h2><p>{e(str(r['source']))}. Fact score: {r['fact']}%. {e(str(r['fact_note']))} ({e(str(r['checked']))})</p>"
+        # films.py may correct what the calendar says once the story has been read in its source: source, fact, fact_note, visual
+        src_, fact_, note_ = F.get("source", r["source"]), F.get("fact", r["fact"]), F.get("fact_note", r["fact_note"])
+        doc += f"<h2>Source and fact score</h2><p>{e(str(src_))}. Fact score: {fact_}%. {e(str(note_))} ({e(str(r['checked']))})</p>"
         rs = research_lines(n, code)
         if rs:
             doc += "<h2>Research and fact check</h2><ul>" + "".join(f"<li>{e(l)}</li>" for l in rs) + "</ul>"
         doc += (f"<h2>Voice hook (first 3 seconds)</h2><p>{e(F['lines'][0])}</p><h2>On-screen text hook</h2><p>{e(' / '.join(F['caps'][0][3]) if F['caps'] else str(r['text_hook']))}</p>"
-                f"<h2>Visual hook (first shot)</h2><p>{e(str(r['visual_hook']))}</p>")
+                f"<h2>Visual hook (first shot)</h2><p>{e(str(F.get('visual', r['visual_hook'])))}</p>")
         doc += "<h2>Narration script (as recorded)</h2>" + "".join(f"<p>{e(l)}</p>" for l in F["lines"])
         doc += f"<h2>CTA (last line)</h2><p>{e(F['lines'][-1])}</p>"
         doc += "<h2>Captions on screen</h2><ul>" + "".join("<li>" + e(" / ".join(c[3])) + "</li>" for c in F["caps"]) + "</ul>"

@@ -23,10 +23,37 @@ page.on("pageerror", (e) => { errs++; console.log("[pageerror]", (e.stack || e.m
 await page.goto(`http://localhost:${port}/index.html`, { waitUntil: "load" });
 const be = await page.evaluate(async () => { const r = window.__hf && window.__hf.buildReady; if (!r) return 'no buildReady'; try { await Promise.all(Object.values(r)); return null; } catch (e) { return String(e && e.stack || e); } });
 if (be) console.log('[build]', be.slice(0, 1200));
+// The on-screen captions live in a sub-composition that only the HyperFrames runtime loads. Load it here too, so the
+// sheet shows where the words sit over the picture (set DOD_SHEET_CAPTIONS=0 for the 3D picture alone).
+if (process.env.DOD_SHEET_CAPTIONS !== "0") {
+  const ce = await page.evaluate(async () => {
+    try {
+      const host = document.querySelector("[data-composition-src]");
+      if (!host) return "no caption layer in the page";
+      if (!window.gsap) return "gsap did not load";
+      const holder = document.createElement("div");
+      holder.innerHTML = await (await fetch(host.getAttribute("data-composition-src"))).text();
+      const frag = holder.querySelector("template").content;
+      const code = [...frag.querySelectorAll("script")].map((x) => { const c = x.textContent; x.remove(); return c; });
+      const font = document.createElement("link");
+      font.rel = "stylesheet"; font.href = "https://fonts.googleapis.com/css2?family=League+Gothic&display=swap";
+      document.head.appendChild(font);
+      host.appendChild(frag);
+      await Promise.race([document.fonts.load('112px "League Gothic"'), new Promise((r) => setTimeout(r, 2500))]);
+      for (const c of code) { const el = document.createElement("script"); el.textContent = c; document.body.appendChild(el); }
+      await document.fonts.ready;
+      await new Promise((r) => setTimeout(r, 200));
+      return window.__timelines && window.__timelines.titles ? null : "the caption timeline did not start";
+    } catch (e) { return String((e && e.message) || e); }
+  });
+  console.log(ce ? "captions: not shown (" + ce + ")" : "captions: shown");
+}
 const files = [];
 for (const t of times) {
   const t0 = Date.now();
-  await page.evaluate(async (time) => { const ps = []; window.dispatchEvent(new CustomEvent("hf-seek", { detail: { time, waitUntil: (p) => ps.push(p) } })); await Promise.all(ps); const tls = window.__timelines || {}; for (const k in tls) { try { tls[k].seek(time, false); } catch (e) {} } window.dispatchEvent(new CustomEvent("dev-seek", { detail: { time } })); }, t);
+  await page.evaluate(async (time) => { const ps = []; window.dispatchEvent(new CustomEvent("hf-seek", { detail: { time, waitUntil: (p) => ps.push(p) } })); await Promise.all(ps); const tls = window.__timelines || {}; for (const k in tls) { try { tls[k].seek(time, false); } catch (e) {} } window.dispatchEvent(new CustomEvent("dev-seek", { detail: { time } }));
+    // caption clips are shown only inside their own window, as the HyperFrames runtime does
+    document.querySelectorAll("#titles .clip[data-start]").forEach((el) => { const a = Number(el.dataset.start), b = a + Number(el.dataset.duration); el.style.visibility = time >= a && time < b ? "visible" : "hidden"; }); }, t);
   const f = path.join(outDir, `t${String(t.toFixed(2)).padStart(6, "0")}.jpg`);
   await page.screenshot({ path: f, type: "jpeg", quality: 88 });
   files.push(f); process.stdout.write(`${t}s:${Date.now() - t0}ms `);

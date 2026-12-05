@@ -65,4 +65,9 @@ the next story while it renders. Never run two renders at once (2 cores).
 - A connector is missing or refuses: do every stage that does not need it, mark the day `partial`, say what was not done.
 - The work area is gone: `./dod new N` rebuilds it; themes come back from ElevenLabs by generation id; earlier days'
   renders are in Drive and in the owner's chat, they are not needed again.
+- A render has to be stopped: `pkill -f "dod.py render"; pkill -f hyperframes; pkill -f chrome`, then delete
+  `~/.cache/hyperframes/locks/render.lock` and the half-made `work/dayNNN/out/<code>/` pieces. Killing only the Python
+  leaves its HyperFrames child running, and the next render waits on the lock behind it.
+- To queue the next reel behind a running render:
+  `while pgrep -f "dod.py render N <code>" >/dev/null; do sleep 5; done; ./dod render N <next>`.
 - The repository is gone: clone it again and run `./dod doctor`. `references/schedule.md` covers a machine from nothing.
