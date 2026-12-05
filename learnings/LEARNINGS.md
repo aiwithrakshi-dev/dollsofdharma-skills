@@ -17,6 +17,29 @@ What had to be fixed by hand, and the rule each fix became:
 - A fallen figure hidden behind a prop: roll about Z, land on clear ground, hide legs.
 - Narration rests too long early, music too loud under voice: short rests early and long late; duck the theme to 0.25.
 
+## Day 2 (5 Dec 2026): built by hand in the working chat after the first scheduled run failed at start
+
+- **Eyes are state.** `setEyes` changes a scale that `reset()` does not put back, so a doll that closed its eyes in one
+  shot kept them closed in the next, and a piece rendered on its own could differ from the same seconds in a full
+  render. Every story's `poseAt` now opens the eyes of every doll that uses `setEyes` before the shot acts.
+- **A vertical frame is 0.37 wide per unit of distance.** Day 2's first contact sheets had the same fault in all three
+  reels: cameras 3 to 5 units from the subject, so one face filled the frame and the second figure was cut off. A
+  two-figure shot needs 9 to 10 units; a figure with a prop in its hands needs 7. Children (scale 0.7 to 0.8) tempt the
+  camera closer: resist it, and aim lower instead.
+- **Staging in depth needs the far figure off the axis.** A follower directly behind the leader is hidden. Put the
+  follower 1.2 to 1.5 to one side and 3 units back.
+- **Short arms.** A doll's raised hand stops below the top of its own head: nothing can be "lifted overhead". Hold props
+  in front (the great bow is planted and bent, not lifted).
+- **Point lights blow out lacquer at close range.** A fire's light at intensity 14, two units from a turmeric torso,
+  burned it white. 1 to 5 is enough beside a doll.
+- **Caption fractions follow syllables, not words.** For a spoken list ("brave, truthful, grateful...") count syllables
+  and commas to find where the list starts, and split the caption there.
+- **Dramatic additions are checked against the text too.** The calendar script for Satyakama had other students waiting
+  for him to be thrown out; the Upanishad names no other students, so the line was cut and the students on screen sit at
+  their lesson and take no part.
+- Engine: `makePalace()` (pillared hall with throne) and `makeLamp()` (clay lamp with `set(on, t, k)`) moved into
+  `engine/world/stage.js` after two stories needed each on the same day.
+
 ## Backlog: movement and visual upgrades to make, one or two a night
 
 1. Blink and eye darts on every doll (setEyes on a seeded timer), so held shots are alive.
@@ -35,3 +58,7 @@ What had to be fixed by hand, and the rule each fix became:
 12. Captions in the contact sheets: `dod sheets` shows the 3D picture only; load the caption layer too so overlaps with
     faces are caught before rendering instead of in the audit.
 13. Sound effects: a small set of generated effects (river, fire, wind, a bell) placed on the beats.
+
+## 05 Dec 2026: Engine: horse, lamp, palace
+
+makeHorse() (gallop), makeLamp() (set on/flicker) and makePalace() added to engine/world/stage.js; stories reset eye state every frame.

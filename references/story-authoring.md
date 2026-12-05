@@ -100,7 +100,8 @@ Imports may only come from `./kit.js`, `./dolls.js`, `./stage.js` and `./beats.j
   hemisphere light, sun (colour, opacity, direction, size), stars and ground colour.
 - **Props** (`stage.js`): `makeTree(h, leaf, lean)`, `makeHut(s)`, `makeCow({hex, horn, thin, bell})` + `stepLegs`,
   `makeCrane(hex)` (`setWings(fold, flap)`), `makeRiver(wid, len, cA, cB)` (`.mesh`, `.tick(t)`, `.tint`),
-  `makeFire(s)` (`.root`, `.tick(t)`), `makeGate()`, `makeLotus(r, hex)`, `makeCloud(s)`, `makeGlow(hex, size)`, `makeLink(material, radius)`.
+  `makeFire(s)` (`.root`, `.tick(t)`), `makeGate()`, `makeLotus(r, hex)`, `makeCloud(s)`, `makeGlow(hex, size)`, `makeLink(material, radius)`,
+  `makeLamp(s)` (`.root`, `.set(on, t, k)`), `makePalace()` (pillared hall open to +Z, throne at z = -13.4).
 - **Dolls** (`dolls.js`): `makeDoll({skin, lower, upper, hem, band, sashAcross, hair, beard, bun, female, tilak: "line"|"dot", stern, scale})`
   returns `{root, tilt, squash, head, armL, armR, crownSlot, scale}`. Also `makeCrown`, `makeBow`, `makeArrow`, `makeMace`, `makeWarrior`, `makeHorse`.
 - **Posing** (`stage.js`): `place(d, x, z, yaw, y)`, `face(d, x, z)`, `arms(d, lFwd, lOut, rFwd, rOut)`, `pray(d, u)`,
@@ -124,6 +125,12 @@ A new prop that a second story could use belongs in `engine/world/stage.js`, not
 - **Birds and animals at rest** need a rest pose of their own (folded wings), not the action pose held still.
 - **At least three different settings** per reel and one establishing shot; change the look when the story turns.
 - **No harm on screen.** Cut away, use light, silhouette or the reaction of a witness.
+- **Eyes are state:** `reset()` does not reopen eyes. In `poseAt`, call `setEyes(d, 1)` for every doll a shot may close.
+- **Distance:** two figures side by side need the camera 9 to 10 units away, one figure with a prop 7. Small dolls
+  (children) do not change this: aim lower, do not move closer.
+- **Followers** stand 1.2 to 1.5 to one side of the leader, not behind: directly behind is hidden.
+- **Arms are short:** a raised hand ends below the top of the head. Props are held in front, not overhead.
+- **Point lights** beside a doll: intensity 1 to 5. More burns lacquer white.
 - **Contact sheet every shot** (`./dod sheets N <code>`; give times as `t1,t2,...` to look closer) before rendering.
 
 ## Build and render

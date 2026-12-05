@@ -321,6 +321,72 @@ export function makeCloud(s = 1) {
   g.scale.setScalar(s);
   return g;
 }
+// A horse. Faces +Z, stands on y = 0, about 2.3 tall at the ears. gallop(phase, amt) swings the legs and the body.
+export function makeHorse({ hex = 0xfdfaf2, mane = 0xd9c9a0, tack = C.vermilion, garland = true } = {}) {
+  const coat = lacquer(hex), INK = lacquer(C.ink), hair = lacquer(mane);
+  const root = new THREE.Group(), tilt = new THREE.Group();
+  root.add(tilt);
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.4, 1.0, 6, 14), coat);
+  body.rotation.x = Math.PI / 2; body.position.y = 1.25; body.castShadow = true;
+  const neck = cyl(0.17, 0.27, 0.9, coat, 0, 1.72, 0.78, 12); neck.rotation.x = 0.62;
+  const head = new THREE.Group(); head.position.set(0, 2.08, 1.05);
+  const skull = ball(1, coat); skull.scale.set(0.17, 0.2, 0.36); skull.position.set(0, -0.05, 0.16); skull.rotation.x = 0.55;
+  head.add(skull, ball(0.035, INK, -0.14, 0.03, 0.1), ball(0.035, INK, 0.14, 0.03, 0.1));
+  for (const sx of [-1, 1]) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 6), coat); ear.position.set(sx * 0.1, 0.2, -0.04); head.add(ear); }
+  const maneM = ball(1, hair, 0, 1.88, 0.6); maneM.scale.set(0.06, 0.44, 0.3); maneM.rotation.x = 0.62;
+  const tail = cyl(0.03, 0.09, 0.95, hair, 0, 0.98, -1.0, 8); tail.rotation.x = -0.35;
+  tilt.add(body, neck, head, maneM, tail, box(0.86, 0.06, 0.62, lacquer(tack), 0, 1.66, 0), box(0.05, 0.42, 0.62, lacquer(tack), -0.41, 1.44, 0), box(0.05, 0.42, 0.62, lacquer(tack), 0.41, 1.44, 0));
+  if (garland) { const g = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.06, 8, 20), lacquer(0xff8a3c)); g.position.set(0, 1.5, 0.62); g.rotation.x = -0.95; tilt.add(g); }
+  const legs = [];
+  for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+    const p = new THREE.Group();
+    p.position.set(sx * 0.24, 1.0, sz * 0.5);
+    p.add(cyl(0.06, 0.075, 0.98, coat, 0, -0.49, 0, 8), ball(0.085, INK, 0, -0.96, 0));
+    tilt.add(p); legs.push(p);
+  }
+  const gallop = (ph, amt = 0.7) => {
+    legs.forEach((l, i) => (l.rotation.x = Math.sin(ph + (i < 2 ? 0 : 2.0) + (i % 2 ? 0.45 : 0)) * amt));
+    tilt.rotation.x = 0.07 * Math.sin(ph) * amt; tilt.position.y = 0.1 * Math.abs(Math.sin(ph)) * amt; head.rotation.x = 0.12 * Math.sin(ph + 1) * amt;
+  };
+  return { root, tilt, legs, head, gallop };
+}
+// A clay lamp, about 0.2 high. set(on, t, k): on 0..1 lights it, t and k make it flicker.
+export function makeLamp(s = 1) {
+  const g = new THREE.Group();
+  const bowl = turned([[0, 0], [0.1, 0], [0.17, 0.06], [0.15, 0.1], [0, 0.1]], paint(0xb5552f), 14);
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.16, 8), glowMat(0xffd76a));
+  flame.position.set(0.1, 0.19, 0);
+  const halo = makeGlow(0xffb347, 0.75);
+  halo.position.set(0.1, 0.2, 0);
+  g.add(bowl, flame, halo);
+  g.scale.setScalar(s);
+  const set = (on, t = 0, k = 0) => { flame.visible = on > 0.02; flame.scale.set(on, on * (1 + 0.15 * Math.sin(t * 15 + k)), on); halo.material.opacity = 0.5 * Math.min(1.4, on) * (0.85 + 0.15 * Math.sin(t * 13 + k)); };
+  set(0);
+  return { root: g, flame, halo, set };
+}
+// A pillared hall, open towards +Z: a carpet down the middle, four pairs of pillars at x = +-2.75,
+// a back wall at z = -15 with a red niche and a gold sun disc, and a throne at z = -13.4. About 6 high.
+export function makePalace() {
+  const g = new THREE.Group();
+  const wallM = paint(0xe6d3ac), redM = lacquer(C.maroon), goldM = metal(C.gold);
+  g.add(box(3.0, 0.05, 24, lacquer(0x9a1f2c), 0, 0.03, -4));
+  for (const sx of [-1, 1]) {
+    for (const z of [1.5, -3, -7.5, -12]) {
+      const p = turned([[0.6, 0], [0.64, 0.18], [0.44, 0.42], [0.38, 5.4], [0.52, 5.62], [0.66, 5.86], [0, 5.86]], wallM, 18);
+      p.position.set(sx * 2.75, 0, z);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.06, 6, 20), goldM);
+      band.rotation.x = Math.PI / 2;
+      band.position.set(sx * 2.75, 1.0, z);
+      g.add(p, band);
+    }
+    g.add(box(0.9, 0.5, 15.6, redM, sx * 2.75, 6.1, -5.25));
+  }
+  g.add(box(18, 11, 0.6, paint(0xc99f66), 0, 5.5, -15.2), box(4.4, 6.4, 0.3, redM, 0, 3.2, -14.8), box(2.3, 0.9, 1.5, goldM, 0, 0.45, -13.4), box(2.3, 3.0, 0.3, lacquer(C.vermilion), 0, 2.0, -14.1));
+  const disc = cyl(1.2, 1.2, 0.1, goldM, 0, 5.3, -14.55, 28);
+  disc.rotation.x = Math.PI / 2;
+  g.add(disc);
+  return g;
+}
 // A thin rod between two points: a rope, a ray, a line of light.
 export function makeLink(material, radius = 0.02) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 6), material);
