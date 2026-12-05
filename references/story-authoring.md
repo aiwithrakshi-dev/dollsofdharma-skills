@@ -35,6 +35,8 @@ FILMS = {
   (2 rows: big name, small title; stays 1.9 s after the line), `end` (4 rows: TOMORROW, two topic rows, FOLLOW FOR DAY N+1; holds to 60 s).
 - `bg`: colour behind the first shot while the page loads. `ready` must equal `READY` in the story file.
 - `out`: file name, letters, digits, spaces, dots and dashes only.
+- Optional, when the fact check or the staging moved away from the calendar row: `visual` (the first shot as filmed),
+  `source`, `fact` and `fact_note`. `dod pack` puts these in the script document in place of the calendar's.
 
 `./dod lint N` checks all of this before any audio or render time is spent.
 
@@ -103,11 +105,16 @@ Imports may only come from `./kit.js`, `./dolls.js`, `./stage.js` and `./beats.j
   `makeFire(s)` (`.root`, `.tick(t)`), `makeGate()`, `makeLotus(r, hex)`, `makeCloud(s)`, `makeGlow(hex, size)`, `makeLink(material, radius)`,
   `makeLamp(s)` (`.root`, `.set(on, t, k)`), `makePalace()` (pillared hall open to +Z, throne at z = -13.4),
   `makeChariot({body, rail})` (`.root`, `.wheels`, `.roll(t, speed)`; faces +Z, riders at y 1.15, horses at z 3.6),
-  `makeLinga({hex, bands})` (1.7 high on its base).
+  `makeRig({coat, coat2, banner})` (a chariot with its two horses: `.root`, `.car`, `.hs`, `.banner`, `.run(tau, amt)`),
+  `makeLinga({hex, bands})` (1.7 high on its base), `makeBanner(hex, h)` (`.root`, `.wave(t, k)`; topple it by
+  rotating `root` about Z), `makeRain({n, w, d, h})` (`.root`, `.tick(t, amount)`), `makeMoon(r)` (a disc facing +Z:
+  `.root`, `.setPhase(p, side)`; with a look whose own sun is switched off).
 - **Dolls** (`dolls.js`): `makeDoll({skin, lower, upper, hem, band, sashAcross, hair, beard, bun, female, tilak: "line"|"dot", stern, scale})`
   returns `{root, tilt, squash, head, armL, armR, crownSlot, scale}`. Also `makeCrown`, `makeBow`, `makeArrow`, `makeMace`, `makeWarrior`, `makeHorse`.
 - **Posing** (`stage.js`): `place(d, x, z, yaw, y)`, `face(d, x, z)`, `arms(d, lFwd, lOut, rFwd, rOut)`, `pray(d, u)`,
-  `bow(d, u)`, `walk(d, phase, amt)`, `setEyes(d, open)`, `reset(d)`.
+  `bow(d, u)`, `walk(d, phase, amt)`, `setEyes(d, open)`, `reset(d)`, and `idle(d, t, k)`: a breath, a seeded blink and
+  a small drift of the head. Call it for every visible doll after the shot has posed it
+  (`actors.forEach((a, k) => a.root.visible && idle(a, t, k))` in `poseAt`); it never accumulates.
 - **Timing** (`kit.js`): `clamp`, `lerp`, `smooth`, `ramp(t, a, b, ease)` 0 to 1 between two times, `win(t, a, b, e)` up
   then down, `curve(keys)`, `track(keys)`, `colorTrack(keys)`, `E` easings, `mulberry(seed)` and `hash(i, k)` for repeatable randomness.
 - **Making new things** (`kit.js`): `turned(profile, material)` lathe shapes, `ball`, `box`, `cyl`, `group`, materials
@@ -139,6 +146,19 @@ A new prop that a second story could use belongs in `engine/world/stage.js`, not
   next shot shows the other figure already bowed. Never a close two-shot of the strike.
 - **Vehicles and animals in front of riders** are shot level with the riders' chests (camera y about 3.4 for a
   chariot), or the team fills the frame and the riders are lost.
+- **Riders in a vehicle:** the short ones stand in a row at the front (z +0.62), the tall driver behind them
+  (z -0.55), camera at y 4.5 looking level. With the driver in front, everyone behind him is hidden.
+- **Big dolls need distance.** A doll of scale 1.3 with a crown is 4 units tall and almost 2 wide. Count 1.6 units of
+  frame width for each scale-1 doll standing shoulder to shoulder, and divide by 0.37 for the camera distance: two
+  kings face to face need 13 to 14 units, not 10.
+- **Aim point:** `at.y` = the top of the tallest head (crown included) minus 0.06 x the camera distance keeps crowns
+  just under the caption band; for bare heads use the head centre plus 0.065 x the distance.
+- **Small features are made big and pale:** a horn, a crescent, a plate of sweets is modelled half again as large as
+  life and in a colour that stands off the hair or the cloth behind it.
+- **Night sky shots** use a lifted gradient (top 0x0b1440, mid 0x2a418c) and bright star sprites (size 2, opacity
+  0.5 to 0.7), or the first frame fails the brightness check and reads as a black screen on a phone.
+- **A shared material for anything that changes colour** (leaves that wither): build those meshes on one material of
+  their own, not on `lacquer()`, whose materials are shared across the whole stage.
 - **Contact sheet every shot** (`./dod sheets N <code>`; give times as `t1,t2,...` to look closer) before rendering.
 
 ## Build and render

@@ -179,9 +179,12 @@ export function makeDoll(o) {
   }
 
   // Head
+  // The neck carries the head: idle() turns the neck, stories turn the head, so the two never fight.
+  const neck = new THREE.Group();
+  neck.position.y = 1.98;
+  squash.add(neck);
   const head = new THREE.Group();
-  head.position.y = 1.98;
-  squash.add(head);
+  neck.add(head);
   head.add(ball(0.42, skin));
   const hairMat = o.hair ? lacquer(o.hair) : INK;
   const hair = new THREE.Mesh(capGeo, hairMat);
@@ -247,7 +250,7 @@ export function makeDoll(o) {
 
   const s = o.scale || 1;
   root.scale.setScalar(s);
-  return { root, tilt, squash, head, armL, armR, crownSlot, scale: s };
+  return { root, tilt, squash, neck, head, armL, armR, crownSlot, scale: s };
 }
 
 // A mace: grip at the origin, head up along +Y.

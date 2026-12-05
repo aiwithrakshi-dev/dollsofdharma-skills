@@ -1,6 +1,6 @@
 // The shared stage for the daily reels: sky, light, ground, a few props, and small helpers for
 // posing the dolls. A story builds its sets into zones and lists its shots; apply() draws one frame.
-import { THREE, C, clamp, lerp, lacquer, paint, metal, glowMat, turned, ball, box, cyl, group } from "./kit.js";
+import { THREE, C, clamp, lerp, hash, lacquer, paint, metal, glowMat, turned, ball, box, cyl, group } from "./kit.js";
 
 // top/mid/bot: sky. fog: [colour, near, far]. key: [colour, strength]. hemi: [sky, ground, strength].
 // sun: [colour, opacity, direction, size]. stars: 0..1. ground: colour.
@@ -277,18 +277,29 @@ export function makeRiver(wid = 14, len = 140, cA = 0x2f7fb8, cB = 0x9fd4f0) {
   m.position.y = 0.03;
   return { mesh: m, tick: (t) => (u.uT.value = t), tint: (a, b) => { u.cA.value.set(a); u.cB.value.set(b); } };
 }
+// A fire about 1.1 high: five tongues of flame drawn core-last so the bright heart shows through the red outside,
+// three logs, a halo and a few embers that rise and fade. tick(t, k) makes it flicker (k = seed).
 export function makeFire(s = 1) {
   const g = new THREE.Group();
-  const cones = [[0.34, 0.95, 0xff5a1e, 0], [0.24, 0.75, 0xff9a2a, 0.08], [0.13, 0.5, 0xffe27a, 0.12]].map(([r, h, hex, y]) => {
-    const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 10), glowMat(hex));
-    m.position.y = h / 2 + y;
+  const flame = (hex, op) => new THREE.MeshBasicMaterial({ color: hex, fog: false, transparent: true, opacity: op, depthWrite: false });
+  const cones = [[0, 0, 0.36, 1.1, 0xf04a14, 0.9, 1], [0.17, 0.05, 0.2, 0.72, 0xff6a1a, 0.9, 2], [-0.18, -0.03, 0.2, 0.64, 0xff6a1a, 0.9, 2], [0.02, 0.08, 0.24, 0.84, 0xffa22e, 0.95, 3], [0, 0.04, 0.13, 0.52, 0xffec9a, 1, 4]].map(([x, z, r, h, hex, op, order]) => {
+    const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 10), flame(hex, op));
+    m.position.set(x, h / 2 + 0.12, z);
+    m.renderOrder = order;
     g.add(m);
     return m;
   });
+  for (const a of [0.35, 1.45, 2.5]) { const l = cyl(0.075, 0.085, 1.05, paint(0x4a3020), 0, 0.1, 0, 8); l.rotation.set(Math.PI / 2, 0, a); g.add(l); }
   const halo = makeGlow(0xff9a3a, 3.4); halo.position.y = 0.6;
+  const embers = Array.from({ length: 7 }, () => { const e = makeGlow(0xffc46a, 0.16); g.add(e); return e; });
   g.add(halo, cyl(0.5, 0.42, 0.14, paint(0x5a4030), 0, 0.02, 0, 12));
   g.scale.setScalar(s);
-  const tick = (t, k = 0) => { cones.forEach((c, i) => { c.scale.set(1 + 0.08 * Math.sin(t * 13 + i * 2 + k), 1 + 0.18 * Math.sin(t * 17 + i * 1.3 + k), 1); c.rotation.z = 0.06 * Math.sin(t * 9 + i + k); }); halo.material.opacity = 0.75 + 0.2 * Math.sin(t * 15 + k); };
+  const tick = (t, k = 0) => {
+    cones.forEach((c, i) => { c.scale.set(1 + 0.1 * Math.sin(t * 13 + i * 2 + k), 1 + 0.2 * Math.sin(t * 17 + i * 1.3 + k), 1 + 0.1 * Math.cos(t * 11 + i + k)); c.rotation.z = 0.08 * Math.sin(t * 9 + i + k); });
+    halo.material.opacity = 0.75 + 0.2 * Math.sin(t * 15 + k);
+    embers.forEach((e, i) => { const u = (t * (0.45 + 0.2 * hash(i, 1)) + hash(i, 2) + k) % 1; e.position.set(0.3 * Math.sin(u * 5 + i * 2.1), 0.7 + 1.9 * u, 0.25 * Math.cos(u * 4 + i)); e.material.opacity = 0.9 * Math.sin(Math.PI * u); });
+  };
+  tick(0);
   return { root: g, tick };
 }
 // The door of Death: two pillars, a lintel, a black opening about 7 high.
@@ -410,12 +421,77 @@ export function makeChariot({ body = C.maroon, rail = C.gold } = {}) {
   const roll = (t, speed = 1) => { wheels.forEach((w) => (w.rotation.z = t * 9 * speed)); root.position.y = baseY + 0.04 * Math.sin(t * 22) * Math.min(1, speed); };
   return { root, wheels, roll };
 }
+// A chariot with its pair of horses, facing +Z; riders stand at y 1.15. `banner` is a colour for a banner at the back
+// corner (see makeBanner), or nothing. run(tau, amt): tau is the time driven so far (it turns the wheels and paces the
+// gallop), amt how hard the car rattles and the team gallops (0 = standing still).
+export function makeRig({ coat = 0xfdfaf2, coat2 = coat === 0xfdfaf2 ? 0xf3ead8 : coat, banner = null } = {}) {
+  const root = new THREE.Group();
+  const car = makeChariot();
+  const hs = [makeHorse({ hex: coat, garland: false }), makeHorse({ hex: coat2, garland: false })];
+  hs.forEach((h, k) => { h.root.position.set(k ? 0.62 : -0.62, 0, 3.6); root.add(h.root); });
+  root.add(car.root);
+  let flag = null;
+  if (banner !== null) { flag = makeBanner(banner, 3.0); flag.root.position.set(-0.95, 1.15, -1.0); root.add(flag.root); }
+  const run = (tau, amt = 1) => { car.wheels.forEach((w) => (w.rotation.z = tau * 9)); car.root.position.y = 0.04 * Math.sin(tau * 22) * amt; hs.forEach((h, k) => h.gallop(tau * 13 + k * 1.3, 0.75 * amt)); };
+  return { root, car, hs, banner: flag, run };
+}
 // A Shiva linga on its round base, about 1.7 high, with three pale ash bands. Stone grey by default.
 export function makeLinga({ hex = 0x3a3f4a, bands = 0xfff6e6 } = {}) {
   const g = new THREE.Group();
   g.add(turned([[0.95, 0], [1.0, 0.14], [0.7, 0.3], [0.36, 0.42], [0.38, 1.35], [0.27, 1.62], [0, 1.7]], paint(hex, 0.6), 24));
   for (const y of [0.95, 1.07, 1.19]) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.385, 0.022, 6, 24), lacquer(bands)); b.rotation.x = Math.PI / 2; b.position.y = y; g.add(b); }
   return g;
+}
+// Rain over a box w wide and d deep, falling from height h in thin slanted streaks. tick(t, amount): amount 0..1
+// is how hard it rains (0 hides it). A pure function of t, like everything else.
+export function makeRain({ n = 260, w = 16, d = 16, h = 12, hex = 0xdcecff, slant = 0.14 } = {}) {
+  const mat = new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.55, fog: false, depthWrite: false });
+  const mesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.012, 0.012, 0.8, 4), mat, n);
+  mesh.frustumCulled = false;
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, slant)), p = new THREE.Vector3(), s = new THREE.Vector3();
+  const tick = (t, amount = 1) => {
+    mesh.visible = amount > 0.01;
+    mat.opacity = 0.55 * Math.min(1, amount * 1.6);
+    for (let i = 0; i < n; i++) {
+      const y = h - ((t * (13 + 5 * hash(i, 2)) + hash(i) * h) % h);
+      p.set((hash(i, 1) - 0.5) * w - (h - y) * slant, y, (hash(i, 4) - 0.5) * d);
+      s.setScalar(hash(i, 3) < amount ? 1 : 0.0001);
+      mesh.setMatrixAt(i, m.compose(p, q, s));
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  };
+  tick(0, 0);
+  return { root: mesh, tick };
+}
+// The moon as a disc facing +Z, 2 r across, with a soft halo. setPhase(p, side): p is the lit fraction (0 new,
+// 1 full); side 1 lights it from the right, -1 from the left. The dark part stays faintly visible.
+export function makeMoon(r = 3, hex = 0xf4f1e4) {
+  const u = { uP: { value: 1 }, uS: { value: 1 }, uC: { value: new THREE.Color(hex) }, uD: { value: new THREE.Color(0x1d2444) } };
+  const disc = new THREE.Mesh(
+    new THREE.PlaneGeometry(2 * r, 2 * r),
+    new THREE.ShaderMaterial({
+      uniforms: u, transparent: true, depthWrite: false, fog: false,
+      vertexShader: "varying vec2 vP; void main(){ vP = uv*2.0-1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader: "uniform float uP; uniform float uS; uniform vec3 uC; uniform vec3 uD; varying vec2 vP; void main(){ float d = length(vP); if (d > 1.0) discard; float xt = (1.0 - 2.0*uP) * sqrt(max(0.0, 1.0 - vP.y*vP.y)); float lit = smoothstep(-0.04, 0.04, vP.x*uS - xt); float sea = 1.0 - 0.16*smoothstep(0.42, 0.05, length(vP - vec2(-0.3, 0.28))) - 0.13*smoothstep(0.34, 0.04, length(vP - vec2(0.3, -0.05))) - 0.11*smoothstep(0.26, 0.03, length(vP - vec2(-0.12, -0.45))) - 0.08*smoothstep(0.2, 0.02, length(vP - vec2(0.42, 0.45))); vec3 c = mix(uD, uC * sea, lit); gl_FragColor = vec4(c, smoothstep(1.0, 0.96, d) * mix(0.6, 1.0, lit)); }",
+    }),
+  );
+  const halo = makeGlow(hex, r * 5);
+  halo.position.z = -0.1;
+  const root = group(halo, disc);
+  const setPhase = (p, side = 1) => { u.uP.value = clamp(p); u.uS.value = side; halo.material.opacity = 0.06 + 0.3 * clamp(p); };
+  setPhase(1);
+  return { root, disc, halo, setPhase };
+}
+// A banner on a pole, about h high: the pole stands at the origin and the cloth flies towards +X.
+// wave(t) ripples the cloth. Topple it by rotating root about Z.
+export function makeBanner(hex = C.vermilion, h = 3.2) {
+  const root = new THREE.Group();
+  const cloth = new THREE.Group();
+  cloth.position.y = h - 0.42;
+  const parts = [0, 1, 2].map((k) => { const b = box(0.36, 0.62 - k * 0.12, 0.03, lacquer(hex), 0.2 + k * 0.36, 0, 0); cloth.add(b); return b; });
+  root.add(cyl(0.035, 0.045, h, lacquer(C.wood), 0, h / 2, 0, 6), ball(0.08, metal(C.gold), 0, h + 0.04, 0), cloth);
+  const wave = (t, k = 0) => parts.forEach((b, i) => { b.position.z = 0.07 * (i + 1) * Math.sin(t * 7 - i * 1.1 + k); b.rotation.y = 0.25 * Math.sin(t * 7 - i * 1.1 + k + 0.8); });
+  return { root, cloth, wave };
 }
 // A thin rod between two points: a rope, a ray, a line of light.
 export function makeLink(material, radius = 0.02) {
@@ -433,8 +509,19 @@ export function arms(d, lFwd = 0, lOut = 0, rFwd = lFwd, rOut = lOut) { d.armL.r
 export function pray(d, u = 1) { d.armL.rotation.set(-1.25 * u, 0, 0.22 - 0.62 * u); d.armR.rotation.set(-1.25 * u, 0, -0.22 + 0.62 * u); }
 export function bow(d, u) { d.tilt.rotation.x = 0.55 * u; }
 export function walk(d, phase, amt = 1) { d.tilt.rotation.z = Math.sin(phase) * 0.06 * amt; d.root.position.y += Math.abs(Math.sin(phase)) * 0.05 * amt; d.armL.rotation.x = Math.sin(phase) * 0.42 * amt; d.armR.rotation.x = -Math.sin(phase) * 0.42 * amt; }
-export function setEyes(d, open) {
+function drawEyes(d, open) {
   d._eyes = d._eyes || d.head.children.filter((c) => c.isMesh && Math.abs(c.scale.x - 0.05) < 1e-3 && Math.abs(c.scale.z - 0.03) < 1e-3);
   for (const e of d._eyes) e.scale.y = Math.max(0.006, 0.066 * open);
+}
+// How far the eyes are open, 0 to 1. This is state: a story's poseAt opens the eyes of every doll a shot may close.
+export function setEyes(d, open) { d._open = open; drawEyes(d, open); }
+// Life in a held pose: a slow breath, a blink on a seeded timer and a small drift of the head. Call it for every
+// visible doll after the shot has posed it. It writes the neck, the height of the tilt group and the eyelids as
+// plain functions of t (seed k), so nothing accumulates and a doll may be idled whether or not the shot reset it.
+export function idle(d, t, k = 0, amt = 1) {
+  d.tilt.position.y = 0.014 * amt * Math.sin(t * 1.9 + k * 2.3);
+  if (d.neck) d.neck.rotation.set(0.022 * amt * Math.sin(t * 0.9 + k * 3.1), 0.05 * amt * Math.sin(t * 0.62 + k * 1.7), 0);
+  const per = 2.6 + 2.2 * hash(k, 7), ph = (t + hash(k, 9) * per) % per;
+  drawEyes(d, (d._open ?? 1) * (ph < 0.15 ? 1 - Math.sin((ph / 0.15) * Math.PI) : 1));
 }
 export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); }
