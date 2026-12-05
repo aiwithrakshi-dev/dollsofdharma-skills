@@ -10,7 +10,7 @@
 - All three scripts were trimmed to 127 to 130 words, so there is a rest of about 1.5 to 1.9 seconds between lines.
 - The script documents now take the source, the fact note and the visual hook from films.py where the fact check moved away from the calendar row. data/calendar.json was not changed.
 - Engine upgrades made and used tonight: idle life on every doll (breath, blink, head drift), rain, a moon with phases, banners, a chariot rig, a fire with a bright core and embers. Pipeline: the contact sheets now show the on-screen captions; the audit document carries these run notes.
-- The repository this session could reach is aiwithrakshi-dev/dollsofdharma-skill (without the final s of the task text). Everything was pushed there.
+- The clone in this workspace still points at the repository's old name, dollsofdharma-skill. GitHub forwards that name to aiwithrakshi-dev/dollsofdharma-skills, and the pushes landed there (checked with git ls-remote under both names).
 
 # Not verified
 - Pronunciation. The narration was measured, not listened to. Names to check by ear: Vichitravirya, Ambalika, Kashi (Mahabharata); Rishyashringa, Romapada, Shanta, Dasharatha, Ayodhya, payasam (Ramayana); Daksha, Soma, Rohini, Sarasvati (hidden story).
