@@ -22,8 +22,8 @@ report are also in Google Drive.
 ## A machine from nothing
 
 ```
-git clone https://github.com/aiwithrakshi-dev/dollsofdharma-skill
-cd dollsofdharma-skill
+git clone https://github.com/aiwithrakshi-dev/dollsofdharma-skills
+cd dollsofdharma-skills
 ./dod doctor
 ```
 

@@ -1,7 +1,7 @@
 Nightly reels run for the 400 Days Sanatan Stories challenge. This task repeats every night at about 01:00 IST, and this one run makes all three 60-second reels of a day (Mahabharata, Ramayana, Secret story). It starts in a fresh workspace, so set up first.
 
 SET UP:
-1. Add the GitHub repository aiwithrakshi-dev/dollsofdharma-skill to this session with push access and clone it to /home/claude/dollsofdharma-skill (if it is already there, git pull).
+1. Add the GitHub repository aiwithrakshi-dev/dollsofdharma-skills to this session with push access and clone it to /home/claude/dollsofdharma-skill (if it is already there, git pull).
 2. Read SKILL.md and references/runbook.md there and follow them exactly.
 3. Run ./dod doctor and apply every fix it prints (numpy, the HyperFrames CLI, the three series themes fetched from ElevenLabs by generation id at no cost) until it says Ready.
 

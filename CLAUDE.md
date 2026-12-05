@@ -1,4 +1,4 @@
-# dollsofdharma-skill
+# dollsofdharma-skills
 
 This repository is a skill: the pipeline that makes, files and audits three 60-second reels a day for the
 400 Days Sanatan Stories challenge. Read `SKILL.md` before doing anything here, then the reference it points to for the
