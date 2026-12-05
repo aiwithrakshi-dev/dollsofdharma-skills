@@ -62,3 +62,7 @@ What had to be fixed by hand, and the rule each fix became:
 ## 05 Dec 2026: Engine: horse, lamp, palace
 
 makeHorse() (gallop), makeLamp() (set on/flicker) and makePalace() added to engine/world/stage.js; stories reset eye state every frame.
+
+## 05 Dec 2026: Engine: chariot and linga
+
+makeChariot() (wheels, roll) and makeLinga() moved from the Day 3 stories into engine/world/stage.js so later stories reuse them. Three staging rules added from Day 3: nothing between camera and subject; a blow that must not land is shot high and wide; riders behind a team are shot at chest height.

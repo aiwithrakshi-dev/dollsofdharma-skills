@@ -387,6 +387,36 @@ export function makePalace() {
   g.add(disc);
   return g;
 }
+// A two-wheeled war chariot facing +Z, about 2.3 wide: a maroon floor at y 1.0 with gold rails on three sides,
+// open at the back (-Z), and a pole towards the horses. Riders stand at y 1.15; yoke horses at z 3.6, x +-0.62.
+// roll(t, speed) turns the wheels and gives the car a small rattle; speed 0 leaves it standing.
+export function makeChariot({ body = C.maroon, rail = C.gold } = {}) {
+  const root = new THREE.Group();
+  const railM = metal(rail);
+  root.add(box(2.3, 0.3, 2.5, lacquer(body), 0, 1.0, 0), box(2.3, 0.95, 0.12, railM, 0, 1.6, 1.25), box(0.12, 0.7, 2.5, railM, -1.15, 1.48, 0), box(0.12, 0.7, 2.5, railM, 1.15, 1.48, 0));
+  const wheels = [-1, 1].map((sx) => {
+    const w = new THREE.Group();
+    w.add(new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.09, 8, 28), railM));
+    for (let k = 0; k < 4; k++) { const sp = cyl(0.04, 0.04, 1.8, lacquer(C.wood), 0, 0, 0, 6); sp.rotation.z = (k * Math.PI) / 4; w.add(sp); }
+    w.rotation.y = Math.PI / 2;
+    w.position.set(sx * 1.36, 0.95, -0.2);
+    root.add(w);
+    return w;
+  });
+  const pole = cyl(0.05, 0.05, 2.6, lacquer(C.wood), 0, 1.15, 2.5, 6);
+  pole.rotation.x = Math.PI / 2;
+  root.add(pole);
+  const baseY = root.position.y;
+  const roll = (t, speed = 1) => { wheels.forEach((w) => (w.rotation.z = t * 9 * speed)); root.position.y = baseY + 0.04 * Math.sin(t * 22) * Math.min(1, speed); };
+  return { root, wheels, roll };
+}
+// A Shiva linga on its round base, about 1.7 high, with three pale ash bands. Stone grey by default.
+export function makeLinga({ hex = 0x3a3f4a, bands = 0xfff6e6 } = {}) {
+  const g = new THREE.Group();
+  g.add(turned([[0.95, 0], [1.0, 0.14], [0.7, 0.3], [0.36, 0.42], [0.38, 1.35], [0.27, 1.62], [0, 1.7]], paint(hex, 0.6), 24));
+  for (const y of [0.95, 1.07, 1.19]) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.385, 0.022, 6, 24), lacquer(bands)); b.rotation.x = Math.PI / 2; b.position.y = y; g.add(b); }
+  return g;
+}
 // A thin rod between two points: a rope, a ray, a line of light.
 export function makeLink(material, radius = 0.02) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 6), material);
