@@ -15,6 +15,10 @@ Its report must be with the owner by 07:00 IST, in chat and as a Google Doc in "
 4. `./dod audit N --drive work/dayNNN/audit/drive_check.json` runs everything again with the visual and Drive results.
 5. **Any FAIL: fix it and audit again** while time allows (re-render the piece, re-mix, re-upload). What cannot be fixed
    in time is reported as it is. Never edit a result by hand.
+5a. Write `days/dayNNN/run_notes.txt` (one point per line, `# ` for a heading): the calls taken without asking, what
+   could not be verified, the ElevenLabs credits used and left, the times. `dod audit` puts it at the end of the audit
+   document as "Run notes", so the Drive document says everything the chat report says. Run the audit once more after
+   writing it.
 6. Upload `work/dayNNN/audit/Day NNN audit.html` to the Drive folder "Daily audit reports" (the command prints the
    reference, the title and the folder id) as a Google Doc.
 7. Send the report to the owner in chat, then `./dod mark N done --doc <audit doc link>` (or `partial --note "..."`).

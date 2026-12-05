@@ -182,6 +182,22 @@ def run(n, drive_json=None, ssim=True):
         H.append(f"<h2>{e(f['series'])}: {e(f['title'])} ({f['verdict']})</h2>" + (f'<p>Drive folder: <a href="{link}">{e(f["folder"])}</a></p>' if link else ""))
         H.append("<table border='1' cellpadding='4'><tr><th>Check</th><th>Result</th><th>Detail</th></tr>"
                  + "".join(f"<tr><td>{e(x['check'])}</td><td>{x['status']}</td><td>{e(str(x['detail']))}</td></tr>" for x in f["rows"]) + "</table>")
+    # days/dayNNN/run_notes.txt: what the run decided on its own, what it could not verify, credits. One point per line;
+    # a line that starts with "# " is a heading. It goes into the audit document as written.
+    notes = core.src(n) / "run_notes.txt"
+    if notes.exists():
+        H.append("<h2>Run notes</h2>")
+        items = []
+        for line in notes.read_text(encoding="utf-8").splitlines() + ["# "]:
+            line = line.strip()
+            if line.startswith("#"):
+                if items:
+                    H.append("<ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>")
+                    items = []
+                if line.lstrip("# ").strip():
+                    H.append(f"<h3>{e(line.lstrip('# ').strip())}</h3>")
+            elif line:
+                items.append(line.lstrip("- ").strip())
     doc = AUD / f"Day {n:03d} audit.html"
     doc.write_text("<html><body>" + "".join(H) + "</body></html>", encoding="utf-8")
     print("\n".join(T))
