@@ -167,6 +167,109 @@ class Engine(unittest.TestCase):
         self.assertIn("engine ok", r.stdout)
 
 
+class StageCheck(unittest.TestCase):
+    """scripts/stagecheck.mjs on small made-up stories: it must pass a clean one and name each planted fault."""
+
+    STORY = """
+import { THREE, C, ramp, paint, box } from "./kit.js";
+import { makeDoll } from "./dolls.js";
+import { LOOKS, makeStage, place, arms, bow, setEyes, reset, idle, gaze, express } from "./stage.js";
+import { B } from "./beats.js";
+export const DURATION = 60;
+export const READY = "day000-xx";
+export function createWorld({ aspect }) {
+  const st = makeStage({ aspect, drift: 0.004 });
+  const z0 = st.zone(), z1 = st.zone();
+  const wall = box(4, 6, 0.3, paint(0x888888), 0, 3, 4);
+  wall.visible = false;
+  z1.add(wall);
+  const a = makeDoll({ skin: 0xf1c08a, lower: C.vermilion }), b = makeDoll({ skin: 0xd9a070, lower: C.indigo, stern: true });
+  st.scene.add(a.root, b.root);
+  const shots = [
+    { t: 0, z: 0, look: LOOKS.day, cam: [0, 2.4, 11], at: [0, 2.0, 0], act: (t) => { a.root.visible = b.root.visible = true; reset(a); reset(b); place(a, -0.9, 0, 0.2); place(b, 0.9, 0, -0.2); gaze(a, 0.9, 2, 0); express(b, "anger", ramp(t, 2, 3)); SHOT0 } },
+    { t: B[1][0], z: 1, look: LOOKS.dusk, cam: [[0, 2.4, 12], [0, 2.4, 10]], at: [0, 2.0, 0], act: (t) => { a.root.visible = true; reset(a); place(a, 0, 0, 0); bow(a, ramp(t, 22, 24)); SHOT1 } },
+    { t: B[2][0], z: 0, look: LOOKS.night, cam: [0, 2.4, 11], at: [0, 2.0, 0], act: (t) => { a.root.visible = b.root.visible = true; reset(a); reset(b); place(a, -0.9, 0, 0.2); place(b, 0.9, 0, -0.2); SHOT2 } },
+  ];
+  function poseAt(t) {
+    const { s, u, lt } = st.shotAt(shots, t);
+    a.root.visible = b.root.visible = false; wall.visible = false;
+    TOP
+    s.act(t, u, lt);
+    [a, b].forEach((d, k) => d.root.visible && idle(d, t, k));
+    st.apply(s, u, undefined, t);
+  }
+  return { scene: st.scene, camera: st.camera, poseAt };
+}
+"""
+
+    def run_story(self, top="setEyes(a, 1); setEyes(b, 1);", shot0="", shot1="", shot2=""):
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            P = Path(td)
+            (P / "assets/world").mkdir(parents=True)
+            (P / "assets/vendor").mkdir(parents=True)
+            for f in ("kit.js", "dolls.js", "stage.js"):
+                shutil.copy(core.ENGINE / "world" / f, P / "assets/world" / f)
+            shutil.copy(core.ENGINE / "vendor/three.module.min.js", P / "assets/vendor/three.module.min.js")
+            (P / "package.json").write_text('{"type": "module"}')
+            (P / "assets/world/beats.js").write_text("export const B = [[0.25, 18], [20, 38], [40, 58]];\n")
+            (P / "assets/world/story.js").write_text(self.STORY.replace("TOP", top).replace("SHOT0", shot0).replace("SHOT1", shot1).replace("SHOT2", shot2))
+            caps = [dict(id="t0", t0=0.0, t1=18.0, rows=["DAY 0 OF 400", "A", "B"], kind="hook"), dict(id="t1", t0=20.0, t1=38.0, rows=["C", "D"], kind="line")]
+            (P / "caps.json").write_text(json.dumps(caps))
+            r = subprocess.run(["node", str(core.REPO / "scripts" / "stagecheck.mjs"), str(P), str(P / "caps.json")], capture_output=True, text=True, timeout=120)
+            return r.returncode, r.stdout + r.stderr
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_a_clean_story_passes(self):
+        code, out = self.run_story()
+        self.assertEqual(code, 0, out)
+        self.assertIn("POSE    ok", out)
+        self.assertIn("ORDER   ok", out)
+        self.assertNotIn("HIDDEN", out)
+        self.assertNotIn("EMPTY", out)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_a_pose_that_throws_late_is_found(self):
+        code, out = self.run_story(shot2="if (t > 50) nobody.root.visible = true;")
+        self.assertEqual(code, 1, out)
+        self.assertIn("POSE    FAIL", out)
+        self.assertIn("nobody is not defined", out)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_eyes_left_shut_are_found(self):
+        code, out = self.run_story(top="", shot1="setEyes(a, 0.1);")
+        self.assertEqual(code, 1, out)
+        self.assertIn("ORDER   FAIL", out)
+        self.assertIn("doll 1 (its eye)", out)
+        self.assertIn("setEyes(d, 1)", out)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_a_face_left_on_is_found_and_reset_cures_it(self):
+        # shot 2 shows the second doll without reset(): the anger of shot 0 would carry over, or not, by the order drawn
+        story = self.STORY
+        try:
+            type(self).STORY = story.replace("reset(a); reset(b); place(a, -0.9, 0, 0.2); place(b, 0.9, 0, -0.2); SHOT2", "reset(a); place(a, -0.9, 0, 0.2); place(b, 0.9, 0, -0.2); SHOT2")
+            code, out = self.run_story()
+        finally:
+            type(self).STORY = story
+        self.assertEqual(code, 1, out)
+        self.assertIn("ORDER   FAIL", out)
+        self.assertIn("doll 2", out)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_staging_notes(self):
+        code, out = self.run_story(shot1="wall.visible = true;", shot2="place(a, -30, 0, 0); place(b, 30, 0, 0);")
+        self.assertEqual(code, 0, out)
+        self.assertIn("HIDDEN   1 face hidden: doll 1 behind a box", out)
+        self.assertIn("EMPTY    no figure in frame", out)
+        code, out = self.run_story(shot0="place(a, -0.9, 0, 0.2, 2.2);")
+        self.assertIn("CAPTION  1 head in the caption band (a card", out)
+        code, out = self.run_story(shot0="place(a, -1.82, 0, 0.2);")
+        self.assertIn("CUT      1 head cut by the frame: doll 1 (left edge)", out)
+
+
 class Pauses(unittest.TestCase):
     def test_syllables(self):
         from dod import audio

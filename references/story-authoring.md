@@ -215,9 +215,38 @@ A new prop that a second story could use belongs in `engine/world/stage.js`, not
 
 ```
 ./dod project N <code> --audio      # engine + story + mix -> work/dayNNN/<code>/
+./dod stage N <code>                # half a second: poses every half second without a browser (see below)
 ./dod sheets N <code>               # work/dayNNN/audit/<code>_shots/sheet.jpg  (look at it)
 ./dod render N <code>               # six 10 s pieces, about 3 to 4 min each on 2 cores; never two renders at once
 ./dod render N <code> --segs "20 30" --force     # redo single pieces after a fix
 ```
 
 `render` joins the pieces, adds the mix and writes `work/dayNNN/out/<file name>.mp4`.
+
+### The stage check
+
+`./dod stage N <code>` rebuilds the project from the current story, poses it at 120 moments and prints three things:
+
+- **POSE**: a pose that throws, with the time and the error. A contact sheet only looks at a dozen moments, so a typo
+  in a shot between them used to surface twenty minutes into a render.
+- **ORDER**: the same frames drawn again in a fresh world and in a scrambled order. Any difference means a frame
+  depends on what was drawn before it, and a render is made in 10 s pieces that each start fresh, so the picture can
+  pop where pieces join. The report names the doll and the part (or the prop) and the usual cure. Eight of the first
+  eighteen reels had such a leak: eyes left shut (Day 1), a cow's head and a noose left where the last shot put them,
+  a garland moved and not put back, `gaze()` at a doll that the same shot places one line later (Day 6).
+- **STAGING**: notes, not failures: no figure in frame, a head cut by the frame edge, a face hidden behind another
+  doll or a prop, a head in the caption band. Dolls with their backs to the camera are left out (over the shoulder is
+  a framing, not a fault). Dolls are numbered in the order the story makes them, and the last line gives each one's
+  skin colour and scale so it can be found in the story. The report ends with a `dod sheets` command for exactly
+  those moments.
+
+POSE and ORDER must be clean before a render (exit code 1 if not). If the clock says ship (03:30), an ORDER fault
+that will not yield is shipped and named in the report: at worst it is one popped frame where two pieces join.
+
+**Rules the ORDER test enforces**
+
+- `place(d, ...)` comes first for every doll a shot shows: `walk()`, `stride()` and a laugh add to the height it set.
+- `face()` and `gaze()` at another doll come after that doll has been placed in the same frame.
+- Anything a shot moves, hides, recolours or scales that is not a doll (a prop, a light, a garland on a doll) is put
+  back at the top of `poseAt`, next to the lines that hide the cast and open their eyes.
+- No `Math.random()` and no clock inside `poseAt`: use `hash(i, k)` and `t`.

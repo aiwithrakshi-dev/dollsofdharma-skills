@@ -60,6 +60,27 @@ def default_times(n, code):
     return sorted(times)
 
 
+def stage(n, code):
+    """Pose the story every half second without a browser: a pose that throws, frames that depend on the order they
+    are drawn in, and staging notes (no figure in frame, a head cut off, a face hidden, a head under the caption).
+    Rebuilds the project from the current sources first. Returns False when a pose throws or the order test fails."""
+    project.run(n, code)
+    P = core.build(n) / code
+    _, films = core.load_films(n)
+    M = core.read_json(core.build(n) / "audio" / f"{code}_mixinfo.json")
+    caps = project.caption_times(films[code], M["placed"]) if M else []
+    f = core.build(n) / "audit" / f"{code}_captions.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    core.write_json(f, caps)
+    r = subprocess.run(["node", str(SCRIPTS / "stagecheck.mjs"), str(P), str(f)], env=dict(os.environ, DOD_STAGE_LABEL=f"{n} {code}"),
+                       capture_output=True, text=True)
+    print(r.stdout.rstrip()[-6000:])
+    if r.returncode not in (0, 1) or not r.stdout.strip():
+        print(r.stderr[-1500:])
+        raise SystemExit("the stage check could not run")
+    return r.returncode == 0
+
+
 def sheets(n, code, times=None, cols=5, width=360, out=None):
     """Screenshot the project at the given times (seconds) and tile them into <out>/sheet.jpg."""
     P = core.build(n) / code

@@ -31,7 +31,7 @@ the calls you took in the report. Do not stop between stages: the run is one pie
 | 4 Audio generation | narration to `work/dayNNN/audio/<code>_take1.mp3` | `audio.md` |
 | 5 Music and mix | `./dod audio N <code>` | `audio.md` |
 | 6 Backgrounds | sets and looks in `days/dayNNN/stories/<code>.js` | `story-authoring.md` |
-| 7 Video making | `./dod project N <code> --audio`; `./dod sheets N <code>`; fix; `./dod render N <code>` | `story-authoring.md` |
+| 7 Video making | `./dod project N <code> --audio`; `./dod stage N <code>`; `./dod sheets N <code>`; fix; `./dod render N <code>` | `story-authoring.md` |
 | 8 Save to Drive | `./dod pack N --video-copy`; create folders; upload; `./dod folder N <code> <id>`; send masters in chat | `drive.md` |
 | 9 Audit and report | `./dod audit N` twice (see reference); upload report; message; `./dod mark N done` | `audit.md` |
 
