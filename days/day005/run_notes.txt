@@ -1,0 +1,27 @@
+# Calls taken without asking
+- This run started at 11:25 IST on Monday 7 Dec. Day 5 posts at 05:00 on Tuesday 8 Dec, so it was built first; Day 6 (Wednesday 9 Dec) was built in the same run, one day ahead.
+- Mahabharata, sensitive beat: the text says Amba built a pyre by the Yamuna and entered it. The calendar's hook ("She burned herself alive"), its on-screen hook ("She died to kill Bhishma") and its first shot (a woman walking into a fire) were replaced. The reel says one line, "By the river Yamuna, she gave up that life", and shows a river bank and a light rising. No pyre, no fire, nobody harmed on screen. The new hook is "A princess wanted one man's defeat so badly that it took her two lifetimes".
+- Mahabharata: the calendar script had Amba go back to Bhishma and ask him to marry her, and Bhishma refuse because of his vow. That is not in the text (she says she will not go back), so both lines were cut. In the text it is Parashurama who orders Bhishma to take her, and Bhishma refuses.
+- Mahabharata: "neither won" became "Parashurama could not defeat him" (in the text he says he is beaten). "Turned to Shiva with years of penance" became "twelve years of penance. Then Shiva promised". "She kept that appointment" became "And Bhishma knew it", because Bhishma's fall is told in a later book.
+- Mahabharata: "bring Bhishma down" is used instead of "kill". "King Drupada's child" is said, and the later exchange of sexes with a yaksha is left out for time. Hotravahana, Akritavrana and Ganga's curse are also left out.
+- Ramayana: the shares are told in halves, as the Sanskrit gives them, not the calendar's quarter and eighth. "That is why Sumitra had twins" was cut: Valmiki does not call them twins and does not say the two portions were the cause. The reel ends on the births as the text gives them.
+- Ramayana: the being from the fire is "as tall as a mountain peak, shining like the sun", not "dark". He is not called Agni, because Valmiki does not name him so. "Poured the last offering" became "began a fire rite to give him sons".
+- Hidden story: "Watch, he said" was replaced by a paraphrase of what Agastya says in the text ("I am going to drink this ocean. Be ready"). "Go to Agastya" became "Only Agastya can dry it up". "Stood blinking on the dry sea bed, and the gods cut them down" became "With nowhere to hide, the demons were defeated". No killing of sages and no fight is shown.
+- Hidden story: the text does not say how he drank. The cupped hands on screen are staging and were taken out of the narration.
+- Fact scores stay at 95 for all three (in the primary text as told, after the corrections). The script documents take the source, the fact note and the first shot from films.py; data/calendar.json was not changed.
+- Titles in file names: the apostrophe in "Amba's revenge" is dropped from the video file name, so links between files do not break.
+- Engine upgrades made and used today: heads that turn to look at a point (gaze), a walk with weight and arm swing (stride), a slight handheld camera drift, a sea with waves that can drain, and new props (a lidded vessel, a fire pit, a cradle, a ram, Garuda, extra heads for Ravana, a monkey, an axe, a trident). Pipeline: `dod pauses` prints where the voice pauses inside a line, so a caption that splits a line appears when its words are spoken.
+- The Drive folder listing for the hidden story did not yet show its video a minute after upload; the file's own record was checked instead (right folder, 7,275,063 bytes, same as the local copy).
+- One caption in the hidden story ("I HAVE ALREADY DIGESTED IT") came 0.7 seconds early in the first render. It was moved to the measured pause and the last two pieces were rendered again.
+
+# Not verified
+- Pronunciation. The narration was measured, not listened to. Names to check by ear: Shalva, Parashurama, Shikhandi, Drupada, Yamuna (Mahabharata); Dasharatha, Rishyashringa, Kausalya, Sumitra, Kaikeyi, Lakshmana, Shatrughna, payasam (Ramayana); Kalakeya, Agastya (hidden story).
+- The primary texts were read by research helpers, which reported back with section numbers and quotations. One page (Udyoga Parva, section 177) was opened directly as a spot check. Each story rests on one translation: K. M. Ganguli for the two Mahabharata passages (his section numbers; other editions number differently), Desiraju Hanumanta Rao for Valmiki.
+- The videos were checked on contact sheets (one frame every five seconds) and by measurement. They were not watched from start to finish.
+- The Instagram handle @theeternalminute is still marked unconfirmed in data/config.json.
+
+# ElevenLabs
+- Credits used for Day 5: 2,094 (narration 737 + 690 + 667, one take per reel; the three series themes were fetched at no cost). Used in this run for Days 5 and 6 together: 4,204. Left: 116,492 of 121,045. The allowance resets on 6 Jan 2027 at about 14:45 IST.
+
+# Times (IST, 7 Dec)
+- Run started 11:25. Renders finished: hidden story 12:13, Ramayana 12:30, Mahabharata 12:44. All nine files in Drive by 13:07 (scripts and captions at 12:35, videos 12:55 to 13:07). Audit passed at 13:08, report sent at about 13:10.
