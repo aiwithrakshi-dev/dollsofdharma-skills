@@ -8,6 +8,7 @@
   dod new N                       create days/dayNNN (films.py skeleton, stories/) and the build area
   dod lint N [code]               static checks on films.py, captions and stories before spending render time
   dod audio N code [take]         split the narration, place it, mix it with the series theme
+  dod pauses N code [take]        where the voice pauses inside each line, as fractions: the u0/u1 of split captions
   dod project N code [--audio]    build the HyperFrames project of one reel
   dod sheets N code [t1,t2,...]   contact sheet of the project at the given seconds (default: every caption)
   dod render N code [--segs "20 30"] [--force]   render in 10 s pieces, join, add the mix
@@ -39,6 +40,7 @@ def main(argv=None):
         p.add_argument("n", type=int)
     p = sub.add_parser("lint"); p.add_argument("n", type=int); p.add_argument("code", nargs="?", choices=core.CODES)
     p = sub.add_parser("audio"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES); p.add_argument("take", nargs="?", type=int)
+    p = sub.add_parser("pauses"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES); p.add_argument("take", nargs="?", type=int)
     p = sub.add_parser("project"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES); p.add_argument("--audio", action="store_true")
     p = sub.add_parser("sheets"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES); p.add_argument("times", nargs="?")
     p.add_argument("--cols", type=int, default=5); p.add_argument("--width", type=int, default=360); p.add_argument("--out")
@@ -69,6 +71,8 @@ def main(argv=None):
         return 0 if tools.lint(a.n, a.code) else 1
     elif a.cmd == "audio":
         audio.run(a.n, a.code, a.take)
+    elif a.cmd == "pauses":
+        audio.pauses(a.n, a.code, a.take)
     elif a.cmd == "project":
         project.run(a.n, a.code, audio=a.audio)
     elif a.cmd == "sheets":

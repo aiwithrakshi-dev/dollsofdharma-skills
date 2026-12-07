@@ -34,5 +34,15 @@ If a theme file is missing: `creative_get_generations` on the generation id in `
 - Output about -14.5 LUFS, true peak about -1 dBTP: `<code>_mix.wav`, `<code>_narration.wav`, `<code>_score.wav` and
   `<code>_mixinfo.json` (`placed`: start and end of every line, which become the beats `B` of the story file).
 
+## Captions that split a line
+
+```
+./dod pauses N <code>
+```
+
+prints, for every spoken line, where the voice pauses inside it and where the text has a break, both as fractions of the
+line. Use them for the `u0` and `u1` of a caption that covers part of a line, so a punchline is not on screen before it
+is said: start the next caption at the end of the pause that belongs to the break.
+
 If it stops with "too long for 60 s", cut words from `lines` and generate the narration again; do not speed the voice up.
 If it stops with "found fewer pauses than lines", the text was not sent one paragraph per line.

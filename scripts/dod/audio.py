@@ -212,3 +212,47 @@ def run(n, code, take=None):
         if os.path.exists(W + f):
             os.remove(W + f)
     return dict(take=pick, placed=placed, lufs=f_l, true_peak=f_tp)
+
+
+def pauses(n, code, take=None):
+    """Where the pauses fall inside each spoken line, as fractions of that line.
+
+    A caption that covers part of a line is written (line, u0, u1, rows, kind) in films.py. This prints, for every line,
+    the pauses the voice makes inside it and where the text has a break (. : , ;) counted in syllables, so u0 and u1
+    can be set on the pause that belongs to the break instead of being guessed."""
+    import numpy as np
+
+    _, films = core.load_films(n)
+    lines = films[code]["lines"]
+    A = core.build(n) / "audio"
+    M = core.read_json(A / f"{code}_mixinfo.json") or {}
+    t = int(take or M.get("take") or 1)
+    x, segs, _, _ = split_take(np, A / f"{code}_take{t}.mp3", [syllables(l) for l in lines])
+    hop, fr = 240, 480
+    out = []
+    for k, ((s, e), line) in enumerate(zip(segs, lines)):
+        y = x[int(s * SR):int(e * SR)]
+        nfr = (len(y) - fr) // hop
+        rms = np.sqrt(np.mean(np.lib.stride_tricks.sliding_window_view(y, fr)[::hop][:nfr] ** 2, axis=1))
+        sil = 20 * np.log10(rms + 1e-9) < 20 * np.log10(rms.max() + 1e-9) - 30
+        runs, i = [], 0
+        while i < nfr:
+            if sil[i]:
+                j = i
+                while j < nfr and sil[j]:
+                    j += 1
+                if (j - i) * hop / SR >= 0.08 and i > 0 and j < nfr:
+                    runs.append((i * hop / SR / (e - s), j * hop / SR / (e - s)))
+                i = j
+            else:
+                i += 1
+        parts = re.split(r"(?<=[.:,;!?])\s+", line)
+        tot, cum, marks = sum(syllables(p) for p in parts), 0, []
+        for part in parts[:-1]:
+            cum += syllables(part)
+            marks.append((cum / tot, part.split()[-1]))
+        print(f"L{k} {e - s:.2f} s  {line}")
+        print("    pauses:      " + ("  ".join(f"{a:.2f}-{b:.2f}" for a, b in runs) or "none"))
+        print("    text breaks: " + ("  ".join(f"{u:.2f} after '{w}'" for u, w in marks) or "none"))
+        out.append(dict(line=k, pauses=runs, breaks=marks))
+    return out
