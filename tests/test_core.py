@@ -1,6 +1,8 @@
 """Run from the repository root:  python3 -m unittest discover -s tests -v"""
 import datetime
 import os
+import shutil
+import subprocess
 import sys
 import unittest
 
@@ -153,6 +155,25 @@ class ReadmeProgress(unittest.TestCase):
             self.assertTrue((core.REPO / rel).exists(), f"README points at a missing file: {rel}")
         for rel in set(re.findall(r"\]\(((?:days|references|learnings)/[^)#]+|SKILL\.md|LICENSE)\)", text)):
             self.assertTrue((core.REPO / rel).exists(), f"README links to a missing file: {rel}")
+
+
+class Engine(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_engine_without_a_browser(self):
+        """The stage and the dolls import in plain node, export what the stories use, and pose as documented."""
+        here = os.path.dirname(os.path.abspath(__file__))
+        r = subprocess.run(["node", os.path.join(here, "engine_check.mjs")], capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("engine ok", r.stdout)
+
+
+class Pauses(unittest.TestCase):
+    def test_syllables(self):
+        from dod import audio
+        # a rough count by vowel groups: it only has to be steady, because the mixer compares lines with one another
+        self.assertEqual(audio.syllables("Rama"), 2)
+        self.assertEqual(audio.syllables("The sea."), 2)
+        self.assertEqual(audio.syllables("Vishnu, Rama"), audio.syllables("Vishnu") + audio.syllables("Rama"))
 
 
 if __name__ == "__main__":

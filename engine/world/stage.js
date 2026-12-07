@@ -47,7 +47,9 @@ export function makeGlow(hex = 0xffe9a0, size = 3) {
   return s;
 }
 
-export function makeStage({ aspect }) {
+// drift: a slow handheld sway of the camera, as a fraction of its distance to the subject (0.004 is gentle; 0 = locked
+// off, the default). It is a function of the time passed to apply(), so it never accumulates.
+export function makeStage({ aspect, drift = 0 }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, aspect, 0.3, 1500);
   scene.fog = new THREE.Fog(0xffffff, 50, 300);
@@ -123,8 +125,8 @@ export function makeStage({ aspect }) {
     const t1 = i + 1 < shots.length ? shots[i + 1].t : 60;
     return { i, s, u: clamp((t - s.t) / (t1 - s.t)), lt: t - s.t, len: t1 - s.t };
   }
-  // Draw the frame for shot `s` at progress `u`. `look` overrides the shot's own look.
-  function apply(s, u, look) {
+  // Draw the frame for shot `s` at progress `u`. `look` overrides the shot's own look. `t` (seconds) drives the drift.
+  function apply(s, u, look, t) {
     const L = look || s.look;
     zones.forEach((z, k) => (z.visible = Array.isArray(s.z) ? s.z.includes(k) : s.z === k));
     const e = s.ease ? s.ease(u) : u;
@@ -132,6 +134,11 @@ export function makeStage({ aspect }) {
     camL.fromArray(pick(s.at, e));
     camera.fov = Array.isArray(s.fov) ? lerp(s.fov[0], s.fov[1], e) : s.fov || 36;
     camera.updateProjectionMatrix();
+    if (drift && t !== undefined && !s.still && !s.top) {
+      const k = drift * camP.distanceTo(camL);
+      camP.x += k * (Math.sin(t * 0.83 + 1.3) + 0.4 * Math.sin(t * 1.9));
+      camP.y += k * 0.6 * (Math.sin(t * 1.07 + 0.4) + 0.3 * Math.sin(t * 2.3 + 2));
+    }
     camera.position.copy(camP);
     camera.up.set(0, 1, 0);
     if (s.roll) camera.up.set(Math.sin(s.roll), Math.cos(s.roll), 0);
@@ -501,6 +508,129 @@ export function makeLink(material, radius = 0.02) {
   return m;
 }
 
+// The sea, from a shore line at the root's z = 0 out to the horizon towards -Z (turn the root to face it another way).
+// Swells roll in to a line of foam at the water's edge. tick(t) moves it; dry(u) pulls the water's edge back from
+// the shore to the horizon (0 = full sea, 1 = no water at all), so the sea can drain away; tint(deep, light, far)
+// recolours it for the look of the shot (far = the colour it fades to at the horizon).
+export function makeSea({ w = 900, d = 600, deep = 0x1f6fa8, light = 0x7fd0e8, far = 0xbfe2f2 } = {}) {
+  const u = { uT: { value: 0 }, uDry: { value: 0 }, cA: { value: new THREE.Color(deep) }, cB: { value: new THREE.Color(light) }, cH: { value: new THREE.Color(far) }, uD: { value: d }, uW: { value: w } };
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(w, d),
+    new THREE.ShaderMaterial({
+      uniforms: u, fog: false,
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader: "uniform float uT; uniform float uDry; uniform float uD; uniform float uW; uniform vec3 cA; uniform vec3 cB; uniform vec3 cH; varying vec2 vUv; void main(){ float m = vUv.y * uD; float x = (vUv.x - 0.5) * uW; float edge = uDry * uDry * (uD + 4.0) + 0.5 * sin(x * 0.55 + uT * 1.1) + 0.25 * sin(x * 1.7 - uT * 1.7); if (m < edge) discard; float foam = smoothstep(1.3, 0.0, m - edge) + 0.5 * smoothstep(0.5, 0.0, abs(m - edge - 2.6 - 0.8 * sin(uT * 0.9 + x * 0.2))); float sw = sin(m * 0.85 + uT * 1.5 + sin(x * 0.16 + uT * 0.4) * 1.6) * 0.5 + 0.5; float sp = pow(max(0.0, sin(x * 1.3 + uT * 1.1 + sin(m * 0.7) * 1.5) * sin(m * 2.9 - uT * 1.7 + sin(x * 0.4) * 2.0)), 5.0); float nearK = 1.0 - smoothstep(20.0, 160.0, m); vec3 c = mix(cA, cB, sw * 0.5 * nearK + 0.12) + sp * 0.22 * nearK; c = mix(c, cH, smoothstep(60.0, 420.0, m) * 0.85); c = mix(c, vec3(1.0), clamp(foam, 0.0, 1.0) * 0.85); gl_FragColor = vec4(c, 1.0); }",
+    }),
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(0, 0.05, -d / 2);
+  const root = group(mesh);
+  return { root, mesh, tick: (t) => (u.uT.value = t), dry: (k) => (u.uDry.value = clamp(k)), tint: (a, b, h) => { u.cA.value.set(a); u.cB.value.set(b); if (h !== undefined) u.cH.value.set(h); } };
+}
+// A round vessel of gold with a silver lid, about 0.9 high and 1.0 across at scale 1: the pot of payasam, a pot of
+// nectar, a covered dish. The lid is its own part (lift it by `lid.position.y`), and under it the vessel is full.
+export function makeVessel(s = 1, { body = C.gold, lidHex = 0xdfe6ee, fill = 0xfff3d6 } = {}) {
+  const root = new THREE.Group();
+  root.add(turned([[0, 0], [0.22, 0], [0.26, 0.05], [0.2, 0.1], [0.42, 0.26], [0.5, 0.42], [0.46, 0.58], [0.4, 0.64], [0.43, 0.68]], metal(body, 0.32), 28));
+  root.add(cyl(0.4, 0.4, 0.03, lacquer(fill), 0, 0.63, 0, 24));
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.03, 6, 28), lacquer(C.vermilion));
+  band.rotation.x = Math.PI / 2; band.position.y = 0.42;
+  root.add(band);
+  const lid = new THREE.Group();
+  lid.add(turned([[0.45, 0], [0.4, 0.06], [0.22, 0.15], [0.07, 0.19], [0.06, 0.24], [0.1, 0.29], [0, 0.34]], metal(lidHex, 0.25), 28));
+  lid.position.y = 0.67;
+  root.add(lid);
+  root.scale.setScalar(s);
+  return { root, lid };
+}
+// A fire altar (kunda) for a sacrifice: three square steps of brick with a pale line on each, about 0.75 high and
+// 3 across at scale 1. The hollow on top is at y 0.75: stand a makeFire() there.
+export function makeKunda(s = 1) {
+  const g = new THREE.Group();
+  const brick = paint(0xa8482c), line = paint(0xf4e7d3), dark = paint(0x2a1c18);
+  [[3.0, 0.25, 0], [2.3, 0.25, 0.25], [1.6, 0.25, 0.5]].forEach(([wd, h, y]) => { g.add(box(wd, h, wd, brick, 0, y + h / 2, 0), box(wd + 0.02, 0.05, wd + 0.02, line, 0, y + h - 0.03, 0)); });
+  g.add(box(1.1, 0.04, 1.1, dark, 0, 0.76, 0));
+  g.scale.setScalar(s);
+  return g;
+}
+
+// A cradle on a stand, about 1.25 high, with a swaddled baby looking out over the rim towards +Z. `rock` is the
+// part that rocks (rotate it about Z), `baby` can be hidden for an empty cradle. skin and cloth are the baby's colours.
+export function makeCradle(skin = C.skin, cloth = C.turmeric) {
+  const root = new THREE.Group(), rock = new THREE.Group();
+  rock.add(turned([[0, 0.5], [0.4, 0.5], [0.66, 0.74], [0.72, 1.0], [0.66, 1.0], [0.6, 0.78], [0.38, 0.58], [0, 0.58]], lacquer(C.wood), 22));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.69, 0.05, 8, 26), metal(C.gold, 0.35));
+  rim.rotation.x = Math.PI / 2; rim.position.y = 1.0;
+  const baby = new THREE.Group();
+  const sw = ball(1, lacquer(cloth), 0, 0.9, -0.08); sw.scale.set(0.36, 0.26, 0.44);
+  const head = new THREE.Group(); head.position.set(0, 1.24, 0.34);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.4), lacquer(C.ink)); cap.scale.setScalar(0.275); cap.rotation.x = -0.5;
+  head.add(ball(0.26, lacquer(skin)), cap, ball(0.05, metal(C.gold, 0.3), 0, 0.27, 0.02), ball(0.03, lacquer(C.vermilion), 0, 0.1, 0.245));
+  for (const sx of [-1, 1]) { const e = ball(1, lacquer(C.ink), sx * 0.095, 0.01, 0.236); e.scale.set(0.045, 0.014, 0.02); head.add(e); }
+  const sm = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.011, 6, 10, Math.PI * 0.7), lacquer(C.maroon)); sm.rotation.z = Math.PI + 0.47; sm.position.set(0, -0.085, 0.245); head.add(sm);
+  head.rotation.x = -0.25;
+  baby.add(sw, head);
+  rock.add(rim, baby);
+  root.add(rock, cyl(0.2, 0.42, 0.5, lacquer(C.maroon), 0, 0.25, 0, 14), cyl(0.5, 0.52, 0.06, metal(C.gold, 0.4), 0, 0.03, 0, 18));
+  return { root, rock, baby, head };
+}
+
+// A ram: faces +Z, stands on y = 0, about 1.45 tall at the horns. A woolly white body, a dark face, two curled horns.
+// `legs` swing with stepLegs(); `head` nods.
+export function makeRam({ wool = 0xf4efe2, face = 0x4a3a32, horn = 0xd9c9a0 } = {}) {
+  const W = lacquer(wool), F = lacquer(face), H = lacquer(horn);
+  const root = new THREE.Group(), tilt = new THREE.Group();
+  root.add(tilt);
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 0.62, 6, 14), W);
+  body.rotation.x = Math.PI / 2; body.position.y = 0.88; body.castShadow = true;
+  tilt.add(body);
+  for (let i = 0; i < 12; i++) { const a = i * 2.4, z = -0.52 + (i % 6) * 0.2; tilt.add(ball(0.2, W, 0.36 * Math.cos(a), 0.92 + 0.3 * Math.sin(a), z)); }
+  const head = new THREE.Group();
+  head.position.set(0, 1.12, 0.78);
+  const skull = ball(1, F); skull.scale.set(0.2, 0.22, 0.3);
+  head.add(skull, ball(0.2, W, 0, 0.14, -0.1), ball(0.04, lacquer(0xfff6e6), -0.13, 0.06, 0.18), ball(0.04, lacquer(0xfff6e6), 0.13, 0.06, 0.18), ball(0.022, lacquer(C.ink), -0.14, 0.06, 0.21), ball(0.022, lacquer(C.ink), 0.14, 0.06, 0.21));
+  for (const sx of [-1, 1]) {
+    const hn = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.055, 8, 18, Math.PI * 1.5), H);
+    hn.position.set(sx * 0.24, 0.1, -0.08); hn.rotation.set(0, sx * 1.35, 0.6);
+    hn.castShadow = true;
+    head.add(hn);
+  }
+  tilt.add(head, ball(0.12, W, 0, 0.95, -0.82));
+  const legs = [];
+  for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+    const pv = new THREE.Group();
+    pv.position.set(sx * 0.22, 0.62, sz * 0.4);
+    pv.add(cyl(0.05, 0.06, 0.6, F, 0, -0.3, 0, 8), ball(0.07, lacquer(C.ink), 0, -0.6, 0));
+    tilt.add(pv); legs.push(pv);
+  }
+  return { root, tilt, legs, head };
+}
+
+// Garuda, the great bird that carries Vishnu: faces +Z, wings 5.6 across at scale 1, a rider stands at y 0.62.
+// flap(a) lifts both wings by a radians (0 = level); a slow sine of 0.3 reads as gliding.
+export function makeGaruda({ body = C.gold, wing = C.vermilion } = {}) {
+  const root = new THREE.Group(), G = lacquer(body), W = lacquer(wing);
+  const trunk = ball(1, G, 0, 0, 0); trunk.scale.set(0.8, 0.62, 1.45);
+  const head = new THREE.Group();
+  head.position.set(0, 0.5, 1.45);
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 10), lacquer(0xfff1cf));
+  beak.rotation.x = Math.PI / 2 + 0.35; beak.position.set(0, -0.06, 0.52);
+  head.add(ball(0.42, G), beak, ball(0.07, lacquer(C.ink), -0.2, 0.1, 0.34), ball(0.07, lacquer(C.ink), 0.2, 0.1, 0.34), ball(0.16, W, 0, 0.42, -0.05));
+  const tail = ball(1, W, 0, 0.05, -1.6); tail.scale.set(0.7, 0.1, 0.8);
+  const wings = [-1, 1].map((sx) => {
+    const pv = new THREE.Group();
+    pv.position.set(sx * 0.6, 0.15, 0.1);
+    const a = ball(1, W, sx * 1.25, 0, 0); a.scale.set(1.3, 0.1, 0.85);
+    const b = ball(1, G, sx * 2.2, 0, -0.15); b.scale.set(0.75, 0.08, 0.6);
+    pv.add(a, b); pv.userData.side = sx;
+    root.add(pv);
+    return pv;
+  });
+  root.add(trunk, head, tail);
+  const flap = (a) => wings.forEach((w) => (w.rotation.z = w.userData.side * a));
+  return { root, head, wings, flap };
+}
+
 // ---- posing the dolls -------------------------------------------------------------------
 export function place(d, x, z, yaw = 0, y = 0) { d.root.position.set(x, y, z); d.root.rotation.y = yaw; }
 export function face(d, x, z) { d.root.rotation.y = Math.atan2(x - d.root.position.x, z - d.root.position.z); }
@@ -509,6 +639,28 @@ export function arms(d, lFwd = 0, lOut = 0, rFwd = lFwd, rOut = lOut) { d.armL.r
 export function pray(d, u = 1) { d.armL.rotation.set(-1.25 * u, 0, 0.22 - 0.62 * u); d.armR.rotation.set(-1.25 * u, 0, -0.22 + 0.62 * u); }
 export function bow(d, u) { d.tilt.rotation.x = 0.55 * u; }
 export function walk(d, phase, amt = 1) { d.tilt.rotation.z = Math.sin(phase) * 0.06 * amt; d.root.position.y += Math.abs(Math.sin(phase)) * 0.05 * amt; d.armL.rotation.x = Math.sin(phase) * 0.42 * amt; d.armR.rotation.x = -Math.sin(phase) * 0.42 * amt; }
+// Turn the head, not the body, towards a point in the world, so a doll looks at whoever is speaking, at what it is
+// handed, at the sky. Yaw stops at about 60 degrees and pitch at 26, so a doll asked to look behind itself looks
+// over its shoulder. k 0..1 blends in from the rest pose. Call it after place() and after bow().
+export function gaze(d, x, y, z, k = 1) {
+  const p = d.root.position, s = d.scale || 1;
+  const dx = x - p.x, dz = z - p.z, dy = y - (p.y + 1.98 * s);
+  let yaw = Math.atan2(dx, dz) - d.root.rotation.y;
+  yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+  d.head.rotation.y = clamp(yaw, -1.05, 1.05) * k;
+  d.head.rotation.x = clamp(-Math.atan2(dy, Math.hypot(dx, dz)) - d.tilt.rotation.x, -0.45, 0.45) * k;
+}
+// A walk with weight: the body leans into the step and sways, the arms swing against each other, and the head stays
+// level over the leaning body. amt 0..1 fades it out as the doll comes to rest. Use it where walk() looks stiff.
+export function stride(d, phase, amt = 1, lean = 0.1) {
+  d.tilt.rotation.x = lean * amt;
+  d.tilt.rotation.z = Math.sin(phase) * 0.055 * amt;
+  d.root.position.y += Math.abs(Math.sin(phase)) * 0.06 * amt;
+  d.armL.rotation.x = Math.sin(phase) * 0.55 * amt;
+  d.armR.rotation.x = -Math.sin(phase) * 0.55 * amt;
+  d.head.rotation.x = -lean * 0.7 * amt;
+  d.head.rotation.z = -Math.sin(phase) * 0.03 * amt;
+}
 function drawEyes(d, open) {
   d._eyes = d._eyes || d.head.children.filter((c) => c.isMesh && Math.abs(c.scale.x - 0.05) < 1e-3 && Math.abs(c.scale.z - 0.03) < 1e-3);
   for (const e of d._eyes) e.scale.y = Math.max(0.006, 0.066 * open);

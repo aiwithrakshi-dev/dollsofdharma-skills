@@ -253,6 +253,30 @@ export function makeDoll(o) {
   return { root, tilt, squash, neck, head, armL, armR, crownSlot, scale: s };
 }
 
+// Nine more heads for a ten-headed king: smaller heads fanned out on both sides of the doll's own, four on its right
+// and five on its left, each a little higher and further back than the last, with the same skin, hair and brows.
+// They sit on the neck, so they turn and nod with the doll's own head. Returns the nine groups, innermost first.
+export function addHeads(d, { skin, hair = C.ink, stern = true, crown = true } = {}) {
+  const sk = lacquer(skin), hm = lacquer(hair), out = [];
+  for (const sx of [-1, 1]) {
+    for (let i = 0; i < (sx < 0 ? 4 : 5); i++) {
+      const g = new THREE.Group(), r = 0.3 - i * 0.022;
+      g.add(ball(r, sk));
+      const cap = new THREE.Mesh(capGeo, hm);
+      cap.scale.setScalar(r * 1.05); cap.rotation.x = -0.42;
+      g.add(cap);
+      for (const ex of [-1, 1]) { const e = ball(1, INK, ex * r * 0.36, r * 0.07, r * 0.92); e.scale.set(r * 0.12, r * 0.16, r * 0.07); g.add(e); }
+      if (stern) for (const ex of [-1, 1]) { const b = box(r * 0.36, r * 0.085, 0.02, INK, ex * r * 0.37, r * 0.32, r * 0.92); b.rotation.z = -ex * 0.42; b.castShadow = false; g.add(b); }
+      if (crown) { const c = makeCrown(r * 1.9); c.position.y = r * 0.7; g.add(c); }
+      g.position.set(sx * (0.6 + i * 0.4), 0.02 + i * 0.05, -0.1 - i * 0.12);
+      g.rotation.y = sx * (0.1 + i * 0.07);
+      d.head.add(g);
+      out.push(g);
+    }
+  }
+  return out;
+}
+
 // A mace: grip at the origin, head up along +Y.
 export function makeMace(len = 1.2, headHex = C.gold) {
   const mace = new THREE.Group();
@@ -261,6 +285,54 @@ export function makeMace(len = 1.2, headHex = C.gold) {
   top.scale.set(0.3, 0.34, 0.3);
   mace.add(top, ball(0.09, lacquer(C.vermilion), 0, len + 0.38, 0), ball(0.08, GOLD, 0, -0.12, 0));
   return mace;
+}
+
+// A monkey (vanara) built on the basic doll: brown fur, a pale muzzle, round ears and a curling tail.
+// Options: fur, face (the muzzle and inner ears), lower, hem, band, sashAcross, scale. `tail` is returned for wagging.
+export function makeMonkey(o = {}) {
+  const fur = o.fur || 0x9a6a3c;
+  const d = makeDoll({ skin: fur, hair: o.hair || 0x6a4424, lower: o.lower || C.sindoor, hem: o.hem, band: o.band, sashAcross: o.sashAcross, scale: o.scale || 1 });
+  const pale = lacquer(o.face || 0xf0cfa0), furM = lacquer(fur);
+  const mz = ball(1, pale, 0, -0.17, 0.3);
+  mz.scale.set(0.25, 0.15, 0.17);
+  const grin = new THREE.Mesh(smileGeo, lacquer(C.maroon));
+  grin.rotation.z = Math.PI + (Math.PI - Math.PI * 0.62) / 2;
+  grin.position.set(0, -0.14, 0.455);
+  grin.rotation.x = 0.25;
+  d.head.add(mz, grin, ball(0.035, INK, 0, -0.08, 0.46));
+  for (const sx of [-1, 1]) d.head.add(ball(0.16, furM, sx * 0.43, 0.2, -0.02), ball(0.085, pale, sx * 0.45, 0.2, 0.07));
+  const tail = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.055, 8, 20, Math.PI * 1.25), furM);
+  tail.position.set(0, 0.62, -0.6);
+  tail.rotation.set(0, Math.PI / 2, -0.4);
+  tail.castShadow = true;
+  d.squash.add(tail);
+  d.tail = tail;
+  return d;
+}
+
+// A battle axe (parashu): grip at the origin, head up along +Y, the blade curving out towards +X.
+export function makeAxe(len = 1.5) {
+  const g = new THREE.Group();
+  g.add(cyl(0.04, 0.045, len, lacquer(C.wood), 0, len / 2 - 0.15, 0, 8), ball(0.06, GOLD, 0, len - 0.12, 0));
+  const blade = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.05, 22, 1, false, 0, Math.PI), metal(0xdfe6ee, 0.25));
+  blade.rotation.x = Math.PI / 2;
+  blade.position.set(0.03, len - 0.42, 0);
+  blade.castShadow = true;
+  g.add(blade);
+  return g;
+}
+
+// A trident (trishula): grip at the origin, the three prongs up along +Y.
+export function makeTrident(len = 2.4) {
+  const g = new THREE.Group();
+  g.add(cyl(0.035, 0.035, len, GOLD, 0, len / 2 - 0.5, 0, 8), cyl(0.03, 0.03, 0.62, GOLD, 0, len - 0.5, 0, 6).rotateZ(Math.PI / 2));
+  for (const [x, h] of [[-0.3, 0.42], [0, 0.6], [0.3, 0.42]]) {
+    const p = new THREE.Mesh(new THREE.ConeGeometry(0.05, h, 8), GOLD);
+    p.position.set(x, len - 0.5 + h / 2, 0);
+    p.castShadow = true;
+    g.add(p);
+  }
+  return g;
 }
 
 // A crowned fighter built on the basic doll. Options add what each one carries.

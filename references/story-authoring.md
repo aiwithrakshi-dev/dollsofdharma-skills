@@ -108,13 +108,25 @@ Imports may only come from `./kit.js`, `./dolls.js`, `./stage.js` and `./beats.j
   `makeRig({coat, coat2, banner})` (a chariot with its two horses: `.root`, `.car`, `.hs`, `.banner`, `.run(tau, amt)`),
   `makeLinga({hex, bands})` (1.7 high on its base), `makeBanner(hex, h)` (`.root`, `.wave(t, k)`; topple it by
   rotating `root` about Z), `makeRain({n, w, d, h})` (`.root`, `.tick(t, amount)`), `makeMoon(r)` (a disc facing +Z:
-  `.root`, `.setPhase(p, side)`; with a look whose own sun is switched off).
+  `.root`, `.setPhase(p, side)`; with a look whose own sun is switched off), `makeSea({w, d, deep, light, far})` (the
+  sea from a shore line at the root's z = 0 out to the horizon at -Z: `.root`, `.tick(t)`, `.dry(u)` pulls the water's
+  edge back to the horizon, `.tint(deep, light, far)`), `makeVessel(s, {body, lidHex, fill})` (a round pot with a lid:
+  `.root`, `.lid`), `makeKunda(s)` (a three-step brick fire altar, top at y 0.75), `makeCradle(skin, cloth)` (`.root`,
+  `.rock`, `.baby`, `.head`), `makeRam()` (`.root`, `.legs` for `stepLegs`, `.head`), `makeGaruda()` (`.root`,
+  `.flap(a)`; a rider stands at y 0.62).
 - **Dolls** (`dolls.js`): `makeDoll({skin, lower, upper, hem, band, sashAcross, hair, beard, bun, female, tilak: "line"|"dot", stern, scale})`
-  returns `{root, tilt, squash, head, armL, armR, crownSlot, scale}`. Also `makeCrown`, `makeBow`, `makeArrow`, `makeMace`, `makeWarrior`, `makeHorse`.
+  returns `{root, tilt, squash, neck, head, armL, armR, crownSlot, scale}`. Also `makeCrown`, `makeBow`, `makeArrow`,
+  `makeMace`, `makeAxe`, `makeTrident`, `makeWarrior`, `makeHorse`, `makeMonkey({fur, face, lower, hem, scale})` (a doll
+  with a muzzle, ears and a `tail`), and `addHeads(d, {skin, hair})`: nine more heads for a ten-headed king.
 - **Posing** (`stage.js`): `place(d, x, z, yaw, y)`, `face(d, x, z)`, `arms(d, lFwd, lOut, rFwd, rOut)`, `pray(d, u)`,
   `bow(d, u)`, `walk(d, phase, amt)`, `setEyes(d, open)`, `reset(d)`, and `idle(d, t, k)`: a breath, a seeded blink and
   a small drift of the head. Call it for every visible doll after the shot has posed it
   (`actors.forEach((a, k) => a.root.visible && idle(a, t, k))` in `poseAt`); it never accumulates.
+  `gaze(d, x, y, z, k)` turns the head (not the body) towards a point in the world, so dolls look at whoever is
+  speaking, at what they are handed, at the sky; call it after `place` and `bow`. `stride(d, phase, amt, lean)` is a
+  walk with weight (lean, sway, arm swing, level head) for where `walk` looks stiff.
+- **Camera drift**: `makeStage({ aspect, drift: 0.004 })` and `st.apply(s, u, look, t)` give every shot a slow handheld
+  sway that is a function of time. A shot with `still: true` stays locked.
 - **Timing** (`kit.js`): `clamp`, `lerp`, `smooth`, `ramp(t, a, b, ease)` 0 to 1 between two times, `win(t, a, b, e)` up
   then down, `curve(keys)`, `track(keys)`, `colorTrack(keys)`, `E` easings, `mulberry(seed)` and `hash(i, k)` for repeatable randomness.
 - **Making new things** (`kit.js`): `turned(profile, material)` lathe shapes, `ball`, `box`, `cyl`, `group`, materials
@@ -159,7 +171,26 @@ A new prop that a second story could use belongs in `engine/world/stage.js`, not
   0.5 to 0.7), or the first frame fails the brightness check and reads as a black screen on a phone.
 - **A shared material for anything that changes colour** (leaves that wither): build those meshes on one material of
   their own, not on `lacquer()`, whose materials are shared across the whole stage.
+- **A figure facing the sea is filmed from the sea**, and then the sea is only a strip at the bottom of the frame.
+  Stand him on a rock in open water (the beach zone left out, the sea moved back behind him) and the sea is all round.
+- **A glow cannot be seen against a bright sky or a cloud.** Additive sprites only read on dark. For something held up
+  in daylight (a sea, a world, a vision) use a solid object.
+- **Clouds and other big soft props go to the sides.** A cloud bank between the camera and the cast buries them to
+  the neck. Keep the middle of a heaven set clear.
+- **A row of ten heads is 6.5 units wide** at scale 1.25: the camera stands 17 units away, or the outer heads are cut
+  on purpose in a closer shot.
+- **Two rows of caption end 28 % from the top; a hook card and an end card reach 40 %.** A crown may rise into the band
+  under a two-row caption, never under a card.
+- **A caption row over about 20 characters is shrunk to fit and gets small.** Split the caption in two at a pause
+  (`./dod pauses N <code>` gives the fractions) rather than letting it shrink.
+- **The faces do not change.** A doll smiles or is `stern` for the whole reel. Fear, grief and laughter are played with
+  the eyes (`setEyes`), the head, the arms and the lean of the body; build a second, stern doll for a change of heart.
+- **A thing that changes colour needs a colour of its own**: give it a hex no other doll uses (0xf6d2a9 beside
+  0xf6d2a8), fetch that material with `lacquer(hex)`, change its `.color` in the shot and put it back in `poseAt`.
+- **A sensitive beat is told by what is left behind**: an empty seat and a fallen staff, a light rising from a river
+  bank, lamps going out one by one. The narration names it in one sober line and the picture looks away.
 - **Contact sheet every shot** (`./dod sheets N <code>`; give times as `t1,t2,...` to look closer) before rendering.
+  The first frame of a sheet may show the captions in a fallback font: that is the sheet, not the reel.
 
 ## Build and render
 
