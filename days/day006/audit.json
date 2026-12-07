@@ -1,0 +1,374 @@
+{
+ "day": 6,
+ "date": "2026-12-09",
+ "weekday": "Wednesday",
+ "made_at": "2026-12-07T13:47:43+05:30",
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 0,
+ "films": {
+  "mb": {
+   "series": "Mahabharata",
+   "title": "A blind prince, a pale prince and a wise one",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 006 Mahabharata - A blind prince a pale prince and a wise one.mp4, 47.1 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.4 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.3 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 103 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "19 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 26 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "127 spoken words (want 85 to 140), hook 11 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Tomorrow: Gandhari ties the blindfold. Follow so you don't miss it."
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "5 lines, 5 lowercase hashtags, 662 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Adi Parva (Sambhava), how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "15 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.27 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.993 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Looked at every fifth second: Queen Ambika with her eyes shut and Vyasa in the doorway, the empty throne and crown, Satyavati and Bhishma, Vyasa arriving in the hall, his close-up, the three princes each with a name card, the maid meeting the sage, Gandhari with the blindfold for tomorrow. Each queen and the sage stay apart across the room. The sheet caught the VYASA name card mid-entrance; checked on full frames, it lands cleanly. Captions readable."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "3 files: script 1, caption 1, video 1, video 7.27 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 006 - 09 Dec 2026",
+   "folder_id": "1TK0r0MGRm3ibjPFQy5Q7AQcjmYIWPESy"
+  },
+  "rm": {
+   "series": "Ramayana",
+   "title": "The loophole in Ravana's boon",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 006 Ramayana - The loophole in Ravanas boon.mp4, 59.1 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.4 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.1 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 52 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "18 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 24 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "130 spoken words (want 85 to 140), hook 15 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Tomorrow: Why the gods became monkeys. Follow so you don't miss it."
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "5 lines, 5 lowercase hashtags, 574 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Bala Kanda, sargas 15 and 16, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "11 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.20 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.991 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Looked at every fifth second: ten-headed Ravana on his throne with a small man before him, his penance among snow peaks, the boon, the four kinds of beings he named, Ravana over the clouds, the gods with Brahma, Vishnu arriving, his close-up, Dasharatha's queens, the monkeys for tomorrow. Captions readable in the top band, no face covered."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "3 files: script 1, caption 1, video 1, video 7.20 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 006 - 09 Dec 2026",
+   "folder_id": "1Q_snVTLU1qfpJZd8VmjuNB3japEYgepu"
+  },
+  "hs": {
+   "series": "Secret Stories",
+   "title": "The demon who became dinner",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 006 Hidden story - The demon who became dinner.mp4, 45.8 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.5 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.1 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 64 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "20 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 29 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "130 spoken words (want 85 to 140), hook 12 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Tomorrow: The sage who gave his own bones. Follow so you don't miss it."
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "5 lines, 5 lowercase hashtags, 591 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Mahabharata, Vana Parva; Ramayana, Aranya Kanda, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "13 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.22 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.994 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Looked at every fifth second: the covered dish with two eyes, Ilvala and the brahmin, the two brothers, the cooking pot, Ilvala calling, Agastya eating, the puff of wind, Agastya laughing, Ilvala with folded hands, the bones teaser for tomorrow. Nobody is shown being harmed. Captions readable."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "3 files: script 1, caption 1, video 1, video 7.22 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 006 - 09 Dec 2026",
+   "folder_id": "1p8fD1M5c7_Ve06Mz5NABL4hUWVBZHuhv"
+  }
+ }
+}

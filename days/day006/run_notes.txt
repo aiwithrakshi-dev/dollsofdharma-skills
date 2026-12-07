@@ -1,0 +1,27 @@
+# Calls taken without asking
+- Built one day ahead, in the same run as Day 5: Day 6 posts on Wednesday 9 Dec.
+- Mahabharata: added from the text that Satyavati first asks Bhishma, who refuses because of his vow, and that Vyasa asks for a year to prepare the queens and she says "now". This is the text's own reason for what follows.
+- Mahabharata: "Vyasa came straight from years of penance" is not in the text and became "He came as he was". "Turned white" became "turned pale". "The wisest man of the age" became "the wisest man on earth". "Calm and unafraid" became "met the sage with respect".
+- Mahabharata: the custom (niyoga) is not named, and the reel shows only each queen meeting the sage across a room. The on-screen hook became "WHY THE KING WAS BORN BLIND".
+- Ramayana: the hooks say Ravana "left out" humans, not that he "forgot" them (voice: "He left out humans"; on screen: "THE ONE THING RAVANA LEFT OUT"). The text says he slighted them.
+- Ramayana: "king of Lanka" became "lord of the rakshasas", because these two sargas do not name Lanka. The boon is listed as Bala Kanda gives it (gods, gandharvas, yakshas, rakshasas); the calendar's "no demon, no spirit, no serpent" was replaced.
+- Ramayana: "humans or animals. To him they were food" and "he conquered heaven itself" are not in the text and were cut. The lines became "Humans he did not even mention. He thought nothing of them" and "he terrorised the three worlds. Even the sun dared not burn him".
+- Ramayana: in the text the gods speak to Brahma at Dasharatha's rite and Vishnu arrives while they talk, so "went to Brahma in despair" and "so they turned to Vishnu" were changed. "An old king in Ayodhya, praying for a son" became "King Dasharatha, who was holding a rite for sons".
+- Hidden story: the reel follows the Mahabharata's telling from start to finish (a ram, not a goat; Ilvala was refused a son like Indra; only wind comes out; Ilvala gives the gold). "Agastya patted his stomach" and "Ilvala fell at his feet" are in neither text and were cut.
+- Hidden story: the fact score was lowered from 95 to 90, because Valmiki's Ramayana ends the story differently (Ilvala attacks and is burnt). The Instagram caption says the two tellings differ. data/calendar.json was not changed.
+- Hidden story, sensitive beat: Vatapi bursting out of a guest is said in one line and not shown. The reel shows Ilvala calling and then Vatapi standing by the table, laughing, with the guest out of the frame. Nobody is shown being harmed.
+- Titles in file names: the apostrophe in "Ravana's" and the comma in the Mahabharata title are dropped from the video file names, so links between files do not break.
+- The workspace restarted at about 13:20, while the Mahabharata reel was rendering. The four finished pieces were kept (each checked: 300 frames), the interrupted piece was rendered again, and the Ramayana render ran after it. Nothing was lost; it cost about a quarter of an hour.
+- Engine upgrades are the same as listed for Day 5 (gaze, stride, camera drift, the sea, new props, `dod pauses`). Ravana's ten heads, Garuda and the ram were built for these reels.
+
+# Not verified
+- Pronunciation. The narration was measured, not listened to. Names to check by ear: Vichitravirya, Satyavati, Vyasa, Ambika, Ambalika, Dhritarashtra, Pandu, Vidura (Mahabharata); rakshasas, gandharvas, yakshas, Dasharatha (Ramayana); Ilvala, Vatapi, Agastya (hidden story).
+- The primary texts were read by research helpers, which reported back with section numbers and quotations. Each story rests on one translation: K. M. Ganguli for the two Mahabharata passages (his section numbers; other editions number differently), Desiraju Hanumanta Rao for Valmiki. The Uttara Kanda wording of the boon was checked in Sanskrit only.
+- The videos were checked on contact sheets (one frame every five seconds) and by measurement. They were not watched from start to finish.
+- The Instagram handle @theeternalminute is still marked unconfirmed in data/config.json.
+
+# ElevenLabs
+- Credits used for Day 6: 2,110 (narration 720 + 704 + 686, one take per reel; the three series themes were fetched at no cost). Used in this run for Days 5 and 6 together: 4,204. Left: 116,492 of 121,045. The allowance resets on 6 Jan 2027 at about 14:45 IST.
+
+# Times (IST, 7 Dec)
+- Run started 11:25. Renders finished: hidden story 13:05, Mahabharata 13:26, Ramayana 13:43. All nine files in Drive by 13:47 (scripts and captions at 13:10, videos 13:16 to 13:47). Audit passed at about 13:50.
