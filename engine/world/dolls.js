@@ -11,6 +11,98 @@ const capGeo = new THREE.SphereGeometry(1, 24, 10, 0, Math.PI * 2, 0, Math.PI * 
 const armGeo = new THREE.CapsuleGeometry(0.085, 0.46, 4, 10);
 const smileGeo = new THREE.TorusGeometry(0.1, 0.016, 6, 12, Math.PI * 0.62);
 
+// ---- the face ---------------------------------------------------------------------------
+// A doll's mouth is the same lacquered arc as before, with three more shapes it can turn into: a straight line, the
+// arc turned down, and the set mouth a stern doll has always had. The brows, the open mouth and the width of the eyes
+// are separate small parts. A face is a handful of numbers (a mood), and setFace() draws it; express() in stage.js
+// blends from one mood to another.
+const MOUTH_ARC = Math.PI * 0.62, MOUTH_TUBE = 6, MOUTH_SEG = 12;
+const RZ_SMILE = Math.PI + (Math.PI - MOUTH_ARC) / 2, RZ_FROWN = (Math.PI - MOUTH_ARC) / 2;
+const mouthGeo = (() => {
+  const g = smileGeo.clone();
+  const pos = g.attributes.position, nor = g.attributes.normal, n = pos.count;
+  const flatP = new Float32Array(n * 3), flatN = new Float32Array(n * 3), downP = new Float32Array(n * 3), downN = new Float32Array(n * 3), frownP = new Float32Array(n * 3), frownN = new Float32Array(n * 3);
+  const smileM = new THREE.Matrix4().compose(new THREE.Vector3(0, -0.085, 0.395), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.25, 0, RZ_SMILE)), new THREE.Vector3(1, 1, 1));
+  const frownM = new THREE.Matrix4().compose(new THREE.Vector3(0, -0.235, 0.38), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.25, 0, RZ_FROWN)), new THREE.Vector3(1, 1, 1));
+  const toFrown = smileM.clone().invert().multiply(frownM); // the stern mouth, seen from where the smile is mounted
+  const unroll = new THREE.Matrix4().makeRotationZ(-RZ_SMILE);
+  const v = new THREE.Vector3();
+  for (let j = 0; j <= MOUTH_TUBE; j++) {
+    for (let i = 0; i <= MOUTH_SEG; i++) {
+      const k = j * (MOUTH_SEG + 1) + i;
+      // straight: the same width, level, the tube's ring upright
+      const a = RZ_SMILE + (i / MOUTH_SEG) * MOUTH_ARC, r = (j / MOUTH_TUBE) * Math.PI * 2;
+      v.set(0.1 * Math.cos(a), -0.08 - 0.016 * Math.cos(r), 0.016 * Math.sin(r)).applyMatrix4(unroll).toArray(flatP, k * 3);
+      v.set(0, -Math.cos(r), Math.sin(r)).transformDirection(unroll).toArray(flatN, k * 3);
+      // turned down: the smile's own arc the other way up, in the same place on the face
+      v.set(0.1 * Math.cos(a) - 0.016 * Math.cos(r) * Math.cos(a), -0.156 - 0.1 * Math.sin(a) + 0.016 * Math.cos(r) * Math.sin(a), 0.016 * Math.sin(r)).applyMatrix4(unroll).toArray(downP, k * 3);
+      v.set(-Math.cos(r) * Math.cos(a), Math.cos(r) * Math.sin(a), Math.sin(r)).transformDirection(unroll).toArray(downN, k * 3);
+      // stern: the old stern arc, vertex for vertex (left stays left, the outside of the tube stays outside)
+      const q = (((3 - j) % MOUTH_TUBE) + MOUTH_TUBE) % MOUTH_TUBE * (MOUTH_SEG + 1) + (MOUTH_SEG - i);
+      v.fromBufferAttribute(pos, q).applyMatrix4(toFrown).toArray(frownP, k * 3);
+      v.fromBufferAttribute(nor, q).transformDirection(toFrown).toArray(frownN, k * 3);
+    }
+  }
+  g.morphAttributes.position = [new THREE.BufferAttribute(flatP, 3), new THREE.BufferAttribute(downP, 3), new THREE.BufferAttribute(frownP, 3)];
+  g.morphAttributes.normal = [new THREE.BufferAttribute(flatN, 3), new THREE.BufferAttribute(downN, 3), new THREE.BufferAttribute(frownN, 3)];
+  return g;
+})();
+const gapeLowGeo = new THREE.SphereGeometry(1, 20, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
+const gapeTopGeo = new THREE.SphereGeometry(1, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+const browGeo = new THREE.BoxGeometry(0.15, 0.035, 0.03);
+const toothGeo = new THREE.BoxGeometry(1, 1, 1);
+const BROW_Y = 0.135, BROW_X = 0.155, BROW_Z = 0.385 - Math.sqrt(0.42 * 0.42 - BROW_X * BROW_X - BROW_Y * BROW_Y);
+
+// The moods. curve: the mouth, 1 a smile, 0 a straight line, -1 turned down. width: the mouth's width. open: how far
+// the mouth is open (0 shut) and round: its shape (1 an O, 0 a wide laugh with teeth). brow: 0 no brows, 1 drawn in;
+// tilt: their slope, plus = inner ends down (anger), minus = inner ends up (worry, grief); lift: how far they are
+// raised. eyes: the eyes' height, 1 as built, more for wide eyes, less for narrowed ones. set: 1 = the old stern
+// mouth, which sits low and half sunk into the face (only `stern` uses it).
+// `stern` is the face a doll made with stern: true has always had, kept exactly. Its brows slope up in the middle and
+// its mouth hardly shows, so it reads as troubled rather than fierce: for a fierce face use `anger`.
+export const MOODS = {
+  joy: { curve: 1, width: 1, open: 0, round: 1, brow: 0, tilt: 0, lift: 0, eyes: 1, set: 0 },
+  calm: { curve: 0.2, width: 0.9, open: 0, round: 1, brow: 0, tilt: 0, lift: 0, eyes: 1, set: 0 },
+  stern: { curve: -1, width: 1, open: 0, round: 1, brow: 1, tilt: -0.42, lift: 0, eyes: 1, set: 1 },
+  anger: { curve: -1, width: 1, open: 0, round: 1, brow: 1, tilt: 0.46, lift: 0.012, eyes: 0.78, set: 0 },
+  grief: { curve: -1.1, width: 0.9, open: 0, round: 1, brow: 1, tilt: -0.55, lift: 0.02, eyes: 0.5, set: 0 },
+  fear: { curve: -0.6, width: 0.5, open: 0.55, round: 1, brow: 1, tilt: -0.36, lift: 0.045, eyes: 1.35, set: 0 },
+  wonder: { curve: 0.1, width: 0.6, open: 0.8, round: 1, brow: 1, tilt: -0.1, lift: 0.065, eyes: 1.4, set: 0 },
+  laugh: { curve: 1.2, width: 1.1, open: 1, round: 0, brow: 0, tilt: 0, lift: 0, eyes: 0.2, set: 0 },
+};
+
+// Draw a face from a mood's numbers. Stories call express() in stage.js; this is the part that moves the pieces.
+export function setFace(d, p) {
+  const f = d.face;
+  if (!f) return;
+  const c = Math.max(-1.3, Math.min(1.3, p.curve)), old = Math.max(0, Math.min(1, p.set || 0));
+  f.mouth.morphTargetInfluences[0] = (1 - old) * (c >= 0 ? 1 - c : 1 + c); // straight
+  f.mouth.morphTargetInfluences[1] = (1 - old) * (c >= 0 ? 0 : -c); // turned down
+  f.mouth.morphTargetInfluences[2] = old; // the old stern mouth
+  f.lips.scale.x = p.width;
+  const o = Math.max(0, Math.min(1, p.open)), rd = Math.max(0, Math.min(1, p.round));
+  f.gape.visible = o > 0.02;
+  if (f.gape.visible) {
+    const w = (0.086 - 0.036 * rd) * (0.55 + 0.45 * o), h = (0.056 + 0.004 * rd) * o;
+    f.low.scale.set(w, h, 0.014);
+    f.top.scale.set(w, Math.max(0.004, h * (0.12 + 0.88 * rd)), 0.014);
+    f.inner.position.y = 0.024 * (1 - rd);
+    f.teeth.visible = rd < 0.5 && o > 0.3;
+    f.teeth.scale.set(w * 1.5, 0.02 * o, 0.012);
+  }
+  const show = Math.max(0, Math.min(1, p.brow));
+  for (const b of f.brows) {
+    b.visible = show > 0.02;
+    const y = BROW_Y + p.lift;
+    b.position.set(b.userData.side * BROW_X, y, Math.sqrt(Math.max(0.02, 0.42 * 0.42 - BROW_X * BROW_X - y * y)) + BROW_Z); // it rides the curve of the head
+    b.rotation.z = b.userData.side * p.tilt;
+    b.scale.set(1, show, 1);
+  }
+  d._wide = p.eyes;
+  for (const e of f.eyes) e.scale.y = Math.max(0.006, 0.066 * (d._open ?? 1) * p.eyes);
+  f.now = p;
+}
+
 function arm(side, skin, y) {
   const g = new THREE.Group();
   g.position.set(side * 0.53, y, 0);
@@ -192,29 +284,37 @@ export function makeDoll(o) {
   hair.rotation.x = -0.42;
   hair.castShadow = true;
   head.add(hair);
+  const eyes = [];
   for (const sx of [-1, 1]) {
     const eye = ball(1, INK, sx * 0.15, 0.03, 0.385);
     eye.scale.set(0.05, 0.066, 0.03);
     head.add(eye);
+    eyes.push(eye);
     head.add(ball(0.06, GOLD, sx * 0.42, -0.07, 0.04));
   }
-  const smile = new THREE.Mesh(smileGeo, lacquer(C.maroon));
-  smile.rotation.z = Math.PI + (Math.PI - Math.PI * 0.62) / 2;
-  smile.position.set(0, -0.085, 0.395);
-  smile.rotation.x = 0.25;
-  if (o.stern) {
-    // a set mouth and drawn brows, for the other side
-    smile.rotation.z = (Math.PI - Math.PI * 0.62) / 2;
-    smile.rotation.x = -0.25;
-    smile.position.set(0, -0.235, 0.38);
-    for (const sx of [-1, 1]) {
-      const brow = box(0.15, 0.035, 0.03, INK, sx * 0.155, 0.135, 0.385);
-      brow.rotation.z = -sx * 0.42;
-      brow.castShadow = false;
-      head.add(brow);
-    }
-  }
-  head.add(smile);
+  // The face that can change: a mouth with four shapes, two brows, an open mouth with teeth. See MOODS and setFace.
+  const lips = new THREE.Group();
+  const mouth = new THREE.Mesh(mouthGeo, lacquer(C.maroon));
+  mouth.rotation.set(0.25, 0, RZ_SMILE);
+  mouth.position.set(0, -0.085, 0.395);
+  lips.add(mouth);
+  const brows = [-1, 1].map((sx) => {
+    const brow = new THREE.Mesh(browGeo, INK);
+    brow.receiveShadow = true;
+    brow.userData.side = sx;
+    head.add(brow);
+    return brow;
+  });
+  // the open mouth sits on the skin, or on the beard when there is one (a beard covers the lips)
+  const gape = new THREE.Group(), inner = new THREE.Group();
+  if (o.beard) { gape.position.set(0, -0.2, 0.441); gape.rotation.x = -0.16; } else { gape.position.set(0, -0.165, 0.384); gape.rotation.x = 0.4; }
+  const dark = paint(o.beard ? 0x9a2428 : 0x4a0c14, 0.9); // matt, so it reads as a hollow and not as a bead
+  const low = new THREE.Mesh(gapeLowGeo, dark), top = new THREE.Mesh(gapeTopGeo, dark);
+  const teeth = new THREE.Mesh(toothGeo, WHITE);
+  teeth.position.set(0, -0.012, 0.01);
+  inner.add(low, top, teeth);
+  gape.add(inner);
+  head.add(lips, gape);
   if (o.tilak === "line") {
     const t = ball(1, lacquer(C.vermilion), 0, 0.2, 0.37);
     t.scale.set(0.03, 0.085, 0.03);
@@ -250,7 +350,15 @@ export function makeDoll(o) {
 
   const s = o.scale || 1;
   root.scale.setScalar(s);
-  return { root, tilt, squash, neck, head, armL, armR, crownSlot, scale: s };
+  // face: the mood the doll wears at rest. stern: true is the old way to ask for MOODS.stern.
+  const base = (typeof o.face === "string" ? MOODS[o.face] : o.face) || (o.stern ? MOODS.stern : MOODS.joy);
+  // names for the parts, so a tool can find the cast in a scene and say which part it means (scripts/stagecheck.mjs)
+  root.userData.doll = true;
+  head.userData.head = true;
+  for (const [part, name] of [[root, "where it stands"], [tilt, "lean"], [squash, "squash"], [neck, "neck"], [head, "head"], [armL, "left arm"], [armR, "right arm"], [mouth, "mouth"], [gape, "open mouth"], [eyes[0], "eye"], [eyes[1], "eye"], [brows[0], "brow"], [brows[1], "brow"]]) part.userData.part = name;
+  const d = { root, tilt, squash, neck, head, armL, armR, crownSlot, scale: s, face: { lips, mouth, gape, inner, low, top, teeth, brows, eyes, base, now: null } };
+  setFace(d, base);
+  return d;
 }
 
 // Nine more heads for a ten-headed king: smaller heads fanned out on both sides of the doll's own, four on its right
@@ -295,11 +403,11 @@ export function makeMonkey(o = {}) {
   const pale = lacquer(o.face || 0xf0cfa0), furM = lacquer(fur);
   const mz = ball(1, pale, 0, -0.17, 0.3);
   mz.scale.set(0.25, 0.15, 0.17);
-  const grin = new THREE.Mesh(smileGeo, lacquer(C.maroon));
-  grin.rotation.z = Math.PI + (Math.PI - Math.PI * 0.62) / 2;
-  grin.position.set(0, -0.14, 0.455);
-  grin.rotation.x = 0.25;
-  d.head.add(mz, grin, ball(0.035, INK, 0, -0.08, 0.46));
+  // the grin is the doll's own mouth moved out onto the muzzle, so a monkey's face can change like any other
+  d.face.lips.position.set(0, -0.055, 0.06);
+  d.face.gape.position.set(0, -0.215, 0.462);
+  d.face.gape.rotation.x = 0.3;
+  d.head.add(mz, ball(0.035, INK, 0, -0.08, 0.46));
   for (const sx of [-1, 1]) d.head.add(ball(0.16, furM, sx * 0.43, 0.2, -0.02), ball(0.085, pale, sx * 0.45, 0.2, 0.07));
   const tail = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.055, 8, 20, Math.PI * 1.25), furM);
   tail.position.set(0, 0.62, -0.6);

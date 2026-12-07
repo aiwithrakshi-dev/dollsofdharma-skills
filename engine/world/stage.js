@@ -1,6 +1,9 @@
 // The shared stage for the daily reels: sky, light, ground, a few props, and small helpers for
 // posing the dolls. A story builds its sets into zones and lists its shots; apply() draws one frame.
 import { THREE, C, clamp, lerp, hash, lacquer, paint, metal, glowMat, turned, ball, box, cyl, group } from "./kit.js";
+import { MOODS, setFace } from "./dolls.js";
+
+export { MOODS };
 
 // top/mid/bot: sky. fog: [colour, near, far]. key: [colour, strength]. hemi: [sky, ground, strength].
 // sun: [colour, opacity, direction, size]. stars: 0..1. ground: colour.
@@ -663,7 +666,7 @@ export function stride(d, phase, amt = 1, lean = 0.1) {
 }
 function drawEyes(d, open) {
   d._eyes = d._eyes || d.head.children.filter((c) => c.isMesh && Math.abs(c.scale.x - 0.05) < 1e-3 && Math.abs(c.scale.z - 0.03) < 1e-3);
-  for (const e of d._eyes) e.scale.y = Math.max(0.006, 0.066 * open);
+  for (const e of d._eyes) e.scale.y = Math.max(0.006, 0.066 * open * (d._wide ?? 1));
 }
 // How far the eyes are open, 0 to 1. This is state: a story's poseAt opens the eyes of every doll a shot may close.
 export function setEyes(d, open) { d._open = open; drawEyes(d, open); }
@@ -676,4 +679,20 @@ export function idle(d, t, k = 0, amt = 1) {
   const per = 2.6 + 2.2 * hash(k, 7), ph = (t + hash(k, 9) * per) % per;
   drawEyes(d, (d._open ?? 1) * (ph < 0.15 ? 1 - Math.sin((ph / 0.15) * Math.PI) : 1));
 }
-export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); }
+// The face a doll wears: a mood from MOODS by name ("joy", "calm", "stern", "anger", "grief", "fear", "wonder",
+// "laugh") or an object of the same numbers. k 0..1 blends towards it from the doll's own face, or from the mood
+// named in `from`, so a face can change inside a shot: express(d, "anger", ramp(t, 3, 3.6)). reset() puts the doll's
+// own face back, so a mood lasts for the shots that ask for it and nothing carries over. Call it after reset().
+export function express(d, mood, k = 1, from) {
+  if (!d.face) return;
+  const a = (typeof from === "string" ? MOODS[from] : from) || d.face.base, b = typeof mood === "string" ? MOODS[mood] : mood;
+  if (!b) throw new Error("express: there is no mood called " + mood);
+  if (k <= 0) return setFace(d, a);
+  if (k >= 1) return setFace(d, b);
+  const m = (key) => lerp(a[key], b[key], k);
+  // brows that are appearing or leaving keep the slope and height of the face that has them
+  const tilt = a.brow < 0.02 ? b.tilt : b.brow < 0.02 ? a.tilt : m("tilt"), lift = a.brow < 0.02 ? b.lift : b.brow < 0.02 ? a.lift : m("lift");
+  const round = a.open < 0.02 ? b.round : b.open < 0.02 ? a.round : m("round");
+  setFace(d, { curve: m("curve"), width: m("width"), open: m("open"), round, brow: m("brow"), tilt, lift, eyes: m("eyes"), set: lerp(a.set || 0, b.set || 0, k) });
+}
+export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); if (d.face && d.face.now !== d.face.base) setFace(d, d.face.base); }

@@ -35,6 +35,12 @@ export const E = {
     if (u < 2.5 / d) return n * (u -= 2.25 / d) * u + 0.9375;
     return n * (u -= 2.625 / d) * u + 0.984375;
   },
+  // A gesture with anticipation and settle: a small move the other way first, a swing a little past the mark, then
+  // rest (about 8 % each way). For a bow, a raised arm, a turn: bow(d, ramp(t, 2, 3, E.antic)).
+  antic: (u) => {
+    const c = 2.2;
+    return u < 0.5 ? (4 * u * u * ((c + 1) * 2 * u - c)) / 2 : (Math.pow(2 * u - 2, 2) * ((c + 1) * (2 * u - 2) + c) + 2) / 2;
+  },
   hold: (u) => (u < 1 ? 0 : 1),
   // Constant speed with short eased ends: for walking.
   glide: (u) => {

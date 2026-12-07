@@ -1,11 +1,12 @@
 // Checks on the 3D engine that need no browser: run by tests/test_core.py through node.
 import * as stage from "../engine/world/stage.js";
 import * as dolls from "../engine/world/dolls.js";
+import { E } from "../engine/world/kit.js";
 
 const fail = (m) => { console.log("FAIL " + m); process.exitCode = 1; };
 const need = (mod, names, where) => names.forEach((n) => typeof mod[n] === "function" || fail(`${where} does not export ${n}`));
-need(stage, ["makeStage", "makeTree", "makeRiver", "makeSea", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset"], "stage.js");
-need(dolls, ["makeDoll", "makeCrown", "makeBow", "makeArrow", "makeMace", "makeAxe", "makeTrident", "makeWarrior", "makeMonkey", "addHeads"], "dolls.js");
+need(stage, ["makeStage", "makeTree", "makeRiver", "makeSea", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset", "express"], "stage.js");
+need(dolls, ["makeDoll", "makeCrown", "makeBow", "makeArrow", "makeMace", "makeAxe", "makeTrident", "makeWarrior", "makeMonkey", "addHeads", "setFace"], "dolls.js");
 
 const d = dolls.makeDoll({ skin: 0xf1c08a, lower: 0xd8322a, scale: 1.2 });
 stage.reset(d); stage.place(d, 0, 0, 0);
@@ -31,4 +32,37 @@ const v = stage.makeVessel(1);
 if (!(v.lid && v.lid.position.y > 0.5)) fail("makeVessel: the lid is its own part");
 for (const f of [stage.makeKunda, stage.makeCradle, stage.makeRam, stage.makeGaruda, dolls.makeAxe, dolls.makeTrident]) { const o = f(); if (!(o.isObject3D || (o.root && o.root.isObject3D))) fail(f.name + " should return an object or { root }"); }
 stage.makeGaruda().flap(0.3);
+
+// faces: a doll rests in its own face, express() changes it, reset() puts it back, and nothing else carries over
+const near = (x, y) => Math.abs(x - y) < 1e-9;
+const inf = (x) => x.face.mouth.morphTargetInfluences;
+const plain = dolls.makeDoll({ skin: 0xf1c08a, lower: 0xd8322a }), grim = dolls.makeDoll({ skin: 0xf1c08a, lower: 0xd8322a, stern: true });
+if (!(inf(plain).every((v) => v === 0) && !plain.face.brows[0].visible && !plain.face.gape.visible && plain.face.eyes[0].scale.y === 0.066)) fail("faces: a plain doll must rest exactly as it was built (smile, no brows, mouth shut)");
+if (!(inf(grim)[0] === 0 && inf(grim)[1] === 0 && inf(grim)[2] === 1 && grim.face.brows[1].visible && near(grim.face.brows[1].rotation.z, -0.42) && near(grim.face.brows[1].position.z, 0.385) && grim.face.brows[1].position.y === 0.135)) fail("faces: a stern doll must rest exactly as it was built (old mouth, brows at -0.42)");
+for (const name of Object.keys(stage.MOODS)) { stage.express(plain, name); if (plain.face.now !== stage.MOODS[name]) fail("express: " + name + " at k = 1 is the mood itself"); }
+stage.express(plain, "anger");
+if (!(plain.face.brows[1].rotation.z > 0.3 && plain.face.brows[0].rotation.z < -0.3 && inf(plain)[1] > 0.9 && plain._wide < 1)) fail("express: anger draws the brows down in the middle, turns the mouth down and narrows the eyes");
+stage.express(plain, "laugh");
+if (!(plain.face.gape.visible && plain.face.teeth.visible && !plain.face.brows[0].visible && inf(plain)[0] < 0)) fail("express: laugh opens the mouth on its teeth and widens the smile");
+stage.express(plain, "wonder", 0.5);
+if (!(plain.face.gape.visible && plain.face.brows[0].visible && near(plain.face.brows[0].scale.y, 0.5) && near(plain.face.brows[0].rotation.z, 0.1) && plain._wide > 1 && plain._wide < 1.4)) fail("express: k = 0.5 is half way, with the brows already in the shape they are growing into");
+stage.setEyes(plain, 0.5);
+if (!near(plain.face.eyes[0].scale.y, 0.066 * 0.5 * plain._wide)) fail("express: wide eyes still close with setEyes");
+stage.setEyes(plain, 1);
+stage.express(plain, "grief", 0);
+if (plain.face.now !== plain.face.base) fail("express: k = 0 is the doll's own face");
+stage.express(plain, "fear"); stage.reset(plain);
+if (!(plain.face.now === plain.face.base && inf(plain).every((v) => v === 0) && !plain.face.gape.visible && plain._wide === 1 && plain.face.eyes[0].scale.y === 0.066)) fail("reset: must put the doll's own face back");
+stage.express(grim, "joy"); stage.reset(grim);
+if (!(inf(grim)[2] === 1 && near(grim.face.brows[1].rotation.z, -0.42))) fail("reset: a stern doll goes back to stern");
+if (dolls.makeDoll({ skin: 0xf1c08a, lower: 0xd8322a, face: "anger" }).face.base !== stage.MOODS.anger) fail("makeDoll: face names the mood a doll rests in");
+let threw = false;
+try { stage.express(plain, "no such mood"); } catch (e) { threw = true; }
+if (!threw) fail("express: an unknown mood must say so");
+const mk = dolls.makeMonkey();
+if (!(mk.face && near(mk.face.lips.position.y, -0.055) && near(mk.face.lips.position.z, 0.06))) fail("makeMonkey: the grin is the doll's own mouth, on the muzzle");
+// the mouth's shapes are whole tubes: no vertex may collapse onto its neighbour across the tube
+{ const g = plain.face.mouth.geometry, ring = 13; for (const m of g.morphAttributes.position) for (let i = 0; i < ring; i++) { const dx = m.getX(i) - m.getX(3 * ring + i), dy = m.getY(i) - m.getY(3 * ring + i), dz = m.getZ(i) - m.getZ(3 * ring + i); if (Math.abs(Math.hypot(dx, dy, dz) - 0.032) > 1e-4) fail("mouth: a shape has lost its thickness"); } }
+// E.antic: starts at 0, ends at 1, goes a little the other way first and a little past the mark after
+{ let lo = 1, hi = 0; for (let i = 0; i <= 200; i++) { const v = E.antic(i / 200); lo = Math.min(lo, v); hi = Math.max(hi, v); } if (!(near(E.antic(0), 0) && near(E.antic(1), 1) && lo < -0.04 && lo > -0.12 && hi > 1.04 && hi < 1.12)) fail("E.antic: 0 to 1 with a small move back first and a small overshoot, got " + lo + " .. " + hi); }
 console.log(process.exitCode ? "engine check failed" : "engine ok");

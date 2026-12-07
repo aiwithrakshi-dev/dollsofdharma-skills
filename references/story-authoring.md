@@ -114,8 +114,9 @@ Imports may only come from `./kit.js`, `./dolls.js`, `./stage.js` and `./beats.j
   `.root`, `.lid`), `makeKunda(s)` (a three-step brick fire altar, top at y 0.75), `makeCradle(skin, cloth)` (`.root`,
   `.rock`, `.baby`, `.head`), `makeRam()` (`.root`, `.legs` for `stepLegs`, `.head`), `makeGaruda()` (`.root`,
   `.flap(a)`; a rider stands at y 0.62).
-- **Dolls** (`dolls.js`): `makeDoll({skin, lower, upper, hem, band, sashAcross, hair, beard, bun, female, tilak: "line"|"dot", stern, scale})`
-  returns `{root, tilt, squash, neck, head, armL, armR, crownSlot, scale}`. Also `makeCrown`, `makeBow`, `makeArrow`,
+- **Dolls** (`dolls.js`): `makeDoll({skin, lower, upper, hem, band, sashAcross, hair, beard, bun, female, tilak: "line"|"dot", stern, face, scale})`
+  returns `{root, tilt, squash, neck, head, armL, armR, crownSlot, scale, face}`. `face: "anger"` (any mood below) is
+  the face the doll rests in; `stern: true` is the old way to ask for `face: "stern"`. Also `makeCrown`, `makeBow`, `makeArrow`,
   `makeMace`, `makeAxe`, `makeTrident`, `makeWarrior`, `makeHorse`, `makeMonkey({fur, face, lower, hem, scale})` (a doll
   with a muzzle, ears and a `tail`), and `addHeads(d, {skin, hair})`: nine more heads for a ten-headed king.
 - **Posing** (`stage.js`): `place(d, x, z, yaw, y)`, `face(d, x, z)`, `arms(d, lFwd, lOut, rFwd, rOut)`, `pray(d, u)`,
@@ -125,10 +126,22 @@ Imports may only come from `./kit.js`, `./dolls.js`, `./stage.js` and `./beats.j
   `gaze(d, x, y, z, k)` turns the head (not the body) towards a point in the world, so dolls look at whoever is
   speaking, at what they are handed, at the sky; call it after `place` and `bow`. `stride(d, phase, amt, lean)` is a
   walk with weight (lean, sway, arm swing, level head) for where `walk` looks stiff.
+- **Faces** (`stage.js`): `express(d, mood, k, from)` changes a doll's face. Moods: `joy` (the smile every doll is
+  built with), `calm` (a level mouth), `anger` (brows drawn down in the middle, narrowed eyes, mouth turned down),
+  `grief` (brows up in the middle, eyes half shut, mouth turned down), `fear` (wide eyes, raised worried brows, a small
+  open mouth), `wonder` (wide eyes, high level brows, a round open mouth), `laugh` (eyes shut, an open smile with
+  teeth) and `stern` (the face of a `stern: true` doll, kept as it always was). `k` 0 to 1 blends from the doll's own
+  face, or from the mood named in `from`: `express(queen, "fear", ramp(t, B[6][0], B[6][0] + 0.5))`, then
+  `express(queen, "grief", ramp(t, a, b), "fear")`. Call it after `reset()`: `reset()` puts the doll's own face back,
+  so a mood lasts only for the shots that ask for it. `MOODS` holds the numbers; an object of the same numbers
+  (`{ ...MOODS.joy, eyes: 1.3 }`) is a mood too. On a bearded doll the beard covers the lips and on a monkey the mouth
+  line is faint: there the brows, the eyes and the open mouth carry the mood.
 - **Camera drift**: `makeStage({ aspect, drift: 0.004 })` and `st.apply(s, u, look, t)` give every shot a slow handheld
   sway that is a function of time. A shot with `still: true` stays locked.
 - **Timing** (`kit.js`): `clamp`, `lerp`, `smooth`, `ramp(t, a, b, ease)` 0 to 1 between two times, `win(t, a, b, e)` up
   then down, `curve(keys)`, `track(keys)`, `colorTrack(keys)`, `E` easings, `mulberry(seed)` and `hash(i, k)` for repeatable randomness.
+  `E.antic` is a gesture with anticipation and settle (a small move the other way first, a little past the mark, then
+  rest): `bow(d, ramp(t, a, b, E.antic))`, `pray(d, ramp(t, a, b, E.antic))`.
 - **Making new things** (`kit.js`): `turned(profile, material)` lathe shapes, `ball`, `box`, `cyl`, `group`, materials
   `lacquer(hex)`, `paint(hex, rough)`, `metal(hex, rough)`, `glowMat(hex)`, palette `C`.
 
@@ -183,8 +196,14 @@ A new prop that a second story could use belongs in `engine/world/stage.js`, not
   under a two-row caption, never under a card.
 - **A caption row over about 20 characters is shrunk to fit and gets small.** Split the caption in two at a pause
   (`./dod pauses N <code>` gives the fractions) rather than letting it shrink.
-- **The faces do not change.** A doll smiles or is `stern` for the whole reel. Fear, grief and laughter are played with
-  the eyes (`setEyes`), the head, the arms and the lean of the body; build a second, stern doll for a change of heart.
+- **One doll, many faces.** Until Day 6 a face could not change, so a change of heart needed a second, `stern` doll
+  swapped in at a cut. Now use one doll and `express()`: the mood changes with the line that causes it, inside the
+  shot, and the eyes, the head, the arms and the lean of the body still do half the work.
+- **`stern` reads as troubled, not fierce.** Its brows slope up in the middle and its mouth hardly shows. That is right
+  for a worried king or a mourner. A demon, a curse or a threat wants `express(d, "anger")` or `face: "anger"`.
+- **A face needs a head 100 pixels wide.** In a wider shot only the brows and an open mouth survive. Put the change of
+  face in a shot where the head is at least a tenth of the frame's width: camera within about 20 units of a scale-1
+  doll, 15 of a child.
 - **A thing that changes colour needs a colour of its own**: give it a hex no other doll uses (0xf6d2a9 beside
   0xf6d2a8), fetch that material with `lacquer(hex)`, change its `.color` in the shot and put it back in `poseAt`.
 - **A sensitive beat is told by what is left behind**: an empty seat and a fallen staff, a light rising from a river
