@@ -473,6 +473,42 @@ export function makeRain({ n = 260, w = 16, d = 16, h = 12, hex = 0xdcecff, slan
   tick(0, 0);
   return { root: mesh, tick };
 }
+// Motes of light in a box w wide, h high and d deep, centred on the root (its floor at y 0): dust turning in lamplight,
+// pollen in a sunbeam, sparks drifting down from the sky, the light of a soul rising. Each mote drifts up (`rise`, units a
+// second) or down (`fall`), sways sideways (`sway`), twinkles, and fades in at one end of its path and out at the other,
+// so the box has no hard edge. tick(t, amount): amount 0..1 thins them out (0 hides them). A pure function of t.
+// Additive, so they read on a dark or warm ground and vanish against a bright sky (keep them for dusk, night, interiors).
+export function makeMotes({ n = 70, w = 8, h = 6, d = 6, hex = 0xffe2a0, size = 0.12, rise = 0.18, fall = 0, sway = 0.25 } = {}) {
+  dotTex = dotTex || softDot();
+  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const mat = new THREE.PointsMaterial({ color: hex, size, map: dotTex, vertexColors: true, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  pts.renderOrder = 5;
+  const v = rise - fall;
+  const tick = (t, amount = 1) => {
+    pts.visible = amount > 0.01;
+    for (let i = 0; i < n; i++) {
+      const sp = Math.abs(v) * (0.6 + 0.8 * hash(i, 11)) || 0.0001;
+      const u = (((t * sp) / h + hash(i, 12)) % 1 + 1) % 1; // 0..1 along its path
+      const y = v >= 0 ? u * h : (1 - u) * h;
+      const ph = hash(i, 13) * 6.283;
+      pos[i * 3] = (hash(i, 14) - 0.5) * w + sway * Math.sin(t * (0.5 + 0.6 * hash(i, 15)) + ph);
+      pos[i * 3 + 1] = y;
+      pos[i * 3 + 2] = (hash(i, 16) - 0.5) * d + sway * 0.6 * Math.cos(t * (0.4 + 0.5 * hash(i, 17)) + ph);
+      const k = (hash(i, 18) < amount ? 1 : 0) * Math.sin(Math.PI * u) * (0.65 + 0.35 * Math.sin(t * (2 + 3 * hash(i, 19)) + ph));
+      col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = Math.max(0, k);
+    }
+    geo.attributes.position.needsUpdate = true;
+    geo.attributes.color.needsUpdate = true;
+  };
+  tick(0, 0);
+  return { root: pts, tick };
+}
+
 // The moon as a disc facing +Z, 2 r across, with a soft halo. setPhase(p, side): p is the lit fraction (0 new,
 // 1 full); side 1 lights it from the right, -1 from the left. The dark part stays faintly visible.
 export function makeMoon(r = 3, hex = 0xf4f1e4) {

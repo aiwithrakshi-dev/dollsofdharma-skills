@@ -330,6 +330,11 @@ export function makeDoll(o) {
     const m = ball(1, lacquer(o.beard), 0, -0.07, 0.4);
     m.scale.set(0.2, 0.045, 0.05);
     head.add(m);
+    // The beard used to cover the lips, so a bearded doll's smile or frown never showed. The mouth now sits out on
+    // the beard, just under the moustache, in a colour that stands off it (dark on a pale beard, pale on a dark one).
+    lips.position.set(0, -0.035, 0.095);
+    const bc = new THREE.Color(o.beard), lum = 0.3 * bc.r + 0.59 * bc.g + 0.11 * bc.b;
+    mouth.material = lacquer(lum > 0.35 ? C.maroon : 0xe8a080);
   }
   if (o.female) {
     const braid = cyl(0.07, 0.12, 0.95, INK, 0, -0.5, -0.4, 10);
@@ -428,6 +433,33 @@ export function makeAxe(len = 1.5) {
   blade.castShadow = true;
   g.add(blade);
   return g;
+}
+
+// Indra's thunderbolt (vajra): a short gold grip at the origin along Y, and at each end a cluster of four prongs that
+// bow out and meet at a point round a central spike. About 1.5 long at s 1. Hold it in a hand by its grip
+// (hand at y -0.62 of an arm), or stand it in the air; give it a makeGlow() behind it for a halo.
+export function makeVajra(s = 1) {
+  const root = new THREE.Group(), G = metal(C.gold, 0.28);
+  root.add(cyl(0.055, 0.055, 0.42, G, 0, 0, 0, 12), ball(0.08, lacquer(C.vermilion), 0, 0, 0));
+  for (const sy of [-1, 1]) {
+    const end = new THREE.Group();
+    end.add(ball(0.11, G, 0, 0.27, 0));
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.46, 10), G);
+    spike.position.y = 0.52;
+    end.add(spike);
+    for (let k = 0; k < 4; k++) {
+      const p = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.03, 6, 14, Math.PI), G);
+      const arm = new THREE.Group();
+      p.rotation.z = Math.PI / 2; p.position.y = 0.5;
+      arm.add(p); arm.rotation.y = (k * Math.PI) / 2 + Math.PI / 4;
+      end.add(arm);
+    }
+    end.scale.y = sy;
+    root.add(end);
+  }
+  root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  root.scale.setScalar(s);
+  return { root };
 }
 
 // A trident (trishula): grip at the origin, the three prongs up along +Y.

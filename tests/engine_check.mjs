@@ -5,8 +5,8 @@ import { E } from "../engine/world/kit.js";
 
 const fail = (m) => { console.log("FAIL " + m); process.exitCode = 1; };
 const need = (mod, names, where) => names.forEach((n) => typeof mod[n] === "function" || fail(`${where} does not export ${n}`));
-need(stage, ["makeStage", "makeTree", "makeRiver", "makeSea", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset", "express"], "stage.js");
-need(dolls, ["makeDoll", "makeCrown", "makeBow", "makeArrow", "makeMace", "makeAxe", "makeTrident", "makeWarrior", "makeMonkey", "addHeads", "setFace"], "dolls.js");
+need(stage, ["makeStage", "makeTree", "makeRiver", "makeSea", "makeMotes", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset", "express"], "stage.js");
+need(dolls, ["makeDoll", "makeCrown", "makeBow", "makeArrow", "makeMace", "makeAxe", "makeTrident", "makeVajra", "makeWarrior", "makeMonkey", "addHeads", "setFace"], "dolls.js");
 
 const d = dolls.makeDoll({ skin: 0xf1c08a, lower: 0xd8322a, scale: 1.2 });
 stage.reset(d); stage.place(d, 0, 0, 0);
@@ -65,4 +65,22 @@ if (!(mk.face && near(mk.face.lips.position.y, -0.055) && near(mk.face.lips.posi
 { const g = plain.face.mouth.geometry, ring = 13; for (const m of g.morphAttributes.position) for (let i = 0; i < ring; i++) { const dx = m.getX(i) - m.getX(3 * ring + i), dy = m.getY(i) - m.getY(3 * ring + i), dz = m.getZ(i) - m.getZ(3 * ring + i); if (Math.abs(Math.hypot(dx, dy, dz) - 0.032) > 1e-4) fail("mouth: a shape has lost its thickness"); } }
 // E.antic: starts at 0, ends at 1, goes a little the other way first and a little past the mark after
 { let lo = 1, hi = 0; for (let i = 0; i <= 200; i++) { const v = E.antic(i / 200); lo = Math.min(lo, v); hi = Math.max(hi, v); } if (!(near(E.antic(0), 0) && near(E.antic(1), 1) && lo < -0.04 && lo > -0.12 && hi > 1.04 && hi < 1.12)) fail("E.antic: 0 to 1 with a small move back first and a small overshoot, got " + lo + " .. " + hi); }
+
+// motes: a pure function of time, hidden at amount 0, each mote inside its box (their dot is painted on a canvas: a stand-in will do)
+globalThis.document = globalThis.document || { createElement: () => ({ width: 1, height: 1, style: {}, getContext: () => ({ createRadialGradient: () => ({ addColorStop() {} }), fillRect() {} }) }) };
+{ const m = stage.makeMotes({ n: 40, w: 4, h: 3, d: 2, rise: 0.5 });
+  m.tick(2.5, 1); const a = Array.from(m.root.geometry.attributes.position.array);
+  m.tick(9.1, 0.3); m.tick(2.5, 1); const b = Array.from(m.root.geometry.attributes.position.array);
+  if (a.some((v, i) => v !== b[i])) fail("makeMotes: the same time must give the same motes");
+  if (!m.root.visible) fail("makeMotes: amount 1 shows them");
+  for (let i = 0; i < 40; i++) if (a[i * 3 + 1] < 0 || a[i * 3 + 1] > 3 || Math.abs(a[i * 3]) > 2 + 0.25 + 1e-9) fail("makeMotes: a mote left its box");
+  m.tick(2.5, 0); if (m.root.visible) fail("makeMotes: amount 0 hides them");
+  const f = stage.makeMotes({ n: 10, h: 4, rise: 0, fall: 1 }); f.tick(1, 1); f.tick(1.2, 1); }
+// the thunderbolt: one object, gripped at the origin
+{ const v = dolls.makeVajra(0.8); if (!(v.root && v.root.isObject3D && Math.abs(v.root.scale.x - 0.8) < 1e-9)) fail("makeVajra: { root } at its scale"); }
+// a bearded doll's mouth sits out on the beard and stands off its colour
+{ const pale = dolls.makeDoll({ skin: 0xd9a070, lower: 0xd8322a, beard: 0xf1ede4 }), dark = dolls.makeDoll({ skin: 0xd9a070, lower: 0xd8322a, beard: 0x1a1216 });
+  if (!(pale.face.lips.position.z > 0.08 && dark.face.lips.position.z > 0.08)) fail("beard: the mouth must sit out on the beard");
+  if (pale.face.mouth.material === dark.face.mouth.material) fail("beard: a dark beard needs a pale mouth");
+  if (dolls.makeDoll({ skin: 0xd9a070, lower: 0xd8322a }).face.lips.position.z !== 0) fail("beard: a doll without a beard keeps its mouth where it was"); }
 console.log(process.exitCode ? "engine check failed" : "engine ok");
