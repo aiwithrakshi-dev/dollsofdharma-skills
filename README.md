@@ -377,17 +377,17 @@ and fire, faces, an automatic staging check) is in [`learnings/LEARNINGS.md`](le
 ## Progress
 
 <!-- progress:start -->
-**7 of 400 days done** (21 of 1200 reels). Latest: Day 7, posting 10 Dec 2026.
+**8 of 400 days done** (24 of 1200 reels). Latest: Day 8, posting 11 Dec 2026.
 
 | Day | Posts | Mahabharata | Ramayana | Secret story | Audit |
 |---|---|---|---|---|---|
+| 8 | 11 Dec 2026 | Kunti's secret son | Four brothers are born | How Ganesha broke his tusk | PASS |
 | 7 | 10 Dec 2026 | Gandhari ties the blindfold | Why the gods became monkeys | The sage who gave his own bones | PASS |
 | 6 | 09 Dec 2026 | A blind prince, a pale prince and a wise one | The loophole in Ravana's boon | The demon who became dinner | PASS |
 | 5 | 08 Dec 2026 | Amba's revenge | A bowl of payasam and four princes | The sage who drank the ocean | PASS |
 | 4 | 07 Dec 2026 | Bhishma carries off three princesses | The sage who had never seen a woman | Why the moon grows and shrinks | PASS |
 | 3 | 06 Dec 2026 | Bhishma's terrible vow | The king who had everything except a son | The boy who was meant to die at sixteen | PASS |
 | 2 | 05 Dec 2026 | Ganga drowns her seven sons | Is there a perfect man? | The boy who did not know his father's name | PASS |
-| 1 | 04 Dec 2026 | Eight gods stole one cow | The curse that became the first poem | The boy who waited at Death's door | PASS with notes |
 <!-- progress:end -->
 
 ---
