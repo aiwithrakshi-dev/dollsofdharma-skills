@@ -1,7 +1,7 @@
 // The shared stage for the daily reels: sky, light, ground, a few props, and small helpers for
 // posing the dolls. A story builds its sets into zones and lists its shots; apply() draws one frame.
 import { THREE, C, clamp, lerp, hash, lacquer, paint, metal, glowMat, turned, ball, box, cyl, group } from "./kit.js";
-import { MOODS, setFace } from "./dolls.js";
+import { MOODS, setFace, poseTrunk, fanEars, breakTusk } from "./dolls.js";
 
 export { MOODS };
 
@@ -614,6 +614,49 @@ export function makeCradle(skin = C.skin, cloth = C.turmeric) {
   return { root, rock, baby, head };
 }
 
+// A woven basket that floats, with a baby in it lying face up towards +Y and turned a little to +Z: Kunti's son in his
+// armour, or any child set on the water. About 1.3 across. `baby` can be hidden, `glow` (a soft light over the child)
+// is set with glow.material.opacity, `armour` is the gold breastplate (it can glow). Rock it about X and Z on water.
+export function makeBasket({ skin = C.skin, cloth = C.vermilion, armour = true } = {}) {
+  const root = new THREE.Group();
+  const weave = lacquer(0xc99a5a), rib = lacquer(0x9a6a36);
+  root.add(turned([[0, 0.02], [0.5, 0.02], [0.64, 0.14], [0.68, 0.34], [0.62, 0.36], [0.57, 0.18], [0.45, 0.1], [0, 0.1]], weave, 26));
+  for (const y of [0.12, 0.22, 0.31]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.6 + 0.12 * (y - 0.12), 0.022, 6, 28), rib); r.rotation.x = Math.PI / 2; r.position.y = y; root.add(r); }
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.04, 8, 30), rib); lip.rotation.x = Math.PI / 2; lip.position.y = 0.35; root.add(lip);
+  const bed = ball(1, lacquer(cloth), 0, 0.2, 0); bed.scale.set(0.5, 0.1, 0.5);
+  const baby = new THREE.Group();
+  const body = ball(1, lacquer(0xfff3d6), 0, 0.3, -0.08); body.scale.set(0.24, 0.13, 0.3);
+  const plate = ball(1, metal(C.gold, 0.22), 0, 0.37, -0.06); plate.scale.set(0.2, 0.08, 0.2);
+  plate.visible = armour;
+  const head = new THREE.Group(); head.position.set(0, 0.42, 0.26); head.rotation.x = -1.0;
+  head.add(ball(0.17, lacquer(skin)));
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 9, 0, Math.PI * 2, 0, Math.PI * 0.42), lacquer(C.ink)); cap.scale.setScalar(0.18); cap.rotation.x = -0.6; head.add(cap);
+  for (const sx of [-1, 1]) { const e = ball(1, lacquer(C.ink), sx * 0.06, 0.02, 0.155); e.scale.set(0.028, 0.012, 0.012); head.add(e, ball(0.04, metal(C.gold, 0.2), sx * 0.17, -0.03, 0.02)); }
+  const sm = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.008, 6, 10, Math.PI * 0.7), lacquer(C.maroon)); sm.rotation.z = Math.PI + 0.47; sm.position.set(0, -0.06, 0.158); head.add(sm);
+  baby.add(body, plate, head);
+  const glow = makeGlow(0xfff0b0, 1.4); glow.position.y = 0.5; glow.material.opacity = 0.35;
+  root.add(bed, baby, glow);
+  return { root, baby, head, armour: plate, glow };
+}
+
+// A sun disc for the back of a god's head (Surya, or any deity): a gold ring with rays round a pale disc, facing +Z.
+// Hang it on a doll's head at (0, 0.05, -0.5); `rays` can be turned slowly about Z. r is the ring's radius.
+export function makeHalo({ r = 0.75, n = 16, hex = C.gold, disc = 0xfff0c8 } = {}) {
+  const root = new THREE.Group(), rays = new THREE.Group();
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.045 * r / 0.75, 8, 40), metal(hex, 0.3));
+  const face = new THREE.Mesh(new THREE.CircleGeometry(r * 0.96, 40), glowMat(disc));
+  face.position.z = -0.02;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2, long = i % 2 === 0;
+    const ray = new THREE.Mesh(new THREE.ConeGeometry(0.07 * r / 0.75, (long ? 0.42 : 0.26) * r / 0.75, 4), metal(hex, 0.3));
+    ray.position.set(Math.cos(a) * r * (long ? 1.27 : 1.17), Math.sin(a) * r * (long ? 1.27 : 1.17), -0.01);
+    ray.rotation.z = a - Math.PI / 2;
+    rays.add(ray);
+  }
+  root.add(face, ring, rays);
+  return { root, rays, ring, face };
+}
+
 // A ram: faces +Z, stands on y = 0, about 1.45 tall at the horns. A woolly white body, a dark face, two curled horns.
 // `legs` swing with stepLegs(); `head` nods.
 export function makeRam({ wool = 0xf4efe2, face = 0x4a3a32, horn = 0xd9c9a0 } = {}) {
@@ -714,6 +757,9 @@ export function idle(d, t, k = 0, amt = 1) {
   if (d.neck) d.neck.rotation.set(0.022 * amt * Math.sin(t * 0.9 + k * 3.1), 0.05 * amt * Math.sin(t * 0.62 + k * 1.7), 0);
   const per = 2.6 + 2.2 * hash(k, 7), ph = (t + hash(k, 9) * per) % per;
   drawEyes(d, (d._open ?? 1) * (ph < 0.15 ? 1 - Math.sin((ph / 0.15) * Math.PI) : 1));
+  // an elephant's head is never still: the trunk sways from the pose the shot gave it, the ears fan now and then
+  if (d.trunk) { const p = d.trunkPose || {}; poseTrunk(d, p.lift || 0, p.curl ?? 0.5, p.side ?? 1, amt * (Math.sin(t * 1.25 + k) + 0.35 * Math.sin(t * 2.9 + 2 * k))); }
+  if (d.ears) { const e = d.earPose || 0, f = amt * 0.16 * Math.max(0, Math.sin(t * 2.2 + k * 1.3)) ** 3; for (const h of d.ears) h.rotation.set(0, -h.userData.side * (0.28 - 0.5 * e - f), 0); }
 }
 // The face a doll wears: a mood from MOODS by name ("joy", "calm", "stern", "anger", "grief", "fear", "wonder",
 // "laugh") or an object of the same numbers. k 0..1 blends towards it from the doll's own face, or from the mood
@@ -731,4 +777,6 @@ export function express(d, mood, k = 1, from) {
   const round = a.open < 0.02 ? b.round : b.open < 0.02 ? a.round : m("round");
   setFace(d, { curve: m("curve"), width: m("width"), open: m("open"), round, brow: m("brow"), tilt, lift, eyes: m("eyes"), set: lerp(a.set || 0, b.set || 0, k) });
 }
-export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); if (d.face && d.face.now !== d.face.base) setFace(d, d.face.base); }
+export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); if (d.face && d.face.now !== d.face.base) setFace(d, d.face.base); if (d.trunk) { poseTrunk(d); fanEars(d, 0); breakTusk(d, false); } }
+// Ganesha's trunk, ears and tusk (made in dolls.js), here too so a story imports its posing from one place.
+export { poseTrunk, fanEars, breakTusk };

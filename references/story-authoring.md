@@ -115,13 +115,20 @@ Imports may only come from `./kit.js`, `./dolls.js`, `./stage.js` and `./beats.j
   `.rock`, `.baby`, `.head`), `makeRam()` (`.root`, `.legs` for `stepLegs`, `.head`), `makeGaruda()` (`.root`,
   `.flap(a)`; a rider stands at y 0.62), `makeMotes({n, w, h, d, hex, size, rise, fall, sway})` (motes of light in a box
   on the root's floor: dust in lamplight, sparks falling from the sky, a soul rising; `.root`, `.tick(t, amount)`, amount 0
-  hides them; additive, so they read on dusk, night and interiors, not on a bright sky).
+  hides them; additive, so they read on dusk, night and interiors, not on a bright sky), `makeBasket({skin, cloth, armour})`
+  (a woven basket that floats, a baby lying in it in a gold breastplate: `.root`, `.baby`, `.armour`, `.glow`; rock it
+  about X and Z on water), `makeHalo({r, n, hex})` (a sun disc with rays for the back of a god's head: hang `.root` on
+  `d.head` at (0, 0.1, -0.55); turn `.rays` slowly about Z).
 - **Dolls** (`dolls.js`): `makeDoll({skin, lower, upper, hem, band, sashAcross, hair, beard, bun, female, tilak: "line"|"dot", stern, face, scale})`
   returns `{root, tilt, squash, neck, head, armL, armR, crownSlot, scale, face}`. `face: "anger"` (any mood below) is
   the face the doll rests in; `stern: true` is the old way to ask for `face: "stern"`. Also `makeCrown`, `makeBow`, `makeArrow`,
   `makeMace`, `makeAxe`, `makeTrident`, `makeVajra(s)` (Indra's thunderbolt, grip at the origin along Y: in a hand at
   `position (0, -0.66, 0.06)` with `rotation.x = PI / 2` it stands upright when the arm is raised), `makeWarrior`, `makeHorse`, `makeMonkey({fur, face, lower, hem, scale})` (a doll
-  with a muzzle, ears and a `tail`), and `addHeads(d, {skin, hair})`: nine more heads for a ten-headed king.
+  with a muzzle, ears and a `tail`), `makeGanesha({skin, lower, upper, hem, band, sashAcross, scale})` (an elephant's
+  head on a doll with a pot belly: `.trunk` of eight segments, `.ears`, `.tusks`; pose with `poseTrunk(d, lift, curl,
+  side)` (lift 1 raises it over the head), `fanEars(d, u)` and `breakTusk(d, broken)` (his left tusk, +X), all from
+  `stage.js`; `reset()` puts them back and `idle()` sways the trunk and fans the ears; his mouth is hidden, so his
+  moods are in the eyes and brows), and `addHeads(d, {skin, hair})`: nine more heads for a ten-headed king.
 - **Posing** (`stage.js`): `place(d, x, z, yaw, y)`, `face(d, x, z)`, `arms(d, lFwd, lOut, rFwd, rOut)`, `pray(d, u)`,
   `bow(d, u)`, `walk(d, phase, amt)`, `setEyes(d, open)`, `reset(d)`, and `idle(d, t, k)`: a breath, a seeded blink and
   a small drift of the head. Call it for every visible doll after the shot has posed it

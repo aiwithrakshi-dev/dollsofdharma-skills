@@ -423,6 +423,97 @@ export function makeMonkey(o = {}) {
   return d;
 }
 
+// Ganesha: the basic doll with an elephant's head. Two domes over the brow, two wide ears that fan, two tusks, a pot
+// belly, and a trunk of eight turned segments that hangs and curls and can be lifted. poseTrunk(g, lift, curl, side)
+// bends it; breakTusk(g, broken) takes the tip off his left tusk (the doll's own left, +X); fanEars(g, u) spreads the
+// ears. idle() in stage.js sways the trunk and fans the ears a little, from the pose the shot set, and reset() puts
+// the trunk, the ears and the tusk back. The doll's own mouth is under the trunk, so it is put away: the eyes and
+// brows carry his moods. Options: skin, lower, upper (bare skin if not given), hem, band, sashAcross, tusk, scale.
+const TRUNK_N = 8, TRUNK_L = 0.128;
+export function makeGanesha(o = {}) {
+  const sk = o.skin || 0xf2a77a;
+  const d = makeDoll({ skin: sk, hair: sk, lower: o.lower || C.vermilion, upper: o.upper || sk, hem: o.hem, band: o.band, sashAcross: o.sashAcross, tilak: "line", scale: o.scale || 1 });
+  const S = lacquer(sk), IV = lacquer(o.tusk || 0xfbf3e2), PINK = lacquer(o.inner || 0xf2a0a0);
+  // the brow: two domes over the eyes, as on an elephant's head
+  for (const sx of [-1, 1]) { const b = ball(1, S, sx * 0.17, 0.27, 0.06); b.scale.set(0.23, 0.2, 0.22); d.head.add(b); }
+  d.face.lips.visible = false;
+  d.face.gape.position.set(0, -0.3, 0.3);
+  // the ears: flat discs beside the head, hinged at the head, pink inside
+  const ears = [-1, 1].map((sx) => {
+    const hinge = new THREE.Group();
+    hinge.position.set(sx * 0.3, 0.0, -0.06);
+    const ear = ball(1, S, sx * 0.3, -0.04, 0); ear.scale.set(0.32, 0.4, 0.05);
+    const inner = ball(1, PINK, sx * 0.3, -0.06, 0.025); inner.scale.set(0.24, 0.31, 0.03);
+    hinge.add(ear, inner);
+    hinge.userData.side = sx; hinge.userData.part = "ear";
+    d.head.add(hinge);
+    return hinge;
+  });
+  // the tusks: ivory cones pointing forward and down from beside the trunk; the left one can lose its tip
+  const tusks = {};
+  for (const sx of [-1, 1]) {
+    const g = new THREE.Group();
+    g.position.set(sx * 0.15, -0.2, 0.32);
+    g.rotation.set(-1.05, 0, sx * 0.3);
+    const stub = cyl(0.046, 0.056, 0.13, IV, 0, -0.065, 0, 12);
+    const tip = cyl(0.01, 0.046, 0.25, IV, 0, -0.255, 0, 12);
+    tip.rotation.x = -0.12;
+    const scar = ball(0.047, lacquer(0xe9dcc4), 0, -0.13, 0); scar.scale.y = 0.35; scar.visible = false;
+    g.add(stub, tip, scar);
+    g.userData.part = "tusk";
+    d.head.add(g);
+    if (sx > 0) { tusks.L = g; tusks.tipL = tip; tusks.scarL = scar; } else tusks.R = g;
+  }
+  // the trunk: a chain of turned segments, each hinged at the end of the one before
+  const trunk = [];
+  let parent = d.head;
+  for (let i = 0; i < TRUNK_N; i++) {
+    const r0 = 0.125 - 0.0095 * i, r1 = 0.125 - 0.0095 * (i + 1);
+    const j = new THREE.Group();
+    j.position.set(0, i === 0 ? -0.07 : -TRUNK_L, i === 0 ? 0.36 : 0);
+    j.add(ball(r0, S), cyl(r0, r1, TRUNK_L, S, 0, -TRUNK_L / 2, 0, 14));
+    if (i % 2 === 1) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r0 * 0.98, 0.008, 5, 16), PINK); ring.rotation.x = Math.PI / 2; ring.position.y = -TRUNK_L * 0.5; j.add(ring); }
+    j.userData.part = "trunk";
+    parent.add(j);
+    trunk.push(j);
+    parent = j;
+  }
+  parent.add(ball(0.05, PINK, 0, -TRUNK_L, 0.01));
+  // the pot belly
+  const belly = ball(1, S, 0, 1.13, 0.15); belly.scale.set(0.48, 0.42, 0.4);
+  d.squash.add(belly);
+  Object.assign(d, { trunk, ears, tusks, belly, elephant: true });
+  poseTrunk(d);
+  fanEars(d, 0);
+  return d;
+}
+
+// Bend Ganesha's trunk. lift 0 hangs it over the belly, 1 raises it forward and up over the head (lifting, whirling);
+// curl rolls the tip in and up (0.5 is the resting curl), side swings the tip to his left (+1) or right (-1), sway is
+// a small swing added on top (idle() uses it). Every value is set, never added, so it does not accumulate.
+export function poseTrunk(d, lift = 0, curl = 0.5, side = 1, sway = 0) {
+  if (!d.trunk) return;
+  d.trunkPose = { lift, curl, side };
+  d.trunk.forEach((j, i) => {
+    const w = i / (TRUNK_N - 1);
+    const rx = (i === 0 ? -0.32 : -0.03) - lift * (i < 4 ? 0.44 : 0.2) - curl * 0.62 * w * w;
+    const rz = side * (0.05 + 0.34 * curl) * w * w + sway * 0.09 * (0.3 + w);
+    j.rotation.set(rx, 0, rz);
+  });
+}
+// Spread the ears (u 0 at rest, 1 wide, as when he is roused).
+export function fanEars(d, u = 0) {
+  if (!d.ears) return;
+  d.earPose = u;
+  for (const h of d.ears) h.rotation.set(0, -h.userData.side * (0.28 - 0.5 * u), 0);
+}
+// Ganesha's left tusk loses its tip (broken true) or has it back (false).
+export function breakTusk(d, broken = true) {
+  if (!d.tusks) return;
+  d.tusks.tipL.visible = !broken;
+  d.tusks.scarL.visible = broken;
+}
+
 // A battle axe (parashu): grip at the origin, head up along +Y, the blade curving out towards +X.
 export function makeAxe(len = 1.5) {
   const g = new THREE.Group();

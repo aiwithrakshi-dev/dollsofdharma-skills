@@ -5,8 +5,8 @@ import { E } from "../engine/world/kit.js";
 
 const fail = (m) => { console.log("FAIL " + m); process.exitCode = 1; };
 const need = (mod, names, where) => names.forEach((n) => typeof mod[n] === "function" || fail(`${where} does not export ${n}`));
-need(stage, ["makeStage", "makeTree", "makeRiver", "makeSea", "makeMotes", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset", "express"], "stage.js");
-need(dolls, ["makeDoll", "makeCrown", "makeBow", "makeArrow", "makeMace", "makeAxe", "makeTrident", "makeVajra", "makeWarrior", "makeMonkey", "addHeads", "setFace"], "dolls.js");
+need(stage, ["makeStage", "makeTree", "makeRiver", "makeSea", "makeMotes", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "makeBasket", "makeHalo", "poseTrunk", "fanEars", "breakTusk", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset", "express"], "stage.js");
+need(dolls, ["makeDoll", "makeCrown", "makeBow", "makeArrow", "makeMace", "makeAxe", "makeTrident", "makeVajra", "makeWarrior", "makeMonkey", "addHeads", "setFace", "makeGanesha", "poseTrunk", "fanEars", "breakTusk"], "dolls.js");
 
 const d = dolls.makeDoll({ skin: 0xf1c08a, lower: 0xd8322a, scale: 1.2 });
 stage.reset(d); stage.place(d, 0, 0, 0);
@@ -83,4 +83,27 @@ globalThis.document = globalThis.document || { createElement: () => ({ width: 1,
   if (!(pale.face.lips.position.z > 0.08 && dark.face.lips.position.z > 0.08)) fail("beard: the mouth must sit out on the beard");
   if (pale.face.mouth.material === dark.face.mouth.material) fail("beard: a dark beard needs a pale mouth");
   if (dolls.makeDoll({ skin: 0xd9a070, lower: 0xd8322a }).face.lips.position.z !== 0) fail("beard: a doll without a beard keeps its mouth where it was"); }
+// Ganesha: a trunk that bends and comes back, ears that fan, a tusk that breaks, all put back by reset(), and idle()
+// a function of time only (Day 8)
+{ const g = dolls.makeGanesha({ scale: 1.1 });
+  if (!(g.trunk && g.trunk.length === 8 && g.ears.length === 2 && g.tusks.tipL && g.tusks.R && g.belly)) fail("makeGanesha: a trunk of eight segments, two ears, two tusks and a belly");
+  if (g.face.lips.visible) fail("makeGanesha: the doll's own mouth is put away under the trunk");
+  const tip = () => { g.root.updateMatrixWorld(true); const v = g.trunk[7].getWorldPosition(new (g.root.position.constructor)()); return v; };
+  stage.reset(g); const rest = tip();
+  dolls.poseTrunk(g, 1, 0.2, 1); const up = tip();
+  if (!(up.y > rest.y + 0.8)) fail("poseTrunk: lift 1 must raise the trunk well above its rest, got " + rest.y + " -> " + up.y);
+  stage.reset(g); const back = tip();
+  if (Math.hypot(back.x - rest.x, back.y - rest.y, back.z - rest.z) > 1e-9) fail("reset: the trunk goes back to rest");
+  dolls.breakTusk(g, true);
+  if (g.tusks.tipL.visible || !g.tusks.scarL.visible) fail("breakTusk: the left tusk loses its tip");
+  dolls.fanEars(g, 1); const wide = g.ears[1].rotation.y;
+  stage.reset(g);
+  if (!g.tusks.tipL.visible || g.tusks.scarL.visible || g.ears[1].rotation.y === wide) fail("reset: the tusk and the ears go back");
+  stage.reset(g); dolls.poseTrunk(g, 0.4, 0.6, -1); stage.idle(g, 3.3, 2); const a = g.trunk.map((j) => j.rotation.x + j.rotation.z).concat(g.ears.map((h) => h.rotation.y));
+  stage.idle(g, 7.9, 2); stage.reset(g); dolls.poseTrunk(g, 0.4, 0.6, -1); stage.idle(g, 3.3, 2); const b = g.trunk.map((j) => j.rotation.x + j.rotation.z).concat(g.ears.map((h) => h.rotation.y));
+  if (a.some((v, i) => Math.abs(v - b[i]) > 1e-12)) fail("idle: an elephant's trunk and ears must be a function of time, not of the frame before");
+  if (g.trunkPose.lift !== 0.4) fail("idle: the sway is added to the shot's pose, it does not change it"); }
+// a basket for a child on the water, and a sun disc for a god's head
+{ const bk = stage.makeBasket({ skin: 0xe9b27a }); if (!(bk.root && bk.baby && bk.armour && bk.glow)) fail("makeBasket: { root, baby, armour, glow }");
+  const h = stage.makeHalo({ r: 0.8, n: 12 }); if (!(h.root && h.rays && h.rays.children.length === 12)) fail("makeHalo: { root, rays } with n rays"); }
 console.log(process.exitCode ? "engine check failed" : "engine ok");
