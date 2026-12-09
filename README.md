@@ -377,10 +377,11 @@ and fire, faces, an automatic staging check) is in [`learnings/LEARNINGS.md`](le
 ## Progress
 
 <!-- progress:start -->
-**6 of 400 days done** (18 of 1200 reels). Latest: Day 6, posting 09 Dec 2026.
+**7 of 400 days done** (21 of 1200 reels). Latest: Day 7, posting 10 Dec 2026.
 
 | Day | Posts | Mahabharata | Ramayana | Secret story | Audit |
 |---|---|---|---|---|---|
+| 7 | 10 Dec 2026 | Gandhari ties the blindfold | Why the gods became monkeys | The sage who gave his own bones | PASS |
 | 6 | 09 Dec 2026 | A blind prince, a pale prince and a wise one | The loophole in Ravana's boon | The demon who became dinner | PASS |
 | 5 | 08 Dec 2026 | Amba's revenge | A bowl of payasam and four princes | The sage who drank the ocean | PASS |
 | 4 | 07 Dec 2026 | Bhishma carries off three princesses | The sage who had never seen a woman | Why the moon grows and shrinks | PASS |

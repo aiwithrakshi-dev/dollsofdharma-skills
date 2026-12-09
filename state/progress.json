@@ -78,5 +78,18 @@
    "hs": "1p8fD1M5c7_Ve06Mz5NABL4hUWVBZHuhv"
   },
   "audit_doc": "https://docs.google.com/document/d/1dSBebioIkfpnWrkMbV9Cmq_G0HGIDX6Ex0lFCKfN_2k/edit"
+ },
+ "7": {
+  "status": "done",
+  "posts": "2026-12-10",
+  "made": "2026-12-09",
+  "audit_sent": "2026-12-09",
+  "audit_verdict": "PASS",
+  "drive": {
+   "mb": "1zg5Lku4TuqHbWj9mF351TaMC6sGHkVBU",
+   "rm": "1YyggFZKhCBfzDTB9NE4J2ktNADVvapvK",
+   "hs": "16fXPcVpbITi45tvCeIRMSbtMpGrz31rb"
+  },
+  "audit_doc": "https://docs.google.com/document/d/1Ptbbn7meFttLRniCi5Ik5ArnX8F6i8SHiwUxoSbIP1I/edit"
  }
 }
