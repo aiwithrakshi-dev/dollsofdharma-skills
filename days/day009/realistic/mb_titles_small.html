@@ -1,0 +1,217 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      --ink: #fff4dc;
+      --accent: #ffc83a;
+      --outline: #2a0d16;
+    }
+    /* Every word sits inside the area Reels, Shorts and TikTok leave clear. */
+    .line {
+      position: absolute;
+      left: 120px;
+      top: 250px;
+      width: 768px;
+      z-index: 3;
+      text-align: center;
+      font-family: "League Gothic", "Oswald", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+    /* For shots where the sky band is busy. */
+    .line.low {
+      top: 330px;
+    }
+    /* The two big title cards sit a little lower, clear of the top edge. */
+    .line.title {
+      top: 262px;
+    }
+    .row {
+      display: block;
+      line-height: 1.02;
+      white-space: nowrap;
+    }
+    .w {
+      display: inline-block;
+      font-size: 62px;
+      letter-spacing: 0.012em;
+      color: var(--ink);
+      -webkit-text-stroke: 5px var(--outline);
+      paint-order: stroke fill;
+      text-shadow: 0 4px 0 var(--outline);
+      padding: 0 6px 6px;
+    }
+    .w.acc {
+      color: var(--accent);
+    }
+    .w.big {
+      font-size: 136px;
+      letter-spacing: 0.006em;
+      -webkit-text-stroke-width: 7px;
+      text-shadow: 0 5px 0 var(--outline);
+      line-height: 0.92;
+    }
+    .w.small {
+      font-size: 40px;
+      letter-spacing: 0.05em;
+      -webkit-text-stroke-width: 4px;
+      text-shadow: 0 3px 0 var(--outline);
+    }
+    .w.mid {
+      font-size: 80px;
+    }
+    .w.tag {
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      -webkit-text-stroke-width: 5px;
+      text-shadow: 0 4px 0 var(--outline);
+      padding-bottom: 14px;
+    }
+    .w.follow {
+      font-size: 36px;
+      letter-spacing: 0.06em;
+      color: var(--outline);
+      background: var(--accent);
+      -webkit-text-stroke-width: 0;
+      text-shadow: none;
+      border-radius: 14px;
+      padding: 6px 18px 5px;
+      margin-top: 14px;
+    }
+    .row.mask {
+      overflow: hidden;
+      padding-top: 6px;
+    }
+  </style>
+  <!-- The story, one line at a time. Each line is a clip; each row of copy is a variable. -->
+  <div
+    id="root"
+    data-composition-id="titles"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[{"id": "t0a", "type": "string", "label": "t0 row 1", "default": "DAY 9 OF 400 \u00b7 MAHABHARATA"}, {"id": "t0b", "type": "string", "label": "t0 row 2", "default": "ONE ARROW"}, {"id": "t0c", "type": "string", "label": "t0 row 3", "default": "A FATAL CURSE"}, {"id": "t1a", "type": "string", "label": "t1 row 1", "default": "PANDU"}, {"id": "t1b", "type": "string", "label": "t1 row 2", "default": "KING OF HASTINAPURA"}, {"id": "t2a", "type": "string", "label": "t2 row 1", "default": "HUNTING ON THE"}, {"id": "t2b", "type": "string", "label": "t2 row 2", "default": "HIMALAYA&#39;S SLOPES"}, {"id": "t3a", "type": "string", "label": "t3 row 1", "default": "TWO DEER"}, {"id": "t3b", "type": "string", "label": "t3 row 2", "default": "TOGETHER"}, {"id": "t4a", "type": "string", "label": "t4 row 1", "default": "FIVE ARROWS"}, {"id": "t4b", "type": "string", "label": "t4 row 2", "default": "STRUCK BOTH"}, {"id": "t5a", "type": "string", "label": "t5 row 1", "default": "THE STAG FELL"}, {"id": "t5b", "type": "string", "label": "t5 row 2", "default": "AND WEPT LIKE A MAN"}, {"id": "t6a", "type": "string", "label": "t6 row 1", "default": "KINDAMA"}, {"id": "t6b", "type": "string", "label": "t6 row 2", "default": "A SAGE, WITH HIS WIFE"}, {"id": "t7a", "type": "string", "label": "t7 row 1", "default": "HUNTING"}, {"id": "t7b", "type": "string", "label": "t7 row 2", "default": "IS NO SIN"}, {"id": "t8a", "type": "string", "label": "t8 row 1", "default": "BUT NOT"}, {"id": "t8b", "type": "string", "label": "t8 row 2", "default": "AT SUCH A MOMENT"}, {"id": "t9a", "type": "string", "label": "t9 row 1", "default": "GO TO A WIFE"}, {"id": "t9b", "type": "string", "label": "t9 row 2", "default": "IN DESIRE"}, {"id": "t10a", "type": "string", "label": "t10 row 1", "default": "AND YOU"}, {"id": "t10b", "type": "string", "label": "t10 row 2", "default": "WILL DIE"}, {"id": "t11a", "type": "string", "label": "t11 row 1", "default": "SHE WILL"}, {"id": "t11b", "type": "string", "label": "t11 row 2", "default": "FOLLOW YOU"}, {"id": "t12a", "type": "string", "label": "t12 row 1", "default": "THE SAGE DIED"}, {"id": "t12b", "type": "string", "label": "t12 row 2", "default": "PANDU GRIEVED"}, {"id": "t13a", "type": "string", "label": "t13 row 1", "default": "HE GAVE UP"}, {"id": "t13b", "type": "string", "label": "t13 row 2", "default": "ROYAL LIFE"}, {"id": "t14a", "type": "string", "label": "t14 row 1", "default": "TO THE FOREST"}, {"id": "t14b", "type": "string", "label": "t14 row 2", "default": "WITH KUNTI AND MADRI"}, {"id": "t15a", "type": "string", "label": "t15 row 1", "default": "ONE ARROW"}, {"id": "t15b", "type": "string", "label": "t15 row 2", "default": "CHANGED HIS LIFE"}, {"id": "t16a", "type": "string", "label": "t16 row 1", "default": "AND HOW HIS SONS"}, {"id": "t16b", "type": "string", "label": "t16 row 2", "default": "WOULD BE BORN"}, {"id": "t17a", "type": "string", "label": "t17 row 1", "default": "COMMENT BELOW"}, {"id": "t17b", "type": "string", "label": "t17 row 2", "default": "WAS THE CURSE JUST"}, {"id": "t17c", "type": "string", "label": "t17 row 3", "default": "OR TOO SEVERE?"}, {"id": "t17d", "type": "string", "label": "t17 row 4", "default": "DAY 9 OF 400"}, {"id": "ink", "type": "color", "label": "Text", "default": "#FFF4DC"}, {"id": "accent", "type": "color", "label": "Accent text", "default": "#FFC83A"}, {"id": "outline", "type": "color", "label": "Text outline", "default": "#2A0D16"}]'
+  >
+    <div id="t1" class="clip line title" data-start="6.95" data-duration="1.88" data-track-index="1">
+      <div class="row"><span id="t1a" class="w big acc" data-var-text="t1a">PANDU</span></div>
+      <div class="row"><span id="t1b" class="w small" data-var-text="t1b">KING OF HASTINAPURA</span></div>
+    </div>
+    <div id="t2" class="clip line" data-start="9.05" data-duration="2.8" data-track-index="1">
+      <div class="row"><span id="t2a" class="w" data-var-text="t2a">HUNTING ON THE</span></div>
+      <div class="row"><span id="t2b" class="w acc" data-var-text="t2b">HIMALAYA&#x27;S SLOPES</span></div>
+    </div>
+    <div id="t3" class="clip line" data-start="12.66" data-duration="1.65" data-track-index="1">
+      <div class="row mask"><span id="t3a" class="w" data-var-text="t3a">TWO DEER</span></div>
+      <div class="row mask"><span id="t3b" class="w acc" data-var-text="t3b">TOGETHER</span></div>
+    </div>
+    <div id="t4" class="clip line" data-start="14.53" data-duration="2.55" data-track-index="1">
+      <div class="row"><span id="t4a" class="w acc" data-var-text="t4a">FIVE ARROWS</span></div>
+      <div class="row"><span id="t4b" class="w" data-var-text="t4b">STRUCK BOTH</span></div>
+    </div>
+    <div id="t5" class="clip line" data-start="18.01" data-duration="2.99" data-track-index="1">
+      <div class="row"><span id="t5a" class="w" data-var-text="t5a">THE STAG FELL</span></div>
+      <div class="row"><span id="t5b" class="w acc" data-var-text="t5b">AND WEPT LIKE A MAN</span></div>
+    </div>
+    <div id="t6" class="clip line title" data-start="21.22" data-duration="3.41" data-track-index="1">
+      <div class="row"><span id="t6a" class="w big acc" data-var-text="t6a">KINDAMA</span></div>
+      <div class="row"><span id="t6b" class="w small" data-var-text="t6b">A SAGE, WITH HIS WIFE</span></div>
+    </div>
+    <div id="t7" class="clip line" data-start="24.85" data-duration="1.96" data-track-index="1">
+      <div class="row mask"><span id="t7a" class="w" data-var-text="t7a">HUNTING</span></div>
+      <div class="row mask"><span id="t7b" class="w acc" data-var-text="t7b">IS NO SIN</span></div>
+    </div>
+    <div id="t8" class="clip line" data-start="27.03" data-duration="2.62" data-track-index="1">
+      <div class="row"><span id="t8a" class="w acc" data-var-text="t8a">BUT NOT</span></div>
+      <div class="row"><span id="t8b" class="w" data-var-text="t8b">AT SUCH A MOMENT</span></div>
+    </div>
+    <div id="t9" class="clip line" data-start="30.83" data-duration="2.22" data-track-index="1">
+      <div class="row"><span id="t9a" class="w" data-var-text="t9a">GO TO A WIFE</span></div>
+      <div class="row"><span id="t9b" class="w acc" data-var-text="t9b">IN DESIRE</span></div>
+    </div>
+    <div id="t10" class="clip line" data-start="33.27" data-duration="0.94" data-track-index="1">
+      <div class="row"><span id="t10a" class="w acc" data-var-text="t10a">AND YOU</span></div>
+      <div class="row"><span id="t10b" class="w" data-var-text="t10b">WILL DIE</span></div>
+    </div>
+    <div id="t11" class="clip line" data-start="34.43" data-duration="2.15" data-track-index="1">
+      <div class="row mask"><span id="t11a" class="w" data-var-text="t11a">SHE WILL</span></div>
+      <div class="row mask"><span id="t11b" class="w acc" data-var-text="t11b">FOLLOW YOU</span></div>
+    </div>
+    <div id="t12" class="clip line" data-start="37.87" data-duration="3.37" data-track-index="1">
+      <div class="row"><span id="t12a" class="w" data-var-text="t12a">THE SAGE DIED</span></div>
+      <div class="row"><span id="t12b" class="w acc" data-var-text="t12b">PANDU GRIEVED</span></div>
+    </div>
+    <div id="t13" class="clip line" data-start="42.65" data-duration="2.27" data-track-index="1">
+      <div class="row"><span id="t13a" class="w acc" data-var-text="t13a">HE GAVE UP</span></div>
+      <div class="row"><span id="t13b" class="w" data-var-text="t13b">ROYAL LIFE</span></div>
+    </div>
+    <div id="t14" class="clip line" data-start="45.14" data-duration="3.49" data-track-index="1">
+      <div class="row mask"><span id="t14a" class="w" data-var-text="t14a">TO THE FOREST</span></div>
+      <div class="row mask"><span id="t14b" class="w acc" data-var-text="t14b">WITH KUNTI AND MADRI</span></div>
+    </div>
+    <div id="t15" class="clip line" data-start="50.17" data-duration="1.78" data-track-index="1">
+      <div class="row"><span id="t15a" class="w" data-var-text="t15a">ONE ARROW</span></div>
+      <div class="row"><span id="t15b" class="w acc" data-var-text="t15b">CHANGED HIS LIFE</span></div>
+    </div>
+    <div id="t16" class="clip line" data-start="52.17" data-duration="1.9" data-track-index="1">
+      <div class="row mask"><span id="t16a" class="w" data-var-text="t16a">AND HOW HIS SONS</span></div>
+      <div class="row mask"><span id="t16b" class="w acc" data-var-text="t16b">WOULD BE BORN</span></div>
+    </div>
+    <div id="t17" class="clip line title" data-start="55.47" data-duration="4.53" data-track-index="1" data-hold>
+      <div class="row"><span id="t17a" class="w tag acc" data-var-text="t17a">COMMENT BELOW</span></div>
+      <div class="row"><span id="t17b" class="w" data-var-text="t17b">WAS THE CURSE JUST</span></div>
+      <div class="row"><span id="t17c" class="w" data-var-text="t17c">OR TOO SEVERE?</span></div>
+      <div class="row"><span id="t17d" class="w follow" data-var-text="t17d">DAY 9 OF 400</span></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    document.fonts.ready.then(() => {
+      // Copy set on the host (data-variable-values) replaces the defaults written above.
+      const vars = window.__hyperframes && window.__hyperframes.getVariables ? window.__hyperframes.getVariables() : {};
+      document.querySelectorAll("[data-composition-id='titles'] [data-var-text]").forEach((el) => {
+        const v = vars[el.getAttribute("data-var-text")];
+        if (typeof v === "string" && v.length) el.textContent = v;
+      });
+      // Shrink any row that is wider than the safe area, so edited copy still fits.
+      document.querySelectorAll(".w").forEach((el) => {
+        const w = el.getBoundingClientRect().width;
+        if (w > 760) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * 760) / w + "px";
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const rows = (id) => ["a", "b", "c", "d"].map((k) => "#" + id + k).filter((s) => document.querySelector(s));
+      // Three ways in, so no two neighbouring lines arrive alike.
+      const blurIn = (id, t) =>
+        rows(id).forEach((s, i) => tl.fromTo(s, { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, t + i * 0.1));
+      const rise = (id, t) =>
+        rows(id).forEach((s, i) => tl.fromTo(s, { yPercent: 115 }, { yPercent: 0, duration: 0.42, ease: "expo.out" }, t + i * 0.09));
+      const stamp = (id, t) =>
+        rows(id).forEach((s, i) => {
+          tl.set(s, { opacity: 0 }, 0);
+          tl.set(s, { opacity: 1 }, t + i * 0.12);
+          tl.fromTo(s, { scale: 1.45 }, { scale: 1, duration: 0.2, ease: "power4.out" }, t + i * 0.12);
+        });
+      const out = (id, tEnd) => tl.to(rows(id), { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, tEnd - 0.24);
+
+      const curtain = (id, t) => { const r = rows(id); tl.fromTo(r[0], { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out" }, t); if (r[1]) tl.fromTo(r[1], { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, t + 0.45); };
+            curtain("t1", 6.95); out("t1", 8.83);
+      blurIn("t2", 9.05); out("t2", 11.85);
+      rise("t3", 12.66); out("t3", 14.31);
+      stamp("t4", 14.53); out("t4", 17.08);
+      blurIn("t5", 18.01); out("t5", 21.0);
+      curtain("t6", 21.22); out("t6", 24.63);
+      rise("t7", 24.85); out("t7", 26.81);
+      stamp("t8", 27.03); out("t8", 29.65);
+      blurIn("t9", 30.83); out("t9", 33.05);
+      stamp("t10", 33.27); out("t10", 34.21);
+      rise("t11", 34.43); out("t11", 36.58);
+      blurIn("t12", 37.87); out("t12", 41.24);
+      stamp("t13", 42.65); out("t13", 44.92);
+      rise("t14", 45.14); out("t14", 48.63);
+      blurIn("t15", 50.17); out("t15", 51.95);
+      rise("t16", 52.17); out("t16", 54.07);
+      rise("t17", 55.519999999999996);
+      window.__timelines["titles"] = tl;
+    });
+  </script>
+</template>
