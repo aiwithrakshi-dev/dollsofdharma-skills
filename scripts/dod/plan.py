@@ -65,6 +65,12 @@ def info(n):
         for k in ("source", "fact", "fact_note", "checked", "voice_hook", "text_hook", "visual_hook", "script", "cta",
                   "caption", "next_topic", "status"):
             print(f"{k}: {r[k]}")
+        if r.get("format") == "v2":
+            sub = " ".join(f"{k} {v}" for k, v in r["subscores"].items())
+            print(f"format: v2 | story score {r['story_score']}/100 ({r['band']}; {sub}) | cover: {r['cover_text']}")
+            print(f"fact_flag: {r['fact_flag'] or '-'}")
+            print(f"score_note: {r['score_note']}")
+            print(f"facebook_line: {r['facebook_line']}")
         print(f"drive: {r['month_folder']} [{r['month_folder_id']}] / {r['day_folder']} [{r['day_folder_id']}]")
     return d
 

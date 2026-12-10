@@ -87,6 +87,11 @@ def row(n, code):
     return r
 
 
+def fmt(n):
+    """'v2' for days merged from the v2 content pack (Day 9 on), else 'v1'. Same for all three reels of a day."""
+    return row(n, "mb").get("format", "v1")
+
+
 def folders():
     return read_json(STATE / "drive_folders.json")
 

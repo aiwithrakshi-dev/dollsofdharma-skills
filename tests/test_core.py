@@ -52,8 +52,17 @@ class Calendar(unittest.TestCase):
 
     def test_scripted_captions_follow_the_format(self):
         for r in core.calendar_rows():
-            if r["script"]:
+            if r["script"] and r.get("format", "v1") == "v1":
                 self.assertEqual(caption_problems(r["caption"], r["day"]), [], f"day {r['day']} {r['code']}")
+
+    def test_v2_rows_from_day_9(self):
+        rows = core.calendar_rows()
+        self.assertTrue(all(r.get("format", "v1") == "v1" for r in rows if r["day"] < 9))
+        v2 = [r for r in rows if r["day"] >= 9]
+        self.assertTrue(all(r.get("format") == "v2" for r in v2))
+        # v2 captions are drafts: the night fixes the few that break the v2 rules in days/dayNNN/captions/
+        failing = [r for r in v2 if caption_problems(r["caption"], r["day"])]
+        self.assertLess(len(failing), 15, [(r["day"], r["code"]) for r in failing])
 
 
 class Planner(unittest.TestCase):
@@ -136,6 +145,15 @@ class CaptionRules(unittest.TestCase):
         self.assertTrue(caption_problems(self.GOOD.replace(" #e", ""), 7))
         self.assertTrue(caption_problems(self.GOOD, 8))
         self.assertTrue(caption_problems(self.GOOD.replace("Source: X.\n", ""), 7))
+
+    V2 = "Hook line.\nWhat happens.\nWould you?\n#dollsofdharma #sanatandharma #Mahabharata #A #B #C #D #E"
+
+    def test_v2(self):
+        self.assertEqual(caption_problems(self.V2, 9, "v2"), [])
+        self.assertTrue(caption_problems(self.V2.replace(" #E", ""), 9, "v2"))
+        self.assertTrue(caption_problems(self.V2.replace("Would you?", "Follow."), 9, "v2"))
+        self.assertTrue(caption_problems(self.V2.replace("#dollsofdharma #sanatandharma", "#sanatandharma #dollsofdharma"), 9, "v2"))
+        self.assertEqual(caption_problems(self.GOOD, 7, "v1"), [])
 
 
 class ReadmeProgress(unittest.TestCase):

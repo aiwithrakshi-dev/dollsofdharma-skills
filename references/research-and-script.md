@@ -4,6 +4,27 @@
 the CTA, the Instagram caption (days 1 to 30) and the Drive folders. Days 31 to 400 have topic, source and a provisional
 fact score only: everything else is written on the night.
 
+## v2 content pack (Day 9 on)
+
+From Day 9 the calendar rows come from the owner's **v2 content pack** (`data/400-Day Sanatan Stories Calendar.xlsx`,
+sheet "Calendar v2"; merged into `calendar.json` by `data/source/merge_v2.py`, rows marked `"format": "v2"`). Days 1 to 8
+stay v1 exactly as they were made. What changes for a v2 day:
+
+- `dod info N` also prints the story score (/100 with hook, stake, visual, share, clarity /20), the band, the **fact
+  flag**, the cover text and the Facebook first line. A fact flag means the story rests on tradition or a detail not in
+  the named text: the narration says "the tradition says", never "the text says".
+- The row gives a voice hook, three beats (3-15 s setup, 15-45 s turn, 45-55 s meaning) and a comment CTA. They are a
+  draft of about 80 words: read the source, keep the hook and the turn, and write the 9 or 10 lines (100 to 130 words)
+  from it. Cut any detail the source does not carry; keep the hook's idea even if its words change.
+- **The last spoken line is the comment question** (the `cta` column), not "Tomorrow ... Follow". `dod lint` wants a `?`.
+- **The end card** (`kind "end"`, 4 rows): `COMMENT BELOW`, the question in two short rows, `DAY N OF 400`.
+- **The Instagram caption** is the v2 caption: the hook line (125 characters or fewer), one or two story lines, the same
+  question as the CTA, then one line of exactly 8 hashtags beginning `#dollsofdharma #sanatandharma`. No handle, no
+  "Follow". Write `days/dayNNN/captions/<code>.txt` when the fact check changes it or a row breaks these rules
+  (about ten v2 rows do; `python3 -m unittest` lists them).
+- Sensitive wording in a hook ("mating", "intimacy") is told plainly and soberly, never dwelt on; the picture stays
+  respectful (two deer side by side, not the act).
+
 ## 1. Content research
 
 For each of the three stories, read it in its source **before** touching the script.

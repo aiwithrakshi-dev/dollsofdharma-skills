@@ -75,8 +75,9 @@ def lint(n, code=None):
             bad(f"{len(lines)} spoken lines (want 9 or 10)")
         if not 85 <= words <= 140:
             bad(f"{words} spoken words (want 85 to 140)")
-        if "follow" not in lines[-1].lower():
-            bad("the last line is not a CTA with 'Follow'")
+        from .audit import cta_ok
+        if not cta_ok(lines[-1], n):
+            bad("the last line is not the CTA (v2: a question for the comments; v1: 'Follow')")
         if not caps:
             bad("no on-screen captions (caps is empty)")
         else:

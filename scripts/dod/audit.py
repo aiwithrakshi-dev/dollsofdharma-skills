@@ -25,22 +25,44 @@ def _f(x, d=0.0):
         return d
 
 
-def caption_problems(cap, n):
-    """Format rules for the Instagram caption. Returns a list of problems (empty = fine)."""
+def caption_problems(cap, n, fmt=None):
+    """Format rules for the Instagram caption. Returns a list of problems (empty = fine).
+
+    v1 (Days 1 to 8): 5 lines, 5 lowercase hashtags, 'Day N of 400'.
+    v2 (from Day 9, the v2 content pack): hook line, story line(s), the comment question, then a last line of exactly
+    8 hashtags starting #dollsofdharma #sanatandharma (topic tags may be CamelCase for reading)."""
+    fmt = fmt or core.fmt(n)
     lines = [l for l in (cap or "").split("\n") if l.strip()]
     tags = re.findall(r"#\S+", lines[-1]) if lines else []
     bad = []
+    if len(cap or "") > 2200:
+        bad.append("over 2,200 characters")
+    if fmt == "v2":
+        if not 3 <= len(lines) <= 6:
+            bad.append(f"{len(lines)} lines (want 3 to 6: hook, story, question, hashtags)")
+        if len(tags) != 8:
+            bad.append(f"{len(tags)} hashtags in the last line (want 8)")
+        if [t.lower() for t in tags[:2]] != ["#dollsofdharma", "#sanatandharma"]:
+            bad.append("hashtags must start #dollsofdharma #sanatandharma")
+        if lines and len(lines[0]) > 125:
+            bad.append(f"first line is {len(lines[0])} characters (want 125 or fewer, it shows before 'more')")
+        if not any("?" in l for l in lines[1:-1]):
+            bad.append("no question for the comments before the hashtags")
+        return bad
     if len(lines) != 5:
         bad.append(f"{len(lines)} lines (want 5)")
     if len(tags) != 5:
         bad.append(f"{len(tags)} hashtags in the last line (want 5)")
     if any(t != t.lower() for t in tags):
         bad.append("hashtags must be lowercase")
-    if len(cap or "") > 2200:
-        bad.append("over 2,200 characters")
     if f"Day {n} of 400" not in (cap or ""):
         bad.append(f"'Day {n} of 400' missing")
     return bad
+
+
+def cta_ok(line, n):
+    """v1 ends on 'Tomorrow: ... Follow so you don't miss it.'; v2 ends on a question the viewer answers in a comment."""
+    return "?" in line if core.fmt(n) == "v2" else "follow" in line.lower()
 
 
 def audit_film(n, code, F, r, ssim=True):
@@ -102,10 +124,10 @@ def audit_film(n, code, F, r, ssim=True):
     add("Caption line length", longest <= 30, f"longest row {longest} characters (want 30 or fewer)", warn=True)
     words = sum(len(l.split()) for l in F["lines"])
     add("Script length", 85 <= words <= 140, f"{words} spoken words (want 85 to 140), hook {len(F['lines'][0].split())} words", warn=True)
-    add("CTA in last line", "follow" in F["lines"][-1].lower(), F["lines"][-1][:80])
+    add("CTA in last line", cta_ok(F["lines"][-1], n), F["lines"][-1][:80])
     cap = pack.caption_text(n, code)
     bad = caption_problems(cap, n)
-    add("Instagram caption", not bad, "5 lines, 5 lowercase hashtags, %d characters" % len(cap) if not bad else "; ".join(bad))
+    add("Instagram caption", not bad, ("v2 format, 8 hashtags, %d characters" if core.fmt(n) == "v2" else "5 lines, 5 lowercase hashtags, %d characters") % len(cap) if not bad else "; ".join(bad))
     add("Fact check", r["fact"] is not None and r["source"] is not None, f"score {r['fact']}%, source: {r['source']}, how checked: {r['checked']}")
     rs = pack.research_lines(n, code)
     add("Research notes for this day", bool(rs), f"{len(rs)} points saved with the script" if rs else "no research file for this day (not re-checked online)", warn=True)
