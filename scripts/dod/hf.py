@@ -111,11 +111,19 @@ def storyboard(n, code):
             times.append(round(a + (b - a) * u, 2))
             labels.append(f"{k + 1}{'a' if u < 0.5 else 'b'}  " + lines[k])
     out = core.build(n) / "audit" / f"{code}_board"
-    sheets(n, code, times, cols=5, width=360, out=out)
+    final = core.build(n) / "out" / code / "final.mp4"
+    if final.exists():  # after the render, audit what was actually made: frames from the finished video
+        out.mkdir(parents=True, exist_ok=True)
+        for f in out.glob("t*.jpg"):
+            f.unlink()
+        for i, t in enumerate(times):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(final), "-frames:v", "1", "-vf", "scale=360:640", "-q:v", "3", str(out / f"t{i:02d}.jpg")], check=True)
+    else:
+        sheets(n, code, times, cols=5, width=360, out=out)
     tiles = sorted(out.glob("t*.jpg"))
     args, filt = [], []
     for i, (f, lab) in enumerate(zip(tiles, labels)):
-        txt = "\n".join(textwrap.wrap(lab.replace("'", "’").replace(":", "\\:"), 34)[:4])
+        txt = "\n".join(textwrap.wrap(lab.replace("'", "’").replace(":", "\\:").replace(",", "\\,"), 34)[:4])
         args += ["-i", str(f)]
         filt.append(f"[{i}:v]scale=360:-1,pad=360:760:0:0:color=0x140a0a,drawtext=text='{txt}':x=10:y=650:fontsize=17:line_spacing=4:fontcolor=white[v{i}]")
     layout = "|".join(f"{(i % 5) * 360}_{(i // 5) * 760}" for i in range(len(tiles)))
