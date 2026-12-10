@@ -154,7 +154,7 @@ export function createWorld({ aspect }) {
         reset(rama); place(rama, 1.3, -11.7, -0.2); express(rama, "fear", 0.7);
       } },
     // 7 and even the gods grow afraid: three gods in the clouds look down
-    { t: at(5, 0.5), z: 2, look: HEAVEN, cam: [[0.3, 3.0, 8.6], [0.25, 2.9, 7.8]], at: [[0, 2.1, -1.6], [0, 2.05, -1.6]], fov: 36, ease: E.out2,
+    { t: at(5, 0.5), z: 2, look: HEAVEN, cam: [[0.3, 3.1, 10.8], [0.25, 3.0, 10.0]], at: [[0, 2.1, -1.6], [0, 2.05, -1.6]], fov: 36, ease: E.out2,
       act: (t) => {
         show(...gods);
         gods.forEach((g, k) => { reset(g); place(g, (k - 1) * 1.6, -1.6 - (k === 1 ? 0.5 : 0), (1 - k) * 0.25); express(g, "fear", ramp(t, at(5, 0.55), at(5, 0.75))); bow(g, -0.12); gaze(g, (k - 1) * 1.6, -3, 3, 0.8); arms(g, 0.9, 0.3, 0.9, 0.3); });
@@ -177,13 +177,13 @@ export function createWorld({ aspect }) {
         reset(dasha); place(dasha, -0.45, -11.7, 0.75); express(dasha, "grief", 1); arms(dasha, 0.25, 0.05, 0.4 + 1.05 * hand, -0.1); bow(dasha, 0.15 * hand); gaze(dasha, 1.2, 1.6, -10.7, 1);
       } },
     // 10 into the forest: the sage ahead, the two brothers with their bows behind him
-    { t: at(7, 0.3), z: 3, look: DUSK, cam: [[3.6, 2.8, 9.0], [3.0, 2.7, 6.0]], at: [[0, 1.8, -1.0], [0, 1.8, -4.0]], fov: 36, ease: E.io,
+    { t: at(7, 0.3), z: 3, look: DUSK, cam: [[1.0, 3.1, 9.0], [0.8, 2.95, 6.2]], at: [[0, 1.7, -1.0], [0, 1.6, -4.0]], fov: 36, ease: E.io,
       act: (t) => {
         const go = ramp(t, at(7, 0.3), B[8][0] - 0.3, E.lin), z = lerp(1.0, -5.0, go);
         show(visva, rama, laks);
-        reset(visva); place(visva, 0, z - 1.8, Math.PI); stride(visva, t * 5.5, 1, 0.06); express(visva, "calm", 1);
-        reset(rama); place(rama, -0.65, z, Math.PI + 0.05); stride(rama, t * 6.2, 1, 0.07); arms(rama, 0.9, 0.1, -rama.armR.rotation.x, 0.05);
-        reset(laks); place(laks, 0.7, z + 0.45, Math.PI - 0.05); stride(laks, t * 6.2 + 1.3, 1, 0.07); arms(laks, 0.9, 0.1, -laks.armR.rotation.x, 0.05);
+        reset(visva); place(visva, 0, z - 2.2, Math.PI); stride(visva, t * 5.5, 1, 0.06); express(visva, "calm", 1);
+        reset(rama); place(rama, -0.95, z, Math.PI + 0.03); stride(rama, t * 6.2, 1, 0.07); arms(rama, 0.9, 0.1, -rama.armR.rotation.x, 0.05);
+        reset(laks); place(laks, 0.95, z + 0.3, Math.PI - 0.03); stride(laks, t * 6.2 + 1.3, 1, 0.07); arms(laks, 0.9, 0.1, -laks.armR.rotation.x, 0.05);
       } },
     // 11 the sage would teach him the weapons of a warrior: light spirals from the sage's hand round Rama
     { t: B[8][0] - 0.3, z: 3, look: mixLook(DUSK, LOOKS.night, 0.45), cam: [[0.2, 2.1, 6.6], [0.15, 2.05, 5.8]], at: [[-0.3, 1.55, -2.0], [-0.3, 1.55, -2.0]], fov: 36, ease: E.out2,
@@ -196,7 +196,7 @@ export function createWorld({ aspect }) {
         gift.visible = true; gift.position.set(lerp(-0.9, 0.6, fill), 1.9 + 0.4 * Math.sin(fill * Math.PI), lerp(-2.2, -1.4, fill)); gift.material.opacity = 0.35 * give;
       } },
     // 12 the question: Rama alone on the road with his bow, the sun going down behind him
-    { t: B[9][0] - 0.35, z: 3, look: DUSK, cam: [[0.2, 1.9, 6.4], [0.15, 1.85, 5.8]], at: [[0, 1.45, -1.0], [0, 1.4, -1.0]], fov: 36, ease: E.out2,
+    { t: B[9][0] - 0.35, z: 3, look: DUSK, cam: [[0.2, 2.1, 6.4], [0.15, 2.05, 5.8]], at: [[0, 1.75, -1.0], [0, 1.7, -1.0]], fov: 36, ease: E.out2,
       act: (t) => {
         show(rama);
         reset(rama); place(rama, 0, -1.0, 0); express(rama, "calm", 1); arms(rama, 1.0, 0.1, 0.2, 0.1);
