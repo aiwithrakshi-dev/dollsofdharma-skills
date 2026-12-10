@@ -50,6 +50,7 @@ export function createWorld({ aspect }) {
   const bowDown = makeBow(1.15); bowDown.position.set(1.9, 0.62, 0.7); bowDown.rotation.set(Math.PI / 2, 0, 0.5);
   zC.add(stone, crownDown, bowDown);
   const arrow = makeArrow();
+  arrow.traverse((o) => { if (o.isMesh) o.userData.floats = "the arrow"; });
   st.scene.add(arrow); // used in the clearing and at the hermitage
 
   // ---- the slopes: snow peaks far off, pines on the near slope ----
@@ -158,7 +159,7 @@ export function createWorld({ aspect }) {
         aim(t, 1 - rel);
         place(pandu, 1.0, 5.6, Math.PI + 0.12); express(pandu, "anger", 0.7);
         const fly = ramp(t, t0 + 0.4, t0 + 0.9, E.lin);
-        arrow.visible = fly > 0 && fly < 1; arrow.position.set(lerp(0.75, -0.2, fly), 2.45, lerp(4.9, -1.5, fly)); arrow.rotation.set(Math.PI / 2, 0, 0.14);
+        arrow.visible = fly > 0 && fly < 1; arrow.position.set(lerp(0.75, -0.2, fly), 2.45, lerp(4.9, -1.5, fly)); arrow.rotation.set(0, Math.atan2(-0.95, -6.4), 0); // flies head first along its path, level, away from his face
       } },
     // 5 the stag fell: it lies in the grass, the doe beside it, and a light gathers over them
     { t: B[3][0] - 0.4, z: 0, look: CURSE, cam: [[1.6, 3.4, 5.6], [1.3, 3.2, 4.8]], at: [[-0.4, 0.6, -3.0], [-0.4, 0.6, -3.0]], fov: 36, ease: E.out2,
