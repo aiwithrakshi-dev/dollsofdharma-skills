@@ -123,5 +123,18 @@
   "audit_sent": "2026-12-11",
   "audit_verdict": null,
   "note": "All three Day 9 reels made by hand in the v3.1 look and saved in Drive on 10 Dec 2026 (owner's chat); recorded by the 11 Dec night run."
+ },
+ "10": {
+  "status": "done",
+  "posts": "2026-12-13",
+  "made": "2026-12-11",
+  "audit_sent": "2026-12-11",
+  "audit_verdict": "PASS",
+  "drive": {
+   "mb": "1-s7-rXMInziVNx5bDqxobKkT2GSUWQgu",
+   "rm": "1KY-YbY61CdOSein42wjNUszTUppl2Sy9",
+   "hs": "1D00A1AhXjlvcZrS3E2kTzZwo7YPgFPw_"
+  },
+  "audit_doc": "https://docs.google.com/document/d/1DqORadQa7m-cDVqlJ8VF4bpa1qGHvd9IHj34WKYG-X8/edit"
  }
 }

@@ -1,0 +1,31 @@
+# Run of 11 Dec 2026 (scheduled, 00:55 to about 02:40 IST)
+The v3.1 engine was not in the repository: no dod cast, no dod storyboard, no scripts/dod/subs.py, no references/iconography.md. Built with the repository as it was; the stages that needed those commands were done another way (below).
+Day 9 was still listed as due (the hand-made rm and hs reels had not reached the repository): recorded its three Drive folders (dod folder 9 ...), marked it done and pushed, as the task said. All five files are in each Day 9 folder.
+Built Day 10 (posts Sunday 13 Dec 2026), one day in hand.
+
+# Calls taken without asking
+Scripts rewritten from the sources rather than the v2 draft (10, 9 and 10 lines; 130, 130 and 127 words). Hooks: "Five brothers were born to five gods, and one of them, as a baby, shattered a rock."; "A sage gave young Rama two mantras, so he would never feel hunger or tiredness."; "Two brothers raced around the world, and the one who never left home won."
+mb CTA shortened from "Which brother's divine parentage do you find most surprising?" to "Which brother's divine birth surprises you most?"; rm CTA "fatigue" spoken as "tiredness"; hs CTA kept word for word.
+New Instagram captions (days/day010/captions/) so line 1 is the reel's own hook; v2 format kept (hook, story line, the CTA question, 8 hashtags starting #dollsofdharma #sanatandharma).
+hs: the Shiva Purana's prize (who marries first) is told and named; the mango of the southern telling is left out. The peacock is shown as Kartikeya's traditional mount; the narration does not claim the text names it.
+Gods shown only as light: Dharma (white), Vayu (pale blue, with wind), Indra (gold, his thunderbolt as a floating symbol), the Ashvins (two rose lights); Bala and Atibala, "daughters of Brahma", as two orbs rising from a lotus. Siddhi and Buddhi as two tall lamps beside Ganesha.
+The tiger is only two amber eyes in the dark trees; baby Bhima is shown unhurt on the broken rock.
+Character sheets made with a throwaway five-view story (front, three-quarter, side, back, face) through dod sheets, as dod cast is not in the repository; storyboards are a 15-frame contact sheet of each reel taken before rendering.
+Bottom word captions: made tonight as dod subs (scripts/dod/subs.py) from the take's word times; the hook title and names are still drawn over the picture, not behind the doll (that part of v3.1 is not in the repository).
+mb first 10 s piece failed at frame 0 ("capture aborted while a capture call was in flight") and was rendered again after the rest; the join was clean.
+
+# Iconography checked in the character sheets
+Shiva: ash-blue skin, matted locks in a bun, crescent moon, serpent round the neck, trident, tilak; nothing improper from any side.
+Parvati: crowned, green sari, bindi, braid. Ganesha: elephant head, crown, trunk, tusks, red dhoti, sacred thread; checked from the side and back. Kartikeya: youthful one-faced form (Murugan), crown, vel, on a blue peacock with a gold-eyed train.
+Rama: blue skin, yellow dhoti, crown, bow; Lakshmana: fair, red, crown, bow; Vishvamitra: white beard, matted bun, staff. Kunti and Madri as on Day 9; Pandu as the ascetic of Day 9.
+
+# Not verified
+Pronunciation of Yudhishthira, Ashvins, Nakula, Sahadeva, Vishvamitra, Lakshmana, yojanas, Sarayu, Bala, Atibala, Kartikeya, Siddhi, Buddhi, Krauncha (narration measured, not listened to).
+Bala Kanda 22 was read in one translation (Desiraju Hanumanta Rao, rough English); "mothers of all knowledge" rests on it.
+
+# ElevenLabs
+Narration: mb 480.5, rm 465.5, hs 484.5 credits (one take each, eleven_v4, Rakshith's voice); transcriptions and theme downloads free.
+Used tonight: 1,429 credits (account 41,461 -> 42,890 of 121,045); 78,155 left.
+
+# Times (IST, 11 Dec 2026)
+00:55 start; 01:07 research done; 01:11 three takes made; 01:12 mb render started; 01:23 Drive day folders made, scripts and captions uploaded; 01:31 mb rendered; 01:41 mb in Drive; 01:51 rm rendered; 01:59 rm in Drive; 02:10 hs rendered; 02:18 hs in Drive; 02:20 audit PASS 22 of 22 per reel, five files in each day folder, video sizes equal to the local copies.
