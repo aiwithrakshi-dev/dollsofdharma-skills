@@ -1,7 +1,7 @@
 // The cast: lathe-turned dolls in the Channapatna and Dasara-gombe tradition, here as the
 // warriors of Kurukshetra.
 // Every doll faces +Z and stands on y = 0. Parts that act are returned by name.
-import { THREE, C, lacquer, paint, metal, turned, ball, cyl, box, group } from "./kit.js";
+import { THREE, C, dollCoat as lacquer, paint, metal, turned, ball, cyl, box, group } from "./kit.js";
 
 const INK = lacquer(C.ink);
 const WHITE = lacquer(0xfff6e6);
@@ -123,18 +123,15 @@ export function makeCrown(s = 1) {
   const g = new THREE.Group();
   const body = turned(
     [
-      [0.37, 0],
-      [0.4, 0.07],
-      [0.33, 0.16],
-      [0.3, 0.36],
-      [0.2, 0.58],
-      [0.08, 0.72],
-      [0.11, 0.79],
-      [0, 0.86],
+      // a stepped temple crown, tier on tier, as on the profile doll
+      [0.37, 0], [0.405, 0.05], [0.39, 0.1], [0.345, 0.12], [0.335, 0.2], [0.3, 0.22], [0.29, 0.3], [0.25, 0.32],
+      [0.24, 0.4], [0.2, 0.42], [0.19, 0.5], [0.15, 0.52], [0.14, 0.6], [0.1, 0.62], [0.09, 0.7], [0.075, 0.74],
+      [0.1, 0.78], [0, 0.84],
     ],
     GOLD,
-    20,
+    40,
   );
+  g.add(ball(0.085, INK, 0, 0.88, 0)); // the black lacquer knob on top
   const jewel = ball(0.07, lacquer(C.vermilion), 0, 0.2, 0.32);
   const band = new THREE.Mesh(new THREE.TorusGeometry(0.385, 0.035, 6, 20), lacquer(C.maroon));
   band.rotation.x = Math.PI / 2;
@@ -290,7 +287,10 @@ export function makeDoll(o) {
     eye.scale.set(0.05, 0.066, 0.03);
     head.add(eye);
     eyes.push(eye);
-    head.add(ball(0.06, GOLD, sx * 0.42, -0.07, 0.04));
+    const ear = ball(0.1, skin, sx * 0.4, -0.02, 0.0); // round turned ears, as on the profile doll
+    ear.scale.set(0.062, 0.1, 0.09);
+    head.add(ear);
+    head.add(ball(0.05, GOLD, sx * 0.43, -0.15, 0.03));
   }
   // The face that can change: a mouth with four shapes, two brows, an open mouth with teeth. See MOODS and setFace.
   const lips = new THREE.Group();

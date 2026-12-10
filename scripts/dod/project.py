@@ -73,14 +73,29 @@ def run(n, code, audio=False):
     B = M["placed"]
     if len(B) != len(F["lines"]):
         raise SystemExit(f"the mix has {len(B)} lines but films.py has {len(F['lines'])}: run `dod audio {n} {code}` again")
+    caps = caption_times(F, B)
+    # v3: the hook's title rows and a character's name are laid into the picture BEHIND the subject (main.js does it
+    # with the depth of the scene); only the small tag row of the hook stays on top.
+    behind = []
+    for c in caps:
+        if c["kind"] == "hook":
+            behind.append({"t0": c["t0"], "t1": c["t1"], "rows": c["rows"][1:], "y": 330})
+        elif c["kind"] == "name":
+            behind.append({"t0": c["t0"], "t1": c["t1"], "rows": c["rows"], "sizes": [230, 96], "c0": "#ffc83a", "c1": "#fff4dc", "y": 360})
     (P / "assets/world/beats.js").write_text(
-        "// Start and end of each narration line, in seconds. Written by `dod project` from the mix.\nexport const B = " + json.dumps(B) + ";\n", encoding="utf-8")
+        "// Start and end of each narration line, in seconds. Written by `dod project` from the mix.\nexport const B = " + json.dumps(B) + ";\n"
+        "// Title words drawn behind the subject (main.js).\nexport const BEHIND = " + json.dumps(behind) + ";\n", encoding="utf-8")
+    (P / "assets/fonts").mkdir(parents=True, exist_ok=True)
+    shutil.copy(core.ENGINE / "fonts/Anton-Regular.ttf", P / "assets/fonts/Anton-Regular.ttf")
     if audio or not (P / "assets/audio/score.mp3").exists():
         for s_, d_ in (("score.wav", "score.mp3"), ("narration.wav", "narration.mp3")):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", A + s_, "-c:a", "libmp3lame", "-b:a", "192k", str(P / "assets/audio" / d_)], check=True)
-    caps = caption_times(F, B)
     blocks, vars_, calls, nline = [], [], [], 0
     for c in caps:
+        if c["kind"] == "name":
+            continue  # drawn behind the subject
+        if c["kind"] == "hook":
+            c = dict(c, rows=c["rows"][:1])
         rows = ""
         for r, txt in enumerate(c["rows"]):
             rid = c["id"] + "abcd"[r]

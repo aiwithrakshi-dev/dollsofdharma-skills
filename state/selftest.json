@@ -1,11 +1,11 @@
 {
  "ok": true,
- "at": "2026-12-08T01:37:12+05:30",
+ "at": "2026-12-10T18:51:19+05:30",
  "host": "vm",
- "repo": "/home/claude/dollsofdharma-skill",
+ "repo": "/home/claude/repo",
  "hyperframes": "npx --yes hyperframes@0.10.10",
  "chrome": "/usr/bin/google-chrome",
- "seconds": 253.0,
+ "seconds": 483.7,
  "steps": [
   {
    "step": "doctor",
@@ -28,20 +28,20 @@
   {
    "step": "project",
    "ok": true,
-   "seconds": 1.0,
+   "seconds": 0.9,
    "detail": "11 captions: t0@0.0-5.8 t1@7.4-10.0 t2@11.8-15.6 t3@15.8-18.3 t4@20.4-24.6 t5@26.9-29.3 t6@29.5-32.0 t7@34.6-37.7 t8@40.5-45.3 t9@48.7-52.1 t10@53.8-60.0"
   },
   {
    "step": "contact sheet (Chrome, WebGL)",
    "ok": true,
-   "seconds": 6.5,
-   "detail": "/home/claude/dollsofdharma-skill/work/_selftest/day001/audit/mb_shots/sheet.jpg (55528 bytes)"
+   "seconds": 13.4,
+   "detail": "/home/claude/repo/work/_selftest/day001/audit/mb_shots/sheet.jpg (41374 bytes)"
   },
   {
    "step": "render one 10 s piece (HyperFrames)",
    "ok": true,
-   "seconds": 244.5,
-   "detail": "1080x1920, 300 frames, 12.7 MB"
+   "seconds": 468.3,
+   "detail": "1080x1920, 300 frames, 63.6 MB"
   }
  ]
 }

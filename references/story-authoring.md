@@ -160,6 +160,28 @@ Imports may only come from `./kit.js`, `./dolls.js`, `./stage.js` and `./beats.j
 
 A new prop that a second story could use belongs in `engine/world/stage.js`, not in the story file.
 
+## The v3 look (10 Dec 2026, from the @dollsofdharma profile doll)
+
+The owner's rule: no AI image or video generators for the pictures; every doll and set is built in code. The reference
+is the account's profile picture and first post: a Channapatna lacquer doll with a stepped gold crown and a black knob,
+round ears, glossy coat with fine turning grooves, in a red niche with a gold arch.
+
+- `lacquer()` is a clear coat with turning grooves (a normal map made from numbers, `grooveMap()`), `metal()` is gold
+  leaf with the same rings, `paint()` carries a world-position grain so sets read hand-made. Lathe, sphere and cylinder
+  segments are finer (40 / 28).
+- `main.js` films through a lens: depth of field focused on the shot's `at` point (`s.focus` units overrides it, `s.dof`
+  scales the blur, 0 = none), a warm grade, film grain and a vignette.
+- **Words behind the subject.** The hook's title rows and every `name` caption are drawn by `main.js` into the picture
+  and show only where the set is further away than the focus point, so a doll's head and crown pass in front of the
+  letters. The hook's small tag row stays on top. The rows sit from about y 390 to 720 px (names a little lower): frame
+  the subject so its head and crown overlap the lower part of the words, not the middle of them. Rule of thumb for a
+  name shot: camera 8 to 9 units from a scale-1.2 doll, `at.y` about 1.8.
+- **Instagram word captions** are burned in at the bottom by `dod render` (`scripts/dod/subs.py`): two or three words,
+  the spoken word in gold, timed from the take's word alignment. The top captions are smaller than before (72 px lines,
+  150 px names) so they take less of the picture.
+- Distance: a single scale-1.2 doll in a medium shot wants the camera about 8 units away; 4 to 5 units fills the frame
+  with a face. Check every shot in a contact sheet.
+
 ## Staging rules (each one was a mistake first)
 
 - **Vertical frame.** Frame width at distance d is about 0.37 x d (fov 36). Stage groups in depth and height, not width.

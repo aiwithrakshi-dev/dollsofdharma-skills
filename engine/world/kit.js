@@ -169,31 +169,105 @@ export function colorTrack(keys) {
 }
 
 // ---- materials --------------------------------------------------------------------------
+// The look of the series (v3, 10 Dec 2026, from the @dollsofdharma profile doll): Channapatna toys, turned on a lathe and
+// lacquered. The lacquer is a deep clear coat with fine turning grooves running round every turned part, so light
+// breaks into thin rings on a head, a crown or a skirt. Sets are matte, with a hand-made grain that comes from the world
+// position, so a 60-unit ground and a small stone get the same fine texture. No image files, no generated pictures.
 const cache = new Map();
 function cached(key, make) {
   if (!cache.has(key)) cache.set(key, make());
   return cache.get(key);
 }
-// Gloss lacquer over turned wood.
+// Turning grooves as a normal map: rings along V (a lathe's, a sphere's and a capsule's V run from end to end), with
+// uneven spacing and depth like hand turning. Built from numbers, so it works in the browser and in the stage check.
+let _grooves = null;
+export function grooveMap() {
+  if (_grooves) return _grooves;
+  const H = 1024, Wd = 4, data = new Uint8Array(Wd * H * 4);
+  const h = new Float32Array(H);
+  let ph = 0;
+  for (let y = 0; y < H; y++) {
+    const v = y / H;
+    ph += (2 * Math.PI * 150) / H * (0.75 + 0.5 * (0.5 + 0.5 * Math.sin(v * 37.0 + 1.3 * Math.sin(v * 11.0))));
+    h[y] = Math.sin(ph) * (0.55 + 0.45 * Math.sin(v * 23.0 + 0.7)) + 0.25 * Math.sin(ph * 2.7 + v * 5.0);
+  }
+  for (let y = 0; y < H; y++) {
+    const d = (h[(y + 1) % H] - h[(y - 1 + H) % H]) * 0.5; // slope of the groove profile
+    const ny = -d * 1.6, len = Math.sqrt(ny * ny + 1);
+    for (let x = 0; x < Wd; x++) {
+      const i = (y * Wd + x) * 4;
+      data[i] = 128;
+      data[i + 1] = Math.round(128 + 127 * (ny / len));
+      data[i + 2] = Math.round(128 + 127 * (1 / len));
+      data[i + 3] = 255;
+    }
+  }
+  _grooves = new THREE.DataTexture(data, Wd, H, THREE.RGBAFormat);
+  _grooves.wrapS = _grooves.wrapT = THREE.RepeatWrapping;
+  _grooves.magFilter = THREE.LinearFilter;
+  _grooves.minFilter = THREE.LinearMipmapLinearFilter;
+  _grooves.generateMipmaps = true;
+  _grooves.anisotropy = 4;
+  _grooves.needsUpdate = true;
+  return _grooves;
+}
+// World-position grain for matte set pieces: a little value noise in the colour and the roughness, and a bump from the
+// same noise, so painted wood, cloth, earth and stone stop reading as flat computer plastic.
+const GRAIN_GLSL = `
+float dodH(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float dodN(vec3 x){ vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(dodH(i), dodH(i + vec3(1,0,0)), f.x), mix(dodH(i + vec3(0,1,0)), dodH(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(dodH(i + vec3(0,0,1)), dodH(i + vec3(1,0,1)), f.x), mix(dodH(i + vec3(0,1,1)), dodH(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float dodF(vec3 p){ return 0.55 * dodN(p) + 0.28 * dodN(p * 2.7) + 0.17 * dodN(p * 7.9); }
+`;
+function grain(mat, scale, amount) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.gScale = { value: scale };
+    sh.uniforms.gAmt = { value: amount };
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vDodW;")
+      .replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvDodW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vDodW;\nuniform float gScale;\nuniform float gAmt;\n" + GRAIN_GLSL)
+      .replace("#include <color_fragment>", "#include <color_fragment>\nfloat dodG = dodF(vDodW * gScale);\ndiffuseColor.rgb *= 1.0 + gAmt * (dodG - 0.5) * 2.0;")
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + 0.12 * (dodG - 0.5), 0.05, 1.0);")
+      .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n{ float e = 0.02 / gScale; vec3 g = vec3(dodF((vDodW + vec3(e,0,0)) * gScale), dodF((vDodW + vec3(0,e,0)) * gScale), dodF((vDodW + vec3(0,0,e)) * gScale)) - dodG; normal = normalize(normal - gAmt * 0.9 * (mat3(viewMatrix) * g) / max(e * gScale, 1e-4) * 0.02); }");
+  };
+  mat.customProgramCacheKey = () => "grain" + scale + "_" + amount;
+  return mat;
+}
+// Satin lacquer over turned wood (owner, 10 Dec night: the first v3 coat looked oily and streaked). A soft clear coat,
+// no turning grooves: sets, trees, walls and props use this.
 export const lacquer = (hex) =>
-  cached("l" + hex, () => new THREE.MeshPhysicalMaterial({ color: hex, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.22 }));
-// Flat poster paint: boards, ground, stone.
+  cached("l" + hex, () =>
+    new THREE.MeshPhysicalMaterial({ color: hex, roughness: 0.5, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.35, specularIntensity: 0.45 }));
+// The dolls' own coat: the same satin lacquer with faint turning grooves, as on the profile doll. dolls.js uses it.
+export const dollCoat = (hex) =>
+  cached("d" + hex, () => {
+    const g = grooveMap();
+    return new THREE.MeshPhysicalMaterial({
+      color: hex, roughness: 0.42, metalness: 0.0, clearcoat: 0.45, clearcoatRoughness: 0.28,
+      clearcoatNormalMap: g, clearcoatNormalScale: new THREE.Vector2(0.16, 0.16), specularIntensity: 0.5,
+    });
+  });
+// Flat poster paint: boards, ground, stone. Matte, with the hand-made grain.
 export const paint = (hex, rough = 0.85) =>
-  cached("p" + hex + rough, () => new THREE.MeshStandardMaterial({ color: hex, roughness: rough }));
+  cached("p" + hex + rough, () => grain(new THREE.MeshStandardMaterial({ color: hex, roughness: rough }), 2.2, 0.09));
+// Gold leaf paint: metallic but soft, no rings (they streaked in the lens blur).
 export const metal = (hex = C.gold, rough = 0.46) =>
-  cached("m" + hex + rough, () => new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: 0.85 }));
+  cached("m" + hex + rough, () => new THREE.MeshPhysicalMaterial({ color: hex, roughness: Math.max(rough, 0.42), metalness: 0.8, clearcoat: 0.2, clearcoatRoughness: 0.4 }));
 export const glowMat = (hex) => cached("g" + hex, () => new THREE.MeshBasicMaterial({ color: hex, fog: false }));
 
 // ---- geometry ---------------------------------------------------------------------------
 // A shape turned on a lathe: profile is [[radius, y], ...] from the bottom up.
-export function turned(profile, material, segments = 28) {
+export function turned(profile, material, segments = 40) {
   const pts = profile.map((p) => new THREE.Vector2(p[0], p[1]));
   const m = new THREE.Mesh(new THREE.LatheGeometry(pts, segments), material);
   m.castShadow = true;
   m.receiveShadow = true;
   return m;
 }
-const sphereGeo = new THREE.SphereGeometry(1, 24, 18);
+const sphereGeo = new THREE.SphereGeometry(1, 40, 28);
 export function ball(r, material, x = 0, y = 0, z = 0) {
   const m = new THREE.Mesh(sphereGeo, material);
   m.scale.setScalar(r);
@@ -208,7 +282,7 @@ export function box(w, h, d, material, x = 0, y = 0, z = 0) {
   m.receiveShadow = true;
   return m;
 }
-export function cyl(rt, rb, h, material, x = 0, y = 0, z = 0, seg = 20) {
+export function cyl(rt, rb, h, material, x = 0, y = 0, z = 0, seg = 28) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), material);
   m.position.set(x, y, z);
   m.castShadow = true;

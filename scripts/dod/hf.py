@@ -147,7 +147,11 @@ def render(n, code, segs=None, force=False):
     (OUT / "list.txt").write_text("".join(f"file '{f}'\n" for f in want), encoding="utf-8")
     mix = core.build(n) / "audio" / f"{code}_mix.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(OUT / "list.txt"), "-an", "-c", "copy", str(OUT / "picture.mp4")], check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(OUT / "picture.mp4"), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+    from . import subs
+    ass = subs.write(n, code)
+    vf = "ass=" + str(ass).replace(":", "\\:")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(OUT / "picture.mp4"), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-vf", vf,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-t", str(total), "-movflags", "+faststart", str(OUT / "final_tmp.mp4")], check=True)
     os.replace(OUT / "final_tmp.mp4", OUT / "final.mp4")
     named = core.build(n) / "out" / F["out"]

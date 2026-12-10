@@ -21,6 +21,18 @@
 - The narration is measured, not listened to. Name any unusual names in the report as unverified pronunciation.
 - About 650 credits per reel, about 1,950 a day. Check `account_get_usage` at the start of a run.
 
+## Word alignment (since 10 Dec 2026)
+
+Splitting a take by its pauses fails on emotional reads: held beats (…) and gasps make pauses inside lines. After the
+take is downloaded, run ElevenLabs `creative_transcribe_audio` (Scribe, free) with `connect_from` the speech node, then
+download its `words_download_url` to `work/dayNNN/audio/<code>_take<N>_words.json`. `dod audio` then cuts each line from
+its first word (or its opening gasp or sigh) to its last word, at the quietest point near each join, and `subs.py` times
+the bottom word captions from the same words. Without the file both fall back to the pause method.
+
+More emotion (owner, 10 Dec evening): two or three tags per line, sound tags where they fit ([gasps], [sighs],
+[chuckles], [laughs softly]), [whispers] before a reveal, [shouting] or [furious] for anger, [voice breaking] for grief,
+ellipses for held beats, one word in capitals per line at most.
+
 ## Music
 
 Each series has one 60 s instrumental theme, reused every day so the series has a sound. `engine/themes/<code>.mp3`

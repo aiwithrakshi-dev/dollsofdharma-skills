@@ -58,6 +58,12 @@ export function makeStage({ aspect, drift = 0 }) {
   scene.fog = new THREE.Fog(0xffffff, 50, 300);
   const key = new THREE.DirectionalLight(0xffffff, 2.5);
   key.castShadow = true;
+  const rim = new THREE.DirectionalLight(0xffffff, 1.2);
+  const rimV = new THREE.Vector3(), rimUp = new THREE.Vector3(0, 14, 0);
+  scene.add(rim, rim.target);
+  // a soft fill from just above the camera, so every face reads clearly
+  const fill = new THREE.DirectionalLight(0xfff4e6, 0.6);
+  scene.add(fill, fill.target);
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.03;
@@ -147,6 +153,20 @@ export function makeStage({ aspect, drift = 0 }) {
     if (s.roll) camera.up.set(Math.sin(s.roll), Math.cos(s.roll), 0);
     if (s.top) camera.up.set(0, 0, -1);
     camera.lookAt(camL);
+    // for the lens: focus on what the shot looks at (or s.focus units), depth of field from s.dof (1 = normal)
+    camera.userData.focus = s.focus || camP.distanceTo(camL);
+    camera.userData.dof = s.dof === undefined ? 1 : s.dof;
+    // a rim light from behind the subject, so lacquer edges catch a line of light against the set
+    rimV.copy(camL).sub(camP).normalize();
+    rim.position.copy(camL).addScaledVector(rimV, 30).add(rimUp);
+    rim.target.position.copy(camL);
+    rim.target.updateMatrixWorld();
+    rim.color.set(L.key[0]);
+    rim.intensity = 0.4 * L.key[1];
+    fill.position.copy(camP).add(rimUp.clone().multiplyScalar(0.25));
+    fill.target.position.copy(camL);
+    fill.target.updateMatrixWorld();
+    fill.intensity = 0.28 * L.key[1];
     uniforms.cTop.value.set(L.top); uniforms.cMid.value.set(L.mid); uniforms.cBot.value.set(L.bot);
     scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2];
     key.color.set(L.key[0]); key.intensity = L.key[1];
@@ -177,7 +197,7 @@ export function makeStage({ aspect, drift = 0 }) {
     key.position.copy(focus).addScaledVector(lf, 120);
     key.target.updateMatrixWorld();
   }
-  return { scene, camera, key, hemi, zone, zones, shotAt, apply };
+  return { scene, camera, key, hemi, rim, zone, zones, shotAt, apply };
 }
 
 // ---- props ------------------------------------------------------------------------------

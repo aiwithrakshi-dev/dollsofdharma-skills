@@ -9,6 +9,7 @@ import itertools
 import json
 import os
 import re
+from pathlib import Path
 import subprocess
 
 from . import core
@@ -25,9 +26,89 @@ def syllables(line):
     return sum(max(1, len(re.findall(r"[aeiouy]+", w.lower()))) for w in re.findall(r"[A-Za-z']+", line))
 
 
-def split_take(np, path, syl):
-    """Find the K silences that separate the K+1 spoken lines: the choice that makes seconds-per-syllable most even."""
+def line_words(path, nlines):
+    """Word timings of a take, grouped by spoken line, from <take>_words.json (an ElevenLabs Scribe alignment of the
+    take, saved beside the mp3). Audio tags are dropped, except a sound tag that takes real time ([gasps], [sighs],
+    [chuckles]), which opens its line. Returns [[(word, start, end), ...] per line] or None if there is no file or the
+    words do not split into nlines paragraphs. The voice text is one paragraph per line, so a line ends where the next
+    paragraph's first token begins: the split comes from the text, not from guessing pauses."""
+    import json as _json
+    f = Path(str(path)[:-4] + "_words.json")
+    if not f.exists():
+        return None
+    W = _json.loads(f.read_text(encoding="utf-8"))
+    W = W.get("words", W) if isinstance(W, dict) else W
+    return W
+
+
+def _group(W, vlines):
+    """Split the aligned tokens into the voice lines by counting tokens (tags included) per line."""
+    out, i = [], 0
+    toks = [w for w in W if w.get("type", "word") == "word"]
+    for v in vlines:
+        n = len(v.split())
+        grp = toks[i:i + n]
+        i += n
+        words, lead = [], None
+        intag = False
+        for w in grp:
+            t = w["text"]
+            if t.startswith("["):
+                intag = not t.endswith("]")
+                if lead is None and not words and w["end"] - w["start"] > 0.2:
+                    lead = w["start"]  # a gasp or a sigh is part of the line
+                continue
+            if intag:
+                intag = not t.endswith("]")
+                if lead is None and not words and w["end"] - w["start"] > 0.2:
+                    lead = w["start"]
+                continue
+            words.append((t, w["start"], w["end"]))
+        out.append((lead, words))
+    return out if i == len(toks) else None
+
+
+def aligned(n, code, take=1):
+    """[(lead_start, [(word, s, e)...]) per line] in take time, or None."""
+    _, films = core.load_films(n)
+    F = films[code]
+    vl = F.get("voice") or F["lines"]
+    W = line_words(core.build(n) / "audio" / f"{code}_take{take}.mp3", len(vl))
+    return _group(W, vl) if W else None
+
+
+def split_take(np, path, syl, groups=None):
+    """Find the K silences that separate the K+1 spoken lines: the choice that makes seconds-per-syllable most even.
+    With an alignment (groups from aligned()), each line runs from its first word (or its opening gasp) to its last."""
     K = len(syl) - 1
+    if groups:
+        raw = str(path)[:-4] + ".f32"
+        _dec(path, raw, 1)
+        x = np.fromfile(raw, dtype=np.float32)
+        os.remove(raw)
+        dur = len(x) / SR
+        segs = []
+        for k, (lead, ws) in enumerate(groups):
+            a = (lead if lead is not None else ws[0][1]) - 0.04
+            b = ws[-1][2] + 0.08
+            if k + 1 < len(groups):
+                nxt = groups[k + 1]
+                b = min(b, (nxt[0] if nxt[0] is not None else nxt[1][0][1]) - 0.02)
+            segs.append((max(0.0, a), min(dur, b)))
+        # where two lines touch, cut at the quietest 20 ms near the join, so no word tail is clipped
+        hop = int(SR * 0.01)
+        for k in range(len(segs) - 1):
+            b, a = segs[k][1], segs[k + 1][0]
+            if a - b < 0.15:
+                lo, hi = int(max(0, min(a, b) - 0.25) * SR), int(min(dur, max(a, b) + 0.25) * SR)
+                fr = x[lo:hi]
+                m = len(fr) // hop
+                if m > 2:
+                    e = np.sqrt(np.convolve(fr[:m * hop].reshape(m, hop).astype(np.float64) ** 2 @ np.ones(hop) / hop, np.ones(2) / 2, mode="same"))
+                    cut = (lo + int(np.argmin(e)) * hop) / SR
+                    segs[k] = (segs[k][0], cut - 0.01)
+                    segs[k + 1] = (cut + 0.01, segs[k + 1][1])
+        return x, segs, 0.0, dur
     raw = str(path)[:-4] + ".f32"
     _dec(path, raw, 1)
     x = np.fromfile(raw, dtype=np.float32)
@@ -82,7 +163,7 @@ def run(n, code, take=None):
     found = sorted(int(m.group(1)) for p in A.glob(f"{code}_take*.mp3") if (m := re.search(r"_take(\d+)\.mp3$", p.name)))
     if not found:
         raise SystemExit(f"no narration take in {A} (expected {code}_take1.mp3)")
-    takes = {t: split_take(np, A / f"{code}_take{t}.mp3", syl) for t in found}
+    takes = {t: split_take(np, A / f"{code}_take{t}.mp3", syl, aligned(n, code, t)) for t in found}
     for t, (x, segs, cost, dur) in takes.items():
         print(f"take {t}: {dur:.2f}s  spread {cost:.3f}  speech {sum(e - s for s, e in segs):.2f}s  gaps "
               + " ".join("%.2f" % (segs[k + 1][0] - segs[k][1]) for k in range(K)))
