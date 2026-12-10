@@ -33,6 +33,7 @@ export function createWorld({ aspect }) {
   const wlight = new THREE.PointLight(0xffb878, 3.2, 14, 1.5); wlight.position.set(0.4, 3.0, 2.6);
   const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.34, 0.07, 160, 16, 3, 5), metal(C.gold, 0.25)); // a knotted verse
   const knotGlow = makeGlow(0xffd890, 2.2);
+  knot.userData.floats = "the knotted verse";
   const words = makeMotes({ n: 70, w: 3.4, h: 2.6, d: 2.0, hex: 0xffe2a0, size: 0.08, rise: 0.25, sway: 0.4 });
   zW.add(desk, wlight, knot, knotGlow, words.root);
 
@@ -168,7 +169,7 @@ export function createWorld({ aspect }) {
         const t0 = B[5][0] - 0.35, up = ramp(t, at(5, 0.45), B[6][0], E.out);
         show(vyasa);
         reset(vyasa); place(vyasa, -1.3, -0.9, 0.1); express(vyasa, "joy", 0.7); arms(vyasa, 0.15, 0.05, 0.5 + 0.9 * ramp(t, t0 + 0.2, t0 + 1.0, E.antic), 0.2); gaze(vyasa, -0.7, 3.0, 1.5, 0.6);
-        knot.visible = true; knot.position.set(-1.9 + 0.9 * up, 1.6 + 1.4 * up, -0.2); knot.rotation.set(t * 0.7, t * 1.1, 0); knot.scale.setScalar(0.3 + 0.7 * up);
+        knot.visible = true; knot.position.set(-0.45 + 0.45 * up, 1.85 + 1.15 * up, -0.35 - 0.25 * up); knot.rotation.set(t * 0.7, t * 1.1, 0); knot.scale.setScalar(0.3 + 0.55 * up); // rises from his raised hand to beside his head, never across his face
         knotGlow.visible = true; knotGlow.position.copy(knot.position); knotGlow.material.opacity = 0.32 * up;
       } },
     // 7 Ganesha's pen pauses to think: the knot hangs over the desk, trunk to his chin; Vyasa composes behind him
@@ -179,7 +180,7 @@ export function createWorld({ aspect }) {
         show(ganesha, vyasa);
         writer(t, back); express(ganesha, "wonder", 0.6 * think * (1 - back)); poseTrunk(ganesha, 0.15 * think * (1 - back), 0.5 + 0.5 * think * (1 - back), 1); arms(ganesha, 0.75 + 0.5 * think * (1 - back), 0.05, 1.0 + 0.08 * back * Math.sin(t * 11), 0.18); gaze(ganesha, 0.0, 3.2, -0.3, think * (1 - back));
         reset(vyasa); place(vyasa, -1.4, -1.8, 0.4); express(vyasa, "joy", 1); arms(vyasa, 0.15, 0.05, 0.6 + 0.35 * Math.max(0, Math.sin(t * 2.4)), 0.2); gaze(vyasa, 0.3, 1.6, -0.25, 1);
-        knot.visible = true; knot.position.set(1.1, 2.75, 0.3); knot.rotation.set(t * 0.7, t * 1.1, 0); knot.scale.setScalar(1 - back);
+        knot.visible = true; knot.position.set(1.0, 1.6, 1.2); knot.rotation.set(t * 0.7, t * 1.1, 0); knot.scale.setScalar(0.5 * (1 - back)); // hangs over the front of the desk, clear of his head and ears
         knotGlow.visible = true; knotGlow.position.copy(knot.position); knotGlow.material.opacity = 0.3 * (1 - back);
         words.root.position.set(-1.0, 1.2, -1.2); words.tick(t, back);
       } },
@@ -196,7 +197,7 @@ export function createWorld({ aspect }) {
         words.root.position.set(-0.4, 1.0, -0.6); words.tick(t, 0.8);
       } },
     // 10 the question: Ganesha alone, writing on, the end card above
-    { t: B[9][0] - 0.35, z: 0, look: LAMPLIT, keyDir: KEYIN, cam: [[0.4, 2.3, 8.6], [0.35, 2.25, 8.0]], at: [[0.3, 1.7, -0.2], [0.3, 1.7, -0.2]], fov: 36, ease: E.out2,
+    { t: B[9][0] - 0.35, z: 0, look: LAMPLIT, keyDir: KEYIN, cam: [[0.4, 2.5, 8.6], [0.35, 2.45, 8.0]], at: [[0.3, 2.0, -0.2], [0.3, 2.0, -0.2]], fov: 36, ease: E.out2,
       act: (t) => { hermitage(t); show(ganesha); writer(t, 1); express(ganesha, "calm", 1); poseTrunk(ganesha, 0.15, 0.6, 1); } },
   ];
 

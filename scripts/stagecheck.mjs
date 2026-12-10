@@ -259,6 +259,16 @@ function physics(world, cast) {
       for (const m of props) if (inside(m, pr.p, 0.9)) faults.push({ who: d, detail: `${pr.what} passes into ${describe(m, cast)}` });
     }
   }
+  // floating things a story marks with userData.floats (a glowing verse, a thrown flower): their whole volume, not only
+  // their centre, must stay clear of every doll, so test the centre and points over 80% of their bounding sphere
+  const floaters = [];
+  world.scene.traverse((o) => { if (o.isMesh && o.userData && o.userData.floats && shown(o)) floaters.push(o); });
+  for (const f of floaters) {
+    const sph = new THREE.Box3().setFromObject(f).getBoundingSphere(new THREE.Sphere()), pts = [sph.center.clone()];
+    for (let i = 0; i < 26; i++) { const y = 1 - (2 * (i + 0.5)) / 26, r = Math.sqrt(1 - y * y), a = i * 2.39996; pts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(sph.radius * 0.8).add(sph.center)); }
+    const name = f.userData.floats === true ? (f.name || "a floating object") : f.userData.floats;
+    for (const d of vis) for (const m of bodies.get(d)) if (pts.some((q) => inside(m, q, 1.0))) { faults.push({ who: d, detail: `${name} passes into its ${partName(m)}` }); }
+  }
   return faults;
 }
 

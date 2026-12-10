@@ -290,6 +290,6 @@ that will not yield is shipped and named in the report: at worst it is one poppe
 
 `./dod stage` now also fails a reel when a probe passes into a solid it does not belong to: a doll's hands, trunk and
 tusk tips into its own skirt, torso or belly; any doll's hands, head or hem into another doll's body; and any of them
-into a standing prop (a box or cylinder that rises from the ground: desks, thrones, altars, pillars, walls). Fix it in
+into a standing prop (a box or cylinder that rises from the ground: desks, thrones, altars, pillars, walls); and any floating thing the story marks with `userData.floats = "<name>"` (a glowing verse, a flower, an orb) over its whole volume against every doll. Fix it in
 the story (move the doll, the prop or the camera's subject) before a render. Ganesha's trunk hangs under gravity
 (idle() turns its root forward by the head's pitch), so it never swings back into his belly when he looks down.
