@@ -21,6 +21,15 @@
 - The narration is measured, not listened to. Name any unusual names in the report as unverified pronunciation.
 - About 650 credits per reel, about 1,950 a day. Check `account_get_usage` at the start of a run.
 
+## Word times and the bottom captions (v3.1, 11 Dec 2026)
+
+Right after a take is made, transcribe it: `creative_transcribe_audio` with `connect_from` the speech node, on the same
+flow (Scribe, no credits). Its `words_download_url` is the take's words with start and end times (audio tags appear in
+square brackets and are skipped). Save it as `work/dayNNN/audio/<code>_take1_words.json`. After the render,
+`./dod subs N <code>` finds each spoken line's words in that list, moves them onto the line's place in the mix
+(`mixinfo.json` `placed`) and burns Instagram-style captions into the reel: two or three words at a time near the
+bottom, the spoken word in gold. Without the words file it spreads each line's words by syllables (it says which).
+
 ## Music
 
 Each series has one 60 s instrumental theme, reused every day so the series has a sound. `engine/themes/<code>.mp3`

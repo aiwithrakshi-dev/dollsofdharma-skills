@@ -120,7 +120,11 @@ Imports may only come from `./kit.js`, `./dolls.js`, `./stage.js` and `./beats.j
   hides them; additive, so they read on dusk, night and interiors, not on a bright sky), `makeBasket({skin, cloth, armour})`
   (a woven basket that floats, a baby lying in it in a gold breastplate: `.root`, `.baby`, `.armour`, `.glow`; rock it
   about X and Z on water), `makeHalo({r, n, hex})` (a sun disc with rays for the back of a god's head: hang `.root` on
-  `d.head` at (0, 0.1, -0.55); turn `.rays` slowly about Z).
+  `d.head` at (0, 0.1, -0.55); turn `.rays` slowly about Z), `makePeacock({s, body, neckHex, train, n})` (Kartikeya's
+  mount, facing +Z: `.root`, `.fan(u)` 0 the train trails low, 1 a half-wheel of gold-eyed feathers behind the body;
+  `.step(phase, amt)` walks; `.rest()`; `.seat` is the rider's height: a doll at y = seat - 0.78 sits astride. To fly
+  him over a curve set `root.rotation.order = "ZYX"` and roll about Z, and reset the order in `poseAt`),
+  `makeVel(s)` (Kartikeya's spear: in a hand at (0, -0.66, 0.06) with `rotation.x = PI / 2`).
 - **Dolls** (`dolls.js`): `makeDoll({skin, lower, upper, hem, band, sashAcross, hair, beard, bun, female, tilak: "line"|"dot", stern, face, scale})`
   returns `{root, tilt, squash, neck, head, armL, armR, crownSlot, scale, face}`. `face: "anger"` (any mood below) is
   the face the doll rests in; `stern: true` is the old way to ask for `face: "stern"`. Also `makeCrown`, `makeBow`, `makeArrow`,
@@ -221,6 +225,10 @@ A new prop that a second story could use belongs in `engine/world/stage.js`, not
   0xf6d2a8), fetch that material with `lacquer(hex)`, change its `.color` in the shot and put it back in `poseAt`.
 - **A sensitive beat is told by what is left behind**: an empty seat and a fallen staff, a light rising from a river
   bank, lamps going out one by one. The narration names it in one sober line and the picture looks away.
+- **`ball(r, ...)` is a unit sphere scaled by r.** Setting `.scale` afterwards replaces r: `ball(0.12, m).scale.set(1, 0.5, 1)`
+  makes a ball of radius 1 (Day 10's toy globe grew green blobs the size of a head). Scale by r yourself.
+- **A rider on a bird faces where the bird runs, and the bird's open train goes behind him.** Film a peacock running
+  towards the camera's side, never away from it: from behind, the fanned train hides the rider entirely.
 - **Contact sheet every shot** (`./dod sheets N <code>`; give times as `t1,t2,...` to look closer) before rendering.
   The first frame of a sheet may show the captions in a fallback font: that is the sheet, not the reel.
 
@@ -235,6 +243,10 @@ A new prop that a second story could use belongs in `engine/world/stage.js`, not
 ```
 
 `render` joins the pieces, adds the mix and writes `work/dayNNN/out/<file name>.mp4`.
+
+Then `./dod subs N <code>` burns the Instagram-style word captions into it (see `references/audio.md`, word times).
+Run it once per finished reel, before `dod pack --video-copy`; it keeps the clean picture as `final_nosubs.mp4` and
+always burns from that, so it is safe to run again after a re-render of a piece.
 
 ### The stage check
 

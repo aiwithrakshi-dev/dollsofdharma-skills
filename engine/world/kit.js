@@ -174,9 +174,9 @@ function cached(key, make) {
   if (!cache.has(key)) cache.set(key, make());
   return cache.get(key);
 }
-// Gloss lacquer over turned wood.
+// Satin lacquer over turned wood (v3.1, 11 Dec 2026: lower clearcoat, softer highlight, a faint sheen; no oily gloss).
 export const lacquer = (hex) =>
-  cached("l" + hex, () => new THREE.MeshPhysicalMaterial({ color: hex, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.22 }));
+  cached("l" + hex, () => new THREE.MeshPhysicalMaterial({ color: hex, roughness: 0.46, clearcoat: 0.42, clearcoatRoughness: 0.45, sheen: 0.25, sheenRoughness: 0.6, sheenColor: 0xffffff }));
 // Flat poster paint: boards, ground, stone.
 export const paint = (hex, rough = 0.85) =>
   cached("p" + hex + rough, () => new THREE.MeshStandardMaterial({ color: hex, roughness: rough }));

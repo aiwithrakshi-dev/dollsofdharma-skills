@@ -35,7 +35,7 @@ the calls you took in the report. Do not stop between stages: the run is one pie
 | 4 Audio generation | narration to `work/dayNNN/audio/<code>_take1.mp3` | `audio.md` |
 | 5 Music and mix | `./dod audio N <code>` | `audio.md` |
 | 6 Backgrounds | sets and looks in `days/dayNNN/stories/<code>.js` | `story-authoring.md` |
-| 7 Video making | `./dod project N <code> --audio`; `./dod stage N <code>`; `./dod sheets N <code>`; fix; `./dod render N <code>` | `story-authoring.md` |
+| 7 Video making | `./dod project N <code> --audio`; `./dod stage N <code>`; `./dod sheets N <code>`; fix; `./dod render N <code>`; `./dod subs N <code>` | `story-authoring.md` |
 | 8 Save to Drive | `./dod pack N --video-copy`; create folders; upload; `./dod folder N <code> <id>`; send masters in chat | `drive.md` |
 | 9 Audit and report | `./dod audit N` twice (see reference); upload report; message; `./dod mark N done` | `audit.md` |
 
@@ -69,6 +69,9 @@ the next story while it renders. Never run two renders at once (2 cores).
 - A connector is missing or refuses: do every stage that does not need it, mark the day `partial`, say what was not done.
 - The work area is gone: `./dod new N` rebuilds it; themes come back from ElevenLabs by generation id; earlier days'
   renders are in Drive and in the owner's chat, they are not needed again.
+- A piece fails at once with "capture aborted while a capture call was in flight (frame 0/...)" (seen on the first
+  piece of the first render on a fresh machine, 11 Dec 2026): the other pieces carry on; render it again afterwards
+  with `./dod render N <code> --segs "0" --force`, which also joins the reel.
 - A render has to be stopped: `pkill -f "dod.py render"; pkill -f hyperframes; pkill -f chrome`, then delete
   `~/.cache/hyperframes/locks/render.lock` and the half-made `work/dayNNN/out/<code>/` pieces. Killing only the Python
   leaves its HyperFrames child running, and the next render waits on the lock behind it.
