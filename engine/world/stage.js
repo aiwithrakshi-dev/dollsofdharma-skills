@@ -688,6 +688,68 @@ export function makeRam({ wool = 0xf4efe2, face = 0x4a3a32, horn = 0xd9c9a0 } = 
   return { root, tilt, legs, head };
 }
 
+// A spotted deer (chital): faces +Z, stands on y = 0; about 1.9 tall at the ears, 2.6 with antlers.
+// `neck` pivots at the shoulders: neck.rotation.x 0 = head up and alert, about 1.1 = grazing. `head` turns and nods.
+// `legs` swing with stepLegs(); `tail` flicks (rotation.x). A doe is { antlers: false }. Spots are seeded, so every frame
+// and every piece of a render draws the same coat. To lay it down, roll `root` about Z and lift it by about 0.35.
+export function makeDeer({ coat = 0xb8743e, belly = 0xf6ead2, spot = 0xfff3dc, antlers = true, seed = 3 } = {}) {
+  const K = lacquer(coat), Bl = lacquer(belly), S = lacquer(spot), INK = lacquer(C.ink), A = lacquer(0xf0dfb8);
+  const root = new THREE.Group(), tilt = new THREE.Group();
+  root.add(tilt);
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 0.78, 6, 14), K);
+  body.rotation.x = Math.PI / 2; body.position.y = 1.08; body.castShadow = true;
+  const under = ball(1, Bl, 0, 0.92, 0); under.scale.set(0.24, 0.16, 0.52);
+  tilt.add(body, under, ball(0.27, K, 0, 1.14, 0.42), ball(0.28, K, 0, 1.12, -0.42));
+  for (let i = 0; i < 26; i++) {               // white spots in loose rows along both flanks
+    const sx = i % 2 ? 1 : -1, a = 0.35 + 0.75 * hash(i, seed), z = -0.62 + 1.2 * hash(i + 40, seed);
+    const sp = ball(0.042, S, sx * 0.3 * Math.cos(a), 1.08 + 0.3 * Math.sin(a), z);
+    sp.scale.set(0.042 * 0.55, 0.042, 0.042);   // flattened against the flank (ball() sets the radius as the scale)
+    tilt.add(sp);
+  }
+  const neck = new THREE.Group();
+  neck.position.set(0, 1.22, 0.56);
+  const nk = cyl(0.1, 0.15, 0.62, K, 0, 0.27, 0.1, 10); nk.rotation.x = 0.38;
+  const throat = cyl(0.06, 0.1, 0.5, Bl, 0, 0.22, 0.18, 8); throat.rotation.x = 0.38;
+  const head = new THREE.Group();
+  head.position.set(0, 0.58, 0.24);
+  const skull = ball(1, K); skull.scale.set(0.14, 0.15, 0.2);
+  const snout = ball(1, K, 0, -0.06, 0.2); snout.scale.set(0.09, 0.09, 0.16);
+  const nose = ball(0.05, INK, 0, -0.06, 0.35);
+  const chin = ball(1, Bl, 0, -0.12, 0.14); chin.scale.set(0.08, 0.05, 0.12);
+  head.add(skull, snout, nose, chin);
+  for (const sx of [-1, 1]) {
+    head.add(ball(0.04, INK, sx * 0.12, 0.04, 0.09), ball(0.014, lacquer(0xffffff), sx * 0.135, 0.055, 0.115));
+    const ear = ball(1, K, sx * 0.17, 0.15, -0.06); ear.scale.set(0.12, 0.05, 0.07); ear.rotation.z = sx * 0.5;
+    const inner = ball(1, Bl, sx * 0.175, 0.15, -0.05); inner.scale.set(0.08, 0.03, 0.045); inner.rotation.z = sx * 0.5;
+    head.add(ear, inner);
+    if (antlers) {                               // a beam that sweeps up and back, a brow tine forward, one tine up
+      const beam = new THREE.Group(); beam.position.set(sx * 0.07, 0.15, -0.02); beam.rotation.set(-0.35, 0, -sx * 0.32);
+      const b1 = cyl(0.022, 0.034, 0.62, A, 0, 0.31, 0, 7);
+      const brow = cyl(0.016, 0.024, 0.26, A, 0, 0.1, 0.1, 6); brow.rotation.x = 1.05;
+      const top = cyl(0.012, 0.02, 0.24, A, 0, 0.62, 0.06, 6); top.rotation.x = 0.55;
+      const fork = cyl(0.012, 0.02, 0.22, A, 0, 0.58, -0.06, 6); fork.rotation.x = -0.5;
+      beam.add(b1, brow, top, fork, ball(0.03, A, 0, 0.0, 0));
+      head.add(beam);
+    }
+  }
+  neck.add(nk, throat, head);
+  const tail = new THREE.Group(); tail.position.set(0, 1.2, -0.72);
+  const tl = cyl(0.03, 0.055, 0.24, K, 0, -0.1, -0.03, 8); tl.rotation.x = -0.35;
+  const tw = cyl(0.025, 0.045, 0.2, Bl, 0, -0.1, -0.06, 8); tw.rotation.x = -0.35;
+  tail.add(tl, tw);
+  tilt.add(neck, tail);
+  const legs = [];
+  for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+    const pv = new THREE.Group();
+    pv.position.set(sx * 0.17, 0.98, sz * 0.5);
+    const up = cyl(0.045, 0.07, 0.5, K, 0, -0.25, 0, 8);
+    const low = cyl(0.025, 0.035, 0.45, Bl, 0, -0.72, sz > 0 ? 0.02 : -0.03, 7);
+    pv.add(up, low, ball(0.04, INK, 0, -0.96, 0));
+    tilt.add(pv); legs.push(pv);
+  }
+  return { root, tilt, legs, neck, head, tail };
+}
+
 // Garuda, the great bird that carries Vishnu: faces +Z, wings 5.6 across at scale 1, a rider stands at y 0.62.
 // flap(a) lifts both wings by a radians (0 = level); a slow sine of 0.3 reads as gliding.
 export function makeGaruda({ body = C.gold, wing = C.vermilion } = {}) {
