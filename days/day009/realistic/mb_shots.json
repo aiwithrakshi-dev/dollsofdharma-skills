@@ -1,0 +1,42 @@
+{
+ "reel": "Day 009 Mahabharata - The curse on King Pandu (realistic)",
+ "made": "2026-12-10, in the owner's chat",
+ "look": "photoreal handcrafted collector dolls (1/4-scale ball-jointed resin, hand-painted skin with pores and blush, glass eyes, rooted hair, hand-sewn silk and cotton) on real miniature sets (moss, soil, grass, straw thatch), filmed like live action: 35-85 mm macro lens, f/1.8-2.8, golden-hour or single-source light, film grain",
+ "cast_refs (Magnific images_generate, auto mode, free)": {
+  "pandu": "0e4bKZLTfW",
+  "kindama_and_wife": "IfnSwDdtvE",
+  "kunti_and_madri": "EbD4NmiuuO",
+  "deer_pair": "huc7OocvqL"
+ },
+ "keyframes (Magnific, with the cast refs)": {
+  "k01_hook": "tCYUJ8OmZJ",
+  "k02_slope": "EbD46EAuuO",
+  "k03_deer": "huc7OocvqL",
+  "k04_draw": "Doi1LeYpcl",
+  "k05_stag": "LwfWVSiswO",
+  "k06_sage": "IfnSwDdtvE",
+  "k07_sageclose": "kstAYsS16B",
+  "k08_curse": "P3kBtZY42C",
+  "k09_fear": "Td95r8hVNR",
+  "k10_night": "Doi1Lvdpcl",
+  "k11_crown": "P3kBtYM42C",
+  "k12_hermitage": "nVJQbIVYQD",
+  "k13_queens": "EbD4NmiuuO",
+  "k14_end": "UPFMdGFwny"
+ },
+ "video": {
+  "tool": "ElevenLabs flow 'Day 9 Mahabharata (photoreal): The curse on King Pandu' (mDps5FbrIaEpmGrSBMQz)",
+  "model": "kling-2.5-turbo",
+  "clip": "5 s, 9:16, start frame = keyframe, cfg 0.5",
+  "clips": 14,
+  "credits": 29694
+ },
+ "rejected_models_on_cost (per clip)": {
+  "seedance-2.5 1080p 7 s": 43858,
+  "seedance-2.5 720p 7 s": 19607,
+  "seedance-2.5-flash 720p 7 s": 12828,
+  "kling-2.5-turbo 10 s": 4242
+ },
+ "edit": "mb_cut.py cuts the clips to the narration beats (slowing a clip up to 1.31x where its slot is longer than 5 s), then the HyperFrames project of the reel renders the same captions over the plate (index.html with <video id=world> in place of the 3D canvas), and the emotion-tagged mix is laid on.",
+ "checks": "60.00 s, 1800 frames, 1080x1920 30 fps; -14.3 LUFS, -1.3 dBFS peak; no black or frozen stretch; Drive copy 7,265,709 bytes, SSIM 0.979 against the master"
+}
