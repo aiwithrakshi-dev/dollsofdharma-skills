@@ -78,6 +78,15 @@ def lint(n, code=None):
         from .audit import cta_ok
         if not cta_ok(lines[-1], n):
             bad("the last line is not the CTA (v2: a question for the comments; v1: 'Follow')")
+        voice = F.get("voice")
+        if voice is None and core.fmt(n) == "v2":
+            bad("no `voice` list: the narration text with emotion tags (references/audio.md)")
+        elif voice is not None:
+            plain = lambda x: re.sub(r"[^a-z0-9]+", " ", re.sub(r"\[[^\]]*\]", "", x).lower()).strip()
+            if len(voice) != len(lines) or any(plain(a) != plain(b) for a, b in zip(voice, lines)):
+                bad("`voice` must be the same words as `lines`, line for line, plus [tags]")
+            elif not all("[" in v for v in voice):
+                bad("every `voice` line needs at least one emotion tag")
         if not caps:
             bad("no on-screen captions (caps is empty)")
         else:

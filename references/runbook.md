@@ -14,6 +14,10 @@ the calls you took in the report. Do not stop between stages: the run is one pie
    generation id) until it says Ready. On a machine that has never rendered, `./dod selftest` proves the renderer works.
 3. `./dod tonight`: the due day (the one that posts at the next 05:00), what to build and in which order, hours left.
    Normally the due day was made last night and tonight builds the day after it.
+   If it says a reel of a day is "already made and in Drive" (a reel made by hand in the owner's chat and recorded with
+   `dod mark N reel --code C`), do not rebuild it: its `films.py` entry, story, research and Drive day folder are
+   already in the repository. Build only the other reels (`dod lint N rm`, `dod pack N --video-copy --code rm`, ...),
+   then audit all three together so the day's report covers them, and `dod mark N done` at the end.
 4. ElevenLabs `account_get_usage`: a day needs about 1,950 credits. If there is not enough, tell the owner at once and
    build as far as the credits go.
 5. If the due day's audit report has not been sent (`audit report sent: False`): when its build files are on this

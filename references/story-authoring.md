@@ -29,6 +29,8 @@ FILMS = {
 ```
 
 - `lines`: 9 or 10 spoken lines, 100 to 130 words in all. Line 0 is the voice hook. The last line is the CTA.
+- `voice`: the same lines with ElevenLabs audio tags for emotion (`[sad] [softly] The sage died, ...`): the text sent
+  for narration. Required from Day 9; see `references/audio.md`.
 - `caps`: `(line index, u0, u1, rows, kind)`. `u0`/`u1` are fractions of that spoken line, so a long line can carry two
   captions. Every line needs at least one caption. Rows are upper case, 30 characters or fewer.
 - kinds: `hook` (3 rows: tag, big, mid; on from 0.0 s), `line` (2 rows), `stamp` (2 rows, hits hard), `name`

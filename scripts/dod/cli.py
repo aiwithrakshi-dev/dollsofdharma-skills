@@ -14,10 +14,11 @@
   dod sheets N code [t1,t2,...]   contact sheet of the project at the given seconds (default: every caption)
   dod render N code [--segs "20 30"] [--force]   render in 10 s pieces, join, add the mix
   dod verify N [code]             quick format check of finished reels
-  dod pack N [--video-copy] [--redo]             Drive pages, Drive video copies, upload plan
+  dod pack N [--video-copy] [--redo] [--code C]  Drive pages, Drive video copies, upload plan
   dod folder N code ID            record a Drive day folder id after creating it
   dod audit N [--drive file.json] [--no-ssim]    full audit and report
   dod mark N done|partial [--doc URL] [--note TEXT]   record the outcome in state/progress.json
+  dod mark N reel --code CODE [--note TEXT]          one reel made and in Drive outside the night run
   dod learn "title" "text"        add a dated entry to learnings/LEARNINGS.md
   dod readme                      refresh the progress section of README.md
 codes: mb (Mahabharata), rm (Ramayana), hs (Secret / hidden story)
@@ -48,10 +49,10 @@ def main(argv=None):
     p.add_argument("--cols", type=int, default=5); p.add_argument("--width", type=int, default=360); p.add_argument("--out")
     p = sub.add_parser("render"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES); p.add_argument("--segs"); p.add_argument("--force", action="store_true")
     p = sub.add_parser("verify"); p.add_argument("n", type=int); p.add_argument("code", nargs="?", choices=core.CODES)
-    p = sub.add_parser("pack"); p.add_argument("n", type=int); p.add_argument("--video-copy", action="store_true"); p.add_argument("--redo", action="store_true")
+    p = sub.add_parser("pack"); p.add_argument("n", type=int); p.add_argument("--video-copy", action="store_true"); p.add_argument("--redo", action="store_true"); p.add_argument("--code", choices=("mb", "rm", "hs"))
     p = sub.add_parser("folder"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES); p.add_argument("folder_id")
     p = sub.add_parser("audit"); p.add_argument("n", type=int); p.add_argument("--drive"); p.add_argument("--no-ssim", action="store_true")
-    p = sub.add_parser("mark"); p.add_argument("n", type=int); p.add_argument("status", choices=("done", "partial")); p.add_argument("--doc"); p.add_argument("--note")
+    p = sub.add_parser("mark"); p.add_argument("n", type=int); p.add_argument("status", choices=("done", "partial", "reel")); p.add_argument("--doc"); p.add_argument("--note"); p.add_argument("--code", choices=("mb", "rm", "hs"))
     p = sub.add_parser("learn"); p.add_argument("title"); p.add_argument("text")
     a = ap.parse_args(argv)
 
@@ -87,13 +88,16 @@ def main(argv=None):
         ok = all([hf.verify(a.n, c) for c in ([a.code] if a.code else core.CODES)])
         return 0 if ok else 1
     elif a.cmd == "pack":
-        pack.run(a.n, a.video_copy, a.redo)
+        pack.run(a.n, a.video_copy, a.redo, [a.code] if a.code else None)
     elif a.cmd == "folder":
         pack.set_day_folder(a.n, a.code, a.folder_id)
     elif a.cmd == "audit":
         audit.run(a.n, a.drive, ssim=not a.no_ssim)
     elif a.cmd == "mark":
-        audit.mark(a.n, a.status, a.doc, a.note)
+        if a.status == "reel":
+            audit.mark_reel(a.n, a.code, a.note)
+        else:
+            audit.mark(a.n, a.status, a.doc, a.note)
     elif a.cmd == "learn":
         tools.learn(a.title, a.text)
     return 0

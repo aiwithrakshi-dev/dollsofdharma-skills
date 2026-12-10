@@ -6,6 +6,15 @@
   (name "rakshith") or read it from the scheduled task text. Model `eleven_v4`.
 - One generation per reel, `generations_count` 1. The text is the reel's `lines`, **each line as its own paragraph**
   (blank line between them): the mixer finds the lines by the pauses between paragraphs.
+- **Every take carries emotion (owner's rule, 10 Dec 2026).** A flat read is a real flaw. Before the call, write the
+  reel's `voice` list in `films.py`: the same words as `lines`, with `eleven_v4` audio tags in square brackets placed
+  where the feeling changes, and send that, one line per paragraph. Tags are free-form words that describe how a line is
+  spoken: `[dramatically]` `[deep voice]` for the hook, `[warmly]` for the setting, `[cautiously]` `[intense]` as the
+  tension builds, `[shocked]` `[sad]` `[trembling voice]` `[angry]` `[raspy]` for curses and grief, `[softly]` `[sighs]`
+  for the meaning, `[curious]` for the closing question. A tag holds until the next one, so change it only where the
+  delivery changes; one or two per line. Ellipses (…) give a held beat inside a line; CAPITALS stress one word, once
+  or twice a reel. No `[slowly]`, no stage directions (`[standing]`), no hyphens in tags. Captions come from `lines`, so
+  the tags never reach the screen. Day 9 Mahabharata is the first worked example.
 - `creative_get_generations` returns a `preview_url`. Download it with curl to `work/dayNNN/audio/<code>_take1.mp3`.
 - A speech call is paid when it starts. Never call again as a retry. A second take (`_take2.mp3`) only for a real flaw:
   a mispronounced name, a swallowed word, a wrong emphasis that changes the meaning.

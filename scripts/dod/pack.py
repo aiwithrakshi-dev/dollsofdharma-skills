@@ -48,7 +48,7 @@ def encode_copy(n, code, kbps):
     return dst
 
 
-def run(n, video_copy=False, redo=False):
+def run(n, video_copy=False, redo=False, codes=None):
     n = int(n)
     _, films = core.load_films(n)
     info = core.day(n)
@@ -58,6 +58,8 @@ def run(n, video_copy=False, redo=False):
     e = html.escape
     plan = []
     for code, r in info["films"].items():
+        if codes and code not in codes:
+            continue
         F = films[code]
         label = r["series"]
         doc = (f"<h1>Day {n} · {label} · {e(F['title'])}</h1><p>Posting date: {info['weekday']} {info['date']}. "
@@ -71,6 +73,13 @@ def run(n, video_copy=False, redo=False):
         doc += (f"<h2>Voice hook (first 3 seconds)</h2><p>{e(F['lines'][0])}</p><h2>On-screen text hook</h2><p>{e(' / '.join(F['caps'][0][3]) if F['caps'] else str(r['text_hook']))}</p>"
                 f"<h2>Visual hook (first shot)</h2><p>{e(str(F.get('visual', r['visual_hook'])))}</p>")
         doc += "<h2>Narration script (as recorded)</h2>" + "".join(f"<p>{e(l)}</p>" for l in F["lines"])
+        if F.get("voice"):
+            doc += "<h2>Narration with emotion tags (sent to ElevenLabs)</h2>" + "".join(f"<p>{e(l)}</p>" for l in F["voice"])
+        if r.get("format") == "v2":
+            sub = ", ".join(f"{k} {v}/20" for k, v in r["subscores"].items())
+            doc += (f"<h2>Story score (v2 content pack)</h2><p>{r['story_score']}/100, {e(r['band'])} ({sub}). {e(r['score_note'])}</p>"
+                    f"<p>Fact flag: {e(r['fact_flag'] or 'none')}</p>"
+                    f"<h2>Cover text</h2><p>{e(r['cover_text'])}</p><h2>Facebook first line</h2><p>{e(r['facebook_line'])}</p>")
         doc += f"<h2>CTA (last line)</h2><p>{e(F['lines'][-1])}</p>"
         doc += "<h2>Captions on screen</h2><ul>" + "".join("<li>" + e(" / ".join(c[3])) + "</li>" for c in F["caps"]) + "</ul>"
         (D / f"{code}_script.html").write_text("<html><body>" + doc + "</body></html>", encoding="utf-8")

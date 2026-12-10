@@ -230,6 +230,23 @@ def run(n, drive_json=None, ssim=True):
     return report
 
 
+def mark_reel(n, code, note=None):
+    """Record one reel of a day as made and in Drive (a reel built outside the nightly run). The day stays not done,
+    so `dod tonight` still lists it, naming the reels already made so the run builds only the others."""
+    n = int(n)
+    p = core.progress()
+    e = p.get(str(n), {})
+    done = sorted(set(e.get("reels_done", [])) | {code}, key=core.CODES.index)
+    e.update(status="done" if done == list(core.CODES) and e.get("audit_sent") else e.get("status", "partial"),
+             posts=core.post_date(n).isoformat(), reels_done=done)
+    e.setdefault("drive", {})[code] = core.day_folder_id(n, code)
+    if note:
+        e.setdefault("notes", {})[code] = note
+    p[str(n)] = e
+    core.save_progress(p)
+    print("progress:", n, e)
+
+
 def mark(n, status, audit_doc=None, note=None):
     """Record the outcome of a day in state/progress.json. status: done | partial."""
     n = int(n)

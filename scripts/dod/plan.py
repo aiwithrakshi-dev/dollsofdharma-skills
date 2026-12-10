@@ -51,8 +51,12 @@ def tonight():
     print(f"Hours left: {h['drive']:.1f} h to 05:00 (files in Drive), {h['hard_limit']:.1f} h to 06:00 (hard limit), "
           f"{h['audit_report']:.1f} h to 07:00 (audit report with the user)")
     print("Build tonight, in this order:" if p["build"] else "Nothing to build tonight.")
+    prog = core.progress()
     for n, why in p["build"]:
-        print(f"  Day {n}: {why}   (dod info {n})")
+        made = prog.get(str(n), {}).get("reels_done", [])
+        rest = [c for c in core.CODES if c not in made]
+        extra = f"; already made and in Drive: {', '.join(made)}; build only {', '.join(rest)}" if made else ""
+        print(f"  Day {n}: {why}{extra}   (dod info {n})")
     print(f"Audit and report: Day {p['due']} first if its report has not been sent, then every day built tonight.")
     return p
 
