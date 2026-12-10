@@ -105,8 +105,8 @@ export function createWorld({ aspect }) {
   // the two deer standing together in the clearing, heads close; k lifts both heads in alarm
   function pair(t, k = 0) {
     stag.root.visible = doe.root.visible = true;
-    stag.root.position.set(-1.0, 0, -3.1); stag.root.rotation.y = Math.PI / 2 - 0.25;
-    doe.root.position.set(0.85, 0, -3.3); doe.root.rotation.y = -Math.PI / 2 + 0.25;
+    stag.root.position.set(-1.3, 0, -2.9); stag.root.rotation.y = Math.PI / 2 - 0.2; // heads close but never through each other
+    doe.root.position.set(1.15, 0, -3.5); doe.root.rotation.y = -Math.PI / 2 + 0.2;
     stag.neck.rotation.x = lerp(0.35 + 0.05 * Math.sin(t * 0.9), -0.1, k);
     doe.neck.rotation.x = lerp(0.45 + 0.05 * Math.sin(t * 1.1 + 1), -0.05, k);
     stag.head.rotation.y = 0.25 * k; doe.head.rotation.y = -0.3 * k;
