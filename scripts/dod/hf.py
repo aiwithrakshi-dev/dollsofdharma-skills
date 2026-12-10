@@ -81,6 +81,51 @@ def stage(n, code):
     return r.returncode == 0
 
 
+def cast(n, code):
+    """Character sheet: every character of the reel alone, four views, before any narration or render is spent."""
+    P = core.build(n) / code
+    if not (P / "index.html").exists():
+        raise SystemExit(f"{P} has no project: run `dod project {n} {code}` first")
+    out = core.build(n) / "audit" / f"{code}_cast.jpg"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, DOD_NODE_MODULES=node_modules(), DOD_CHROME=chrome())
+    r = subprocess.run(["node", str(SCRIPTS / "castsheet.mjs"), str(P), str(out)], env=env, capture_output=True, text=True)
+    print(r.stdout[-1500:])
+    if r.returncode != 0:
+        print(r.stderr[-1500:])
+        raise SystemExit("character sheet failed")
+    return out
+
+
+def storyboard(n, code):
+    """Storyboard: two frames for every spoken line (a third and four-fifths of the way through it), each labelled with
+    its number and the words, tiled five across. Writes <work>/dayNNN/audit/<code>_storyboard.jpg."""
+    import textwrap
+    _, films = core.load_films(n)
+    lines = films[code]["lines"]
+    M = core.read_json(core.build(n) / "audio" / f"{code}_mixinfo.json")
+    B = M["placed"]
+    times, labels = [], []
+    for k, (a, b) in enumerate(B):
+        for u in (0.33, 0.8):
+            times.append(round(a + (b - a) * u, 2))
+            labels.append(f"{k + 1}{'a' if u < 0.5 else 'b'}  " + lines[k])
+    out = core.build(n) / "audit" / f"{code}_board"
+    sheets(n, code, times, cols=5, width=360, out=out)
+    tiles = sorted(out.glob("t*.jpg"))
+    args, filt = [], []
+    for i, (f, lab) in enumerate(zip(tiles, labels)):
+        txt = "\n".join(textwrap.wrap(lab.replace("'", "’").replace(":", "\\:"), 34)[:4])
+        args += ["-i", str(f)]
+        filt.append(f"[{i}:v]scale=360:-1,pad=360:760:0:0:color=0x140a0a,drawtext=text='{txt}':x=10:y=650:fontsize=17:line_spacing=4:fontcolor=white[v{i}]")
+    layout = "|".join(f"{(i % 5) * 360}_{(i // 5) * 760}" for i in range(len(tiles)))
+    dest = core.build(n) / "audit" / f"{code}_storyboard.jpg"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *args, "-filter_complex", ";".join(filt) + ";" + "".join(f"[v{i}]" for i in range(len(tiles))) +
+                    f"xstack=inputs={len(tiles)}:layout={layout}:fill=0x140a0a", "-q:v", "3", str(dest)], check=True)
+    print("storyboard:", dest)
+    return dest
+
+
 def sheets(n, code, times=None, cols=5, width=360, out=None):
     """Screenshot the project at the given times (seconds) and tile them into <out>/sheet.jpg."""
     P = core.build(n) / code

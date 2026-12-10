@@ -840,7 +840,16 @@ export function idle(d, t, k = 0, amt = 1) {
   const per = 2.6 + 2.2 * hash(k, 7), ph = (t + hash(k, 9) * per) % per;
   drawEyes(d, (d._open ?? 1) * (ph < 0.15 ? 1 - Math.sin((ph / 0.15) * Math.PI) : 1));
   // an elephant's head is never still: the trunk sways from the pose the shot gave it, the ears fan now and then
-  if (d.trunk) { const p = d.trunkPose || {}; poseTrunk(d, p.lift || 0, p.curl ?? 0.5, p.side ?? 1, amt * (Math.sin(t * 1.25 + k) + 0.35 * Math.sin(t * 2.9 + 2 * k))); }
+  if (d.trunk) {
+    const p = d.trunkPose || {};
+    poseTrunk(d, p.lift || 0, p.curl ?? 0.5, p.side ?? 1, amt * (Math.sin(t * 1.25 + k) + 0.35 * Math.sin(t * 2.9 + 2 * k)));
+    // gravity: a trunk at rest hangs. When the head looks down, the root turns forward by the same angle, so the trunk
+    // keeps hanging in front of the belly instead of swinging back into it (owner, 10 Dec 2026). A lifted trunk is
+    // held by muscle and keeps the pose the shot gave it.
+    const pitch = (d.head ? d.head.rotation.x : 0) + (d.neck ? d.neck.rotation.x : 0);
+    const hold = Math.max(0, 1 - (p.lift || 0) / 0.3);
+    if (pitch > 0) d.trunk[0].rotation.x -= pitch * hold;
+  }
   if (d.ears) { const e = d.earPose || 0, f = amt * 0.16 * Math.max(0, Math.sin(t * 2.2 + k * 1.3)) ** 3; for (const h of d.ears) h.rotation.set(0, -h.userData.side * (0.28 - 0.5 * e - f), 0); }
 }
 // The face a doll wears: a mood from MOODS by name ("joy", "calm", "stern", "anger", "grief", "fear", "wonder",

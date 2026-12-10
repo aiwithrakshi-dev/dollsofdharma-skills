@@ -7,6 +7,7 @@
 import { THREE } from "./kit.js";
 import { createWorld, DURATION, READY } from "./story.js";
 import { BEHIND } from "./beats.js";
+import { reset, setEyes } from "./stage.js";
 
 const READY_KEY = READY;
 const root = document.querySelector("[data-composition-id='main']");
@@ -205,6 +206,68 @@ async function drawBehind() {
 }
 
 window.__world = { world, renderer }; // handy in the browser console
+// ---- character sheets (index.html?cast) ---------------------------------------------------------------------------
+// Pre-production (owner's rule, 10 Dec 2026): before any reel is narrated or rendered, every character is shown alone,
+// front, three-quarter, side and back, in a red niche with a gold arch like the profile doll, so its form can be checked
+// against the deity's traditional image. A story lists its cast as `cast: [[name, doll], ...]` in what createWorld returns.
+let castStudio = null;
+function makeCastStudio() {
+  const sc = new THREE.Scene();
+  sc.background = new THREE.Color(0x5a0c12);
+  sc.environment = world.scene.environment;
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x7a1420, roughness: 0.8 }));
+  wall.position.set(0, 6, -3);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x6a1018, roughness: 0.75 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.05, 10, 60, Math.PI), new THREE.MeshStandardMaterial({ color: 0xd9a030, metalness: 0.8, roughness: 0.35 }));
+  arch.position.set(0, 3.2, -2.9);
+  const legs = [-1, 1].map((sx) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 3.2, 0.1), arch.material); m.position.set(sx * 2.4, 1.6, -2.9); return m; });
+  const key = new THREE.DirectionalLight(0xfff0dc, 2.6); key.position.set(3, 6, 6); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  const fill = new THREE.DirectionalLight(0xffe6d0, 0.9); fill.position.set(-4, 3, 5);
+  const rim = new THREE.DirectionalLight(0xffd0a0, 1.2); rim.position.set(-2, 5, -5);
+  const hemi = new THREE.HemisphereLight(0xfff0e0, 0x3a0a10, 0.6);
+  sc.add(wall, floor, arch, ...legs, key, fill, rim, hemi);
+  return sc;
+}
+const VIEWS = [0, 0.75, Math.PI / 2, Math.PI];
+window.__cast = (i, v) => {
+  const cast = world.cast || [];
+  if (!cast[i]) return null;
+  castStudio = castStudio || makeCastStudio();
+  const [name, d] = cast[i];
+  const parent = d.root.parent, pos = d.root.position.clone(), rot = d.root.rotation.clone(), vis = d.root.visible;
+  reset(d); setEyes(d, 1);
+  castStudio.add(d.root);
+  d.root.position.set(0, 0, 0); d.root.rotation.set(0, VIEWS[v] || 0, 0); d.root.visible = true;
+  d.root.updateMatrixWorld(true);
+  d.root.rotation.y = 0;
+  d.root.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  d.root.traverseVisible((o) => { if (o.isMesh && !o.isSprite) box.expandByObject(o); });
+  const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  d.root.rotation.y = VIEWS[v] || 0;
+  d.root.updateMatrixWorld(true);
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
+  if (v === 4) {
+    // the face, close: the head and whatever hangs from it (a trunk, a beard), straight on
+    const hp = d.head.getWorldPosition(new THREE.Vector3()), s = d.scale || 1;
+    cam.position.set(0, hp.y - 0.15 * s, hp.z + 3.4 * s); cam.lookAt(0, hp.y - 0.15 * s, 0);
+  } else {
+    const dist = Math.max((size.y * 0.5) / Math.tan((15 * Math.PI) / 180), (size.x * 0.5) / (Math.tan((15 * Math.PI) / 180) * (W / H))) * 1.25;
+    cam.position.set(0, c.y + size.y * 0.04, c.z + dist); cam.lookAt(0, c.y, c.z);
+  }
+  renderer.setRenderTarget(null);
+  renderer.render(castStudio, cam);
+  finish();
+  if (parent) parent.add(d.root); else castStudio.remove(d.root);
+  d.root.position.copy(pos); d.root.rotation.copy(rot); d.root.visible = vis;
+  shown = null;
+  return name;
+};
+window.__castNames = () => (world.cast || []).map((c) => c[0]);
+
 const pixel = new Uint8Array(4);
 // Reading a pixel back makes a software GPU finish the frame before it is captured.
 function finish() {

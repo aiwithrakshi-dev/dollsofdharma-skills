@@ -2,7 +2,7 @@
 // manuscripts that the Pune critical edition moves to an appendix). Every frame is a pure function of time.
 // Told as a tradition: line 7 says plainly that many manuscripts do not have it, over a shelf of palm-leaf bundles.
 // The broken-tusk pen is a later telling and is not shown: Ganesha writes with a stylus.
-import { THREE, C, clamp, lerp, E, ramp, win, hash, lacquer, paint, metal, ball, cyl, box } from "./kit.js";
+import { THREE, C, clamp, lerp, E, ramp, win, hash, lacquer, paint, metal, glowMat, ball, cyl, box } from "./kit.js";
 import { makeDoll, makeCrown, makeGanesha } from "./dolls.js";
 import { LOOKS, mixLook, makeStage, makeGlow, makeTree, makeLamp, makeMotes, makeCloud, makeLotus, makeHalo, makeRiver, place, face, arms, pray, bow, setEyes, reset, idle, gaze, stride, express, poseTrunk, fanEars } from "./stage.js";
 import { B } from "./beats.js";
@@ -88,11 +88,15 @@ export function createWorld({ aspect }) {
   const ganesha = makeGanesha({ skin: 0xf2a77a, lower: C.vermilion, hem: C.gold, band: C.gold, sashAcross: C.turmeric, scale: 1.15 });
   ganesha.crownSlot.add(makeCrown(0.95));
   const stylus = cyl(0.012, 0.04, 0.34, IV, 0, -0.7, 0.12, 10); stylus.rotation.x = Math.PI; ganesha.armR.add(stylus);
-  const vyasa = makeDoll({ skin: 0x4a3830, lower: 0xb9814f, hem: 0x6e4426, band: 0x6e4426, sashAcross: 0xfff6e6, hair: 0xb5552f, beard: 0x241812, bun: true, tilak: "line", face: "calm", scale: 1.2 });
-  const brahma = makeDoll({ skin: 0xe9b05a, lower: 0xd8322a, upper: 0xfff3c4, hem: C.gold, band: C.gold, sashAcross: C.gold, hair: 0xf4f1e4, beard: 0xf4f1e4, tilak: "line", face: "calm", scale: 1.25 });
-  brahma.crownSlot.add(makeCrown(1.0));
-  const halo = makeHalo({ r: 0.85, n: 18 }); halo.root.position.set(0, 0.1, -0.55); brahma.head.add(halo.root);
-  const actors = [ganesha, vyasa, brahma];
+  const vyasa = makeDoll({ skin: 0x9a6a44, lower: 0xc98a3a, hem: 0x6e4426, band: 0x6e4426, sashAcross: 0xfff6e6, hair: 0xd9d4cc, beard: 0xe9e4dc, bun: true, tilak: "line", face: "calm", scale: 1.2 }); // dark-skinned sage, long grey beard, matted hair in a knot
+  // Brahma is not built as a doll: his image has four faces, which a one-headed doll would misrepresent. He is shown as
+  // light rising from his lotus, with his halo above it (references/iconography.md).
+  const halo = makeHalo({ r: 0.95, n: 18 }); halo.root.position.set(0, 3.0, -3.2); zB.add(halo.root);
+  const bLight = makeGlow(0xfff2c8, 4.2); bLight.position.set(0, 2.2, -3.1); zB.add(bLight);
+  const bOrb = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 20), glowMat(0xfff0c0)); bOrb.position.set(0, 3.0, -3.25); zB.add(bOrb); // the light inside the halo
+  const bMotes = makeMotes({ n: 80, w: 1.6, h: 4, d: 1.6, hex: 0xfff0c0, size: 0.09, rise: 0.5, sway: 0.2 });
+  bMotes.root.position.set(0, 0.3, -3.2); zB.add(bMotes.root);
+  const actors = [ganesha, vyasa];
   add(...actors);
   const everything = actors.map((a) => a.root);
   const show = (...a) => a.forEach((x) => ((x.root || x).visible = true));
@@ -101,7 +105,7 @@ export function createWorld({ aspect }) {
   const LAMPLIT = { top: 0x1a1030, mid: 0x4a2a2a, bot: 0x2a1a16, fog: [0x2a1a1a, 26, 150], key: [0xffc090, 1.9], hemi: [0xc8a080, 0x241410, 0.95], sun: [0xffd9a0, 0, [0.2, 0.6, 0.7], 1], stars: 0, ground: 0x4a2a1a };
   const KEYIN = [0.25, 0.6, 0.76];
   const DAWN = { ...LOOKS.dawn, ground: 0x7a9a5a };
-  const GLORY = { ...LOOKS.gold, top: 0xf2c060, mid: 0xfff0c8, ground: 0xf4ead2 };
+  const GLORY = { ...LOOKS.gold, top: 0x8a4a1a, mid: 0xe0a050, bot: 0xb07030, fog: [0xc08040, 20, 140], ground: 0xc9a46a };
   const LIB = { ...LAMPLIT, mid: 0x5a3426, key: [0xffc898, 1.7] };
 
   // Ganesha at his desk: x, z, the writing hand (k 0 still, 1 writing), the other hand on the leaves
@@ -132,12 +136,11 @@ export function createWorld({ aspect }) {
         reset(vyasa); place(vyasa, -1.3, -0.9, 0.55); express(vyasa, "calm", 1); arms(vyasa, 0.15, 0.05, 0.5, 0.35); gaze(vyasa, 0.3, 1.1, 0.6, 1);
       } },
     // 3 Brahma tells him: call on Ganesha. Brahma on his lotus, haloed; Vyasa bows before him
-    { t: B[2][0] - 0.35, z: 2, look: GLORY, cam: [[2.6, 2.7, 8.4], [2.3, 2.65, 7.6]], at: [[-0.2, 2.0, -2.4], [-0.2, 2.0, -2.4]], fov: 36, ease: E.out2,
+    { t: B[2][0] - 0.35, z: 2, look: GLORY, cam: [[1.2, 2.5, 9.2], [1.0, 2.45, 8.4]], at: [[0.7, 2.0, -1.8], [0.7, 2.0, -1.8]], fov: 36, ease: E.out2,
       act: (t) => {
         const t0 = B[2][0] - 0.35, call = ramp(t, at(2, 0.5), at(2, 0.7), E.antic);
-        halo.rays.rotation.z = t * 0.2;
-        show(brahma, vyasa);
-        reset(brahma); place(brahma, 0, -3.2, 0.25, 0.26); express(brahma, "joy", 0.8); arms(brahma, 0.3, 0.1, 0.35 + 1.1 * call, 0.15); gaze(brahma, 1.6, 2.0, -0.8, 1);
+        halo.rays.rotation.z = t * 0.2; bMotes.tick(t, 1); bLight.material.opacity = 0.45 + 0.08 * Math.sin(t * 2.2 + call * 3);
+        show(vyasa);
         reset(vyasa); place(vyasa, 1.7, -0.9, -2.3); pray(vyasa, ramp(t, t0, t0 + 0.8)); bow(vyasa, 0.3 * ramp(t, t0, t0 + 0.8, E.antic)); express(vyasa, "calm", 1);
       } },
     // 4 Ganesha agrees, one condition: close, one hand raised, the trunk lifting with pride
@@ -165,7 +168,7 @@ export function createWorld({ aspect }) {
         const t0 = B[5][0] - 0.35, up = ramp(t, at(5, 0.45), B[6][0], E.out);
         show(vyasa);
         reset(vyasa); place(vyasa, -1.3, -0.9, 0.1); express(vyasa, "joy", 0.7); arms(vyasa, 0.15, 0.05, 0.5 + 0.9 * ramp(t, t0 + 0.2, t0 + 1.0, E.antic), 0.2); gaze(vyasa, -0.7, 3.0, 1.5, 0.6);
-        knot.visible = true; knot.position.set(-0.9, 2.3 + 0.9 * up, -0.4); knot.rotation.set(t * 0.7, t * 1.1, 0); knot.scale.setScalar(0.3 + 0.7 * up);
+        knot.visible = true; knot.position.set(-1.9 + 0.9 * up, 1.6 + 1.4 * up, -0.2); knot.rotation.set(t * 0.7, t * 1.1, 0); knot.scale.setScalar(0.3 + 0.7 * up);
         knotGlow.visible = true; knotGlow.position.copy(knot.position); knotGlow.material.opacity = 0.32 * up;
       } },
     // 7 Ganesha's pen pauses to think: the knot hangs over the desk, trunk to his chin; Vyasa composes behind him
@@ -174,7 +177,7 @@ export function createWorld({ aspect }) {
         hermitage(t);
         const think = ramp(t, B[6][0] - 0.1, at(6, 0.25), E.antic), back = ramp(t, at(6, 0.62), at(6, 0.75));
         show(ganesha, vyasa);
-        writer(t, back); express(ganesha, "wonder", 0.6 * think * (1 - back)); poseTrunk(ganesha, 0.5 * think * (1 - back), 0.9, -1); arms(ganesha, 0.75 + 0.5 * think * (1 - back), 0.05, 1.0 + 0.08 * back * Math.sin(t * 11), 0.18); gaze(ganesha, 0.0, 3.2, -0.3, think * (1 - back));
+        writer(t, back); express(ganesha, "wonder", 0.6 * think * (1 - back)); poseTrunk(ganesha, 0.15 * think * (1 - back), 0.5 + 0.5 * think * (1 - back), 1); arms(ganesha, 0.75 + 0.5 * think * (1 - back), 0.05, 1.0 + 0.08 * back * Math.sin(t * 11), 0.18); gaze(ganesha, 0.0, 3.2, -0.3, think * (1 - back));
         reset(vyasa); place(vyasa, -1.4, -1.8, 0.4); express(vyasa, "joy", 1); arms(vyasa, 0.15, 0.05, 0.6 + 0.35 * Math.max(0, Math.sin(t * 2.4)), 0.2); gaze(vyasa, 0.3, 1.6, -0.25, 1);
         knot.visible = true; knot.position.set(1.1, 2.75, 0.3); knot.rotation.set(t * 0.7, t * 1.1, 0); knot.scale.setScalar(1 - back);
         knotGlow.visible = true; knotGlow.position.copy(knot.position); knotGlow.material.opacity = 0.3 * (1 - back);
@@ -204,11 +207,11 @@ export function createWorld({ aspect }) {
     pile.visible = true; sheet.visible = true;
     knot.visible = false; knotGlow.visible = false; mindGlow.visible = false;
     words.tick(t, 0); mind.tick(t, 0); lDust.tick(t, 0);
-    halo.rays.rotation.z = 0;
+    halo.rays.rotation.z = 0; bMotes.tick(t, 0);
     for (const d of actors) setEyes(d, 1);
     s.act(t, u, lt);
     actors.forEach((a, k) => { if (a.root.visible) idle(a, t, k); });
     st.apply(s, u, s.lookAt ? s.lookAt(t) : undefined, t);
   }
-  return { scene: st.scene, camera: st.camera, poseAt };
+  return { scene: st.scene, camera: st.camera, poseAt, cast: [["Ganesha", ganesha], ["Vyasa", vyasa]] };
 }

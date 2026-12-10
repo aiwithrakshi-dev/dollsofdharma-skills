@@ -285,3 +285,11 @@ that will not yield is shipped and named in the report: at worst it is one poppe
 - Anything a shot moves, hides, recolours or scales that is not a doll (a prop, a light, a garland on a doll) is put
   back at the top of `poseAt`, next to the lines that hide the cast and open their eyes.
 - No `Math.random()` and no clock inside `poseAt`: use `hash(i, k)` and `t`.
+
+### PHYSICS: nothing passes through anything (10 Dec 2026)
+
+`./dod stage` now also fails a reel when a probe passes into a solid it does not belong to: a doll's hands, trunk and
+tusk tips into its own skirt, torso or belly; any doll's hands, head or hem into another doll's body; and any of them
+into a standing prop (a box or cylinder that rises from the ground: desks, thrones, altars, pillars, walls). Fix it in
+the story (move the doll, the prop or the camera's subject) before a render. Ganesha's trunk hangs under gravity
+(idle() turns its root forward by the head's pitch), so it never swings back into his belly when he looks down.

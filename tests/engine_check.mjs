@@ -86,9 +86,9 @@ globalThis.document = globalThis.document || { createElement: () => ({ width: 1,
 // Ganesha: a trunk that bends and comes back, ears that fan, a tusk that breaks, all put back by reset(), and idle()
 // a function of time only (Day 8)
 { const g = dolls.makeGanesha({ scale: 1.1 });
-  if (!(g.trunk && g.trunk.length === 8 && g.ears.length === 2 && g.tusks.tipL && g.tusks.R && g.belly)) fail("makeGanesha: a trunk of eight segments, two ears, two tusks and a belly");
+  if (!(g.trunk && g.trunk.length === 14 && g.ears.length === 2 && g.tusks.tipL && g.tusks.R && g.belly)) fail("makeGanesha: a trunk of fourteen segments, two ears, two tusks and a belly");
   if (g.face.lips.visible) fail("makeGanesha: the doll's own mouth is put away under the trunk");
-  const tip = () => { g.root.updateMatrixWorld(true); const v = g.trunk[7].getWorldPosition(new (g.root.position.constructor)()); return v; };
+  const tip = () => { g.root.updateMatrixWorld(true); const v = g.trunk[g.trunk.length - 1].getWorldPosition(new (g.root.position.constructor)()); return v; };
   stage.reset(g); const rest = tip();
   dolls.poseTrunk(g, 1, 0.2, 1); const up = tip();
   if (!(up.y > rest.y + 0.8)) fail("poseTrunk: lift 1 must raise the trunk well above its rest, got " + rest.y + " -> " + up.y);

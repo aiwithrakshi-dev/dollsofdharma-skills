@@ -27,9 +27,10 @@ in headless Chrome); ffmpeg does audio and video. Start any session with:
 4. **Facts first:** read the story in its source before scripting; never state tradition as scripture. See `references/research-and-script.md`.
 5. **No harm on screen:** deaths, drownings and violence are staged by cutting away, light, silhouette or reaction.
 6. **Every shot is looked at** in a contact sheet before rendering, and every finished reel again in the audit.
-7. **Three files per Drive day folder:** script, Instagram caption, video. Nothing is called done until the audit lists them there.
+7. **Five files per Drive day folder:** script, Instagram caption, video, character sheet, storyboard. Nothing is called done until the audit lists them there.
 8. **Spend carefully:** one narration take per reel; reuse the series theme; never repeat a paid generation call as a retry.
-9. **Leave it better:** each run makes at least one engine upgrade, logs it in `learnings/LEARNINGS.md`, and commits.
+9. **Respect first:** every character is checked in a character sheet against its traditional image before narration or render is spent; nothing may read as vulgar from any angle; a deity the engine cannot build faithfully is shown as light or symbol. See `references/iconography.md`.
+10. **Leave it better:** each run makes at least one engine upgrade, logs it in `learnings/LEARNINGS.md`, and commits.
 
 ## The stages of a day N
 
@@ -38,6 +39,7 @@ in headless Chrome); ffmpeg does audio and video. Start any session with:
 | 1 | Content research | `./dod info N`, then read each story in its source | `references/research-and-script.md` |
 | 2 | Fact checking | check the script line by line; write `days/dayNNN/research/<code>.txt` | same |
 | 3 | Script, hooks, captions | `./dod new N`; edit `days/dayNNN/films.py`; `./dod lint N` | same |
+| 3b | Pre-production: character sheet and storyboard | `./dod cast N <code>` (every character alone, four views and the face), check each against `references/iconography.md`, fix; after narration `./dod storyboard N <code>` | `references/iconography.md` |
 | 4 | Audio generation | ElevenLabs narration to `work/dayNNN/audio/<code>_take1.mp3` | `references/audio.md` |
 | 5 | Music | `./dod audio N <code>` mixes voice and theme | same |
 | 6 | Backgrounds | build each shot's set in `days/dayNNN/stories/<code>.js` | `references/story-authoring.md` |

@@ -277,5 +277,5 @@ export function createWorld({ aspect }) {
     actors.forEach((a, k) => { if (a.root.visible) idle(a, t, k); });
     st.apply(s, u, s.lookAt ? s.lookAt(t) : undefined, t);
   }
-  return { scene: st.scene, camera: st.camera, poseAt };
+  return { scene: st.scene, camera: st.camera, poseAt, cast: [["Pandu", pandu], ["Pandu as ascetic", ascetic], ["Sage Kindama", kindama], ["Kindama's wife", wife], ["Kunti", kunti], ["Madri", madri]] };
 }

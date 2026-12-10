@@ -197,14 +197,81 @@ function look(world, cast, t) {
 
 // ---- run ----
 const tag = story.READY || path.basename(projectDir);
+
+// ---- physics: nothing passes through anything (owner, 10 Dec 2026: Ganesha's trunk went into his belly) ----
+// Solid volumes ("containers"): a doll's skirt, torso, head and belly, and every box or cylinder prop that stands up
+// from the ground (furniture, pillars, walls, altars). Probes: hands, trunk segments, tusk tips, and points round each
+// doll's head and hem. A probe whose centre is well inside a solid it does not belong to is a fault; for a doll's own
+// body only the trunk, the tusks and the hands are probed (an arm resting on the body is contact, not overlap).
+const BODY = new Set(["skirt", "torso", "head", "belly"]);
+const lp = new THREE.Vector3(), wp = new THREE.Vector3();
+function inside(mesh, p, shrink) {
+  const g = mesh.geometry, q = mesh.worldToLocal(lp.copy(p)), P = g.parameters || {};
+  if (g.type === "SphereGeometry") { if ((P.thetaLength ?? Math.PI) < Math.PI - 1e-3 || (P.phiLength ?? 2 * Math.PI) < 2 * Math.PI - 1e-3) return false; return q.length() < P.radius * shrink; }
+  if (g.type === "BoxGeometry") return Math.abs(q.x) < (P.width / 2) * shrink && Math.abs(q.y) < (P.height / 2) * shrink && Math.abs(q.z) < (P.depth / 2) * shrink;
+  if (g.type === "CylinderGeometry") { if (Math.abs(q.y) > (P.height / 2) * shrink) return false; const u = (q.y + P.height / 2) / P.height; return Math.hypot(q.x, q.z) < (P.radiusBottom + (P.radiusTop - P.radiusBottom) * u) * shrink; }
+  if (g.type === "LatheGeometry") {
+    const pts = P.points; const r = Math.hypot(q.x, q.z);
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; const lo = Math.min(a.y, b.y), hi = Math.max(a.y, b.y); if (q.y >= lo && q.y <= hi && hi > lo) { const u = (q.y - a.y) / (b.y - a.y); return r < (a.x + (b.x - a.x) * u) * shrink && q.y > pts[0].y + 0.02 && q.y < pts[pts.length - 1].y - 0.02; } }
+    return false;
+  }
+  return false;
+}
+function propSolids(world, cast) {
+  const list = [];
+  for (const o of solids(world)) {
+    if (partOf(o, cast)) continue;
+    const t = o.geometry && o.geometry.type;
+    if (t !== "BoxGeometry" && t !== "CylinderGeometry") continue;
+    const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3());
+    if (sz.y < 0.15 || b.max.y < 0.2) continue; // the ground, rugs, carpets
+    list.push(o);
+  }
+  return list;
+}
+function physics(world, cast) {
+  const faults = [];
+  const vis = cast.filter((d) => shown(d.root));
+  const bodies = new Map(), probes = new Map();
+  for (const d of vis) {
+    const bod = [], pr = [];
+    d.root.traverse((o) => {
+      if (!shown(o)) return;
+      const part = partName(o);
+      if (o.isMesh && BODY.has(part)) bod.push(o);
+      if (o.isMesh && part === "hand") pr.push({ p: o.getWorldPosition(new THREE.Vector3()), what: "a hand", own: true });
+      if (part === "trunk") { // the joint and the middle of the segment: the trunk's surface, not only its line, must stay clear
+        const a = o.getWorldPosition(new THREE.Vector3()), m = new THREE.Vector3(0, -0.037, 0); o.localToWorld(m);
+        pr.push({ p: a, what: "the trunk", own: true }, { p: m, what: "the trunk", own: true }); }
+      if (part === "tusk") { const tip = new THREE.Vector3(0, -0.2, 0); o.localToWorld(tip); pr.push({ p: tip, what: "a tusk", own: true }); }
+    });
+    // points round the head and the hem, for dolls walking into each other or into furniture
+    const head = bod.find((m) => partName(m) === "head"), skirt = bod.find((m) => partName(m) === "skirt");
+    if (head) { head.getWorldPosition(wp); pr.push({ p: wp.clone(), what: "its head", own: false }); }
+    if (skirt) for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2, q = new THREE.Vector3(Math.cos(a) * 0.5, 0.3, Math.sin(a) * 0.5); skirt.localToWorld(q); pr.push({ p: q, what: "its body", own: false }); }
+    bodies.set(d, bod); probes.set(d, pr);
+  }
+  const props = propSolids(world, cast);
+  for (const d of vis) {
+    for (const pr of probes.get(d)) {
+      if (pr.own) for (const m of bodies.get(d)) if (!(pr.what === "the trunk" && partName(m) === "head") && inside(m, pr.p, pr.what === "the trunk" ? 1.15 : 0.88) && !(pr.what === "a hand" && partName(m) !== "belly" && partName(m) !== "head")) faults.push({ who: d, detail: `${pr.what} passes into its own ${partName(m)}` });
+      for (const e of vis) if (e !== d) for (const m of bodies.get(e)) if (inside(m, pr.p, 0.85)) faults.push({ who: d, detail: `${pr.what} passes into doll ${e.n}'s ${partName(m)}` });
+      for (const m of props) if (inside(m, pr.p, 0.9)) faults.push({ who: d, detail: `${pr.what} passes into ${describe(m, cast)}` });
+    }
+  }
+  return faults;
+}
+
 let world;
 try { world = build(); } catch (e) { console.log(`stage check: ${tag}\nPOSE    FAIL: the world could not be built: ${(e && e.stack) || e}`); process.exit(1); }
 const cast = castOf(world);
-const crashes = [], frames = [], notes = [];
+const crashes = [], frames = [], notes = [], phys = [];
 for (const t of times) {
   try { world.poseAt(t); } catch (e) { crashes.push({ t, text: String((e && e.stack) || e).split("\n").slice(0, 3).join(" | ") }); frames.push(null); continue; }
   frames.push(snapshot(world));
   for (const n of look(world, cast, t)) notes.push({ t, ...n });
+  world.scene.updateMatrixWorld(true);
+  for (const f of physics(world, cast)) phys.push({ t, ...f });
 }
 
 // The same frames again in a fresh world and in another order: any difference is state that leaks between frames.
@@ -267,6 +334,15 @@ for (const kind of ["EMPTY", "CUT", "HIDDEN", "CAPTION"]) {
   }
 }
 lines.sort((a, b) => a.t0 - b.t0 || a.kind.localeCompare(b.kind));
+{
+  const g = new Map();
+  for (const f of phys) { const k = f.who.n + "|" + f.detail; if (!g.has(k)) g.set(k, []); g.get(k).push(f.t); }
+  if (!g.size) console.log("PHYSICS ok: nothing passes through anything");
+  else {
+    console.log(`PHYSICS FAIL: ${g.size} overlap${g.size > 1 ? "s" : ""} (a body, a trunk or a hand passing through another body or a prop)`);
+    for (const [k, ts] of g) { const [n, detail] = k.split("|"); console.log(`  ${(span(ts[0], ts[ts.length - 1]) + " s").padEnd(13)} doll ${n}: ${detail} (${ts.length} frame${ts.length > 1 ? "s" : ""})`); used.add(Number(n)); }
+  }
+}
 if (!lines.length) console.log("STAGING ok: nothing to note");
 else {
   console.log(`STAGING ${lines.length} note${lines.length > 1 ? "s" : ""}: look at these moments in the contact sheet (some may be meant)`);
@@ -285,4 +361,4 @@ else {
   console.log(`  sheet of these moments: ./dod sheets ${process.env.DOD_STAGE_LABEL || "N <code>"} ${at}`);
 }
 if (used.size) console.log("  the dolls, numbered in the order the story makes them: " + cast.filter((d) => used.has(d.n)).map((d) => `${d.n} = skin ${d.skin}, scale ${fmt(d.root.scale.x)}`).join("; "));
-process.exit(crashes.length || leaks.length ? 1 : 0);
+process.exit(crashes.length || leaks.length || phys.length ? 1 : 0);

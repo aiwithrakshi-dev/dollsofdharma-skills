@@ -11,6 +11,8 @@
   dod pauses N code [take]        where the voice pauses inside each line, as fractions: the u0/u1 of split captions
   dod project N code [--audio]    build the HyperFrames project of one reel
   dod stage N code                pose the story every half second without a browser: crashes, leaking state, staging notes
+  dod cast N code                 character sheet: every character alone, four views (before narration and render)
+  dod storyboard N code           storyboard: two labelled frames per spoken line
   dod sheets N code [t1,t2,...]   contact sheet of the project at the given seconds (default: every caption)
   dod render N code [--segs "20 30"] [--force]   render in 10 s pieces, join, add the mix
   dod verify N [code]             quick format check of finished reels
@@ -47,6 +49,8 @@ def main(argv=None):
     p = sub.add_parser("stage"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES)
     p = sub.add_parser("sheets"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES); p.add_argument("times", nargs="?")
     p.add_argument("--cols", type=int, default=5); p.add_argument("--width", type=int, default=360); p.add_argument("--out")
+    p = sub.add_parser("cast"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES)
+    p = sub.add_parser("storyboard"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES)
     p = sub.add_parser("render"); p.add_argument("n", type=int); p.add_argument("code", choices=core.CODES); p.add_argument("--segs"); p.add_argument("--force", action="store_true")
     p = sub.add_parser("verify"); p.add_argument("n", type=int); p.add_argument("code", nargs="?", choices=core.CODES)
     p = sub.add_parser("pack"); p.add_argument("n", type=int); p.add_argument("--video-copy", action="store_true"); p.add_argument("--redo", action="store_true"); p.add_argument("--code", choices=("mb", "rm", "hs"))
@@ -82,6 +86,10 @@ def main(argv=None):
         return 0 if hf.stage(a.n, a.code) else 1
     elif a.cmd == "sheets":
         hf.sheets(a.n, a.code, [float(t) for t in a.times.split(",")] if a.times else None, a.cols, a.width, a.out)
+    elif a.cmd == "cast":
+        hf.cast(a.n, a.code)
+    elif a.cmd == "storyboard":
+        hf.storyboard(a.n, a.code)
     elif a.cmd == "render":
         return 0 if hf.render(a.n, a.code, a.segs.split() if a.segs else None, a.force) else 1
     elif a.cmd == "verify":

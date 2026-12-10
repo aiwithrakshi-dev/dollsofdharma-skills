@@ -175,9 +175,12 @@ def run(n, drive_json=None, ssim=True):
             cp = [f for f in files if t(f).startswith(f"Day {n:03d} Instagram caption") and "document" in f.get("mimeType", "")]
             vd = [f for f in files if t(f).startswith(f"Day {n:03d} Video") and f.get("mimeType", "").startswith("video/")]
             size_ok = bool(vd) and meta and meta.get("copy_size") is not None and str(vd[0].get("fileSize")) == str(meta["copy_size"])
-            ok = len(sc) == 1 and len(cp) == 1 and len(vd) == 1 and size_ok and len(files) == 3
+            cs = [f for f in files if t(f).startswith(f"Day {n:03d} Character sheet")]
+            sb = [f for f in files if t(f).startswith(f"Day {n:03d} Storyboard")]
+            sup = [f for f in files if "superseded" in t(f)]  # earlier versions the owner keeps
+            ok = len(sc) == 1 and len(cp) == 1 and len(vd) == 1 and size_ok and len(cs) == 1 and len(sb) == 1 and len(files) - len(sup) == 5
             rows.append(dict(check="Saved in Drive day folder", status="PASS" if ok else "FAIL",
-                             detail=f"{len(files)} files: script {len(sc)}, caption {len(cp)}, video {len(vd)}"
+                             detail=f"{len(files)} files: script {len(sc)}, caption {len(cp)}, video {len(vd)}, character sheet {len(cs)}, storyboard {len(sb)}"
                              + (f", video {int(vd[0].get('fileSize', 0)) / 1e6:.2f} MB {'matches' if size_ok else 'does NOT match'} the local copy" if vd else "")))
         bad = [x for x in rows if x["status"] == "FAIL"]
         warn = [x for x in rows if x["status"] == "WARN"]

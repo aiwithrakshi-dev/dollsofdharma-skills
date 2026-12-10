@@ -96,7 +96,7 @@ export function createWorld({ aspect }) {
         const ask = ramp(t, 2.6, 3.6, E.antic);
         show(visva, dasha);
         reset(visva); place(visva, 0, -7.6, 0); express(visva, "stern", ramp(t, 2.5, 3.3)); arms(visva, 0.25, 0.05, 0.35 + 1.15 * ask, 0.12); gaze(visva, 0.8, 2.2, 0.5, 1);
-        reset(dasha); place(dasha, -0.4, -12.6, 0.1); express(dasha, "calm", 1);
+        reset(dasha); place(dasha, -0.4, -11.9, 0.1); express(dasha, "calm", 1);
       } },
     // 1 Dasharatha welcomes him, hands joined, and promises anything: the king close, the sage a blur beyond
     { t: B[1][0] - 0.35, z: 0, look: HALL, keyDir: KEY, cam: [[-0.6, 2.2, -2.6], [-0.5, 2.25, -3.4]], at: [[0.3, 1.8, -11.4], [0.3, 1.8, -11.4]], fov: 36, ease: E.out2,
@@ -105,7 +105,7 @@ export function createWorld({ aspect }) {
         const t0 = B[1][0] - 0.35, j = ramp(t, t0 + 0.3, t0 + 1.2, E.antic), open = ramp(t, at(1, 0.55), at(1, 0.75), E.antic);
         show(dasha, rama);
         reset(dasha); place(dasha, 0.3, -11.4, 0.15); express(dasha, "laugh", 0.55 * j); if (open > 0) arms(dasha, 0.6 + 0.4 * open, 0.2 + 0.7 * open, 0.6 + 0.4 * open, 0.2 + 0.7 * open); else pray(dasha, j); bow(dasha, 0.12 * j);
-        reset(rama); place(rama, 2.1, -12.4, -0.35); express(rama, "joy", 1); gaze(rama, 0.3, 2.4, -11.4, 1);
+        reset(rama); place(rama, 2.1, -11.8, -0.35); express(rama, "joy", 1); gaze(rama, 0.3, 2.4, -11.4, 1);
       } },
     // 2 the sage's words: his sacrifice at night, two rakshasa shapes rising behind the flames
     { t: B[2][0] - 0.35, z: 1, look: NIGHT, keyDir: [0.2, 0.5, 0.84], cam: [[0.3, 2.4, 11.2], [0.25, 2.3, 10.0]], at: [[0, 2.3, -3.4], [0, 2.4, -3.4]], fov: 36, ease: E.out2,
@@ -121,8 +121,8 @@ export function createWorld({ aspect }) {
       act: (t) => {
         hallOn(t);
         show(rama, dasha);
-        reset(rama); place(rama, 1.2, -12.2, -0.2); express(rama, "wonder", ramp(t, at(2, 0.7), at(2, 0.9)) * 0.6); gaze(rama, 0.5, 2.3, -7.4, 1);
-        reset(dasha); place(dasha, -0.7, -12.6, 0.3); express(dasha, "fear", ramp(t, at(2, 0.75), at(2, 1))); gaze(dasha, 0.5, 2.3, -7.4, 1);
+        reset(rama); place(rama, 1.2, -11.7, -0.2); express(rama, "wonder", ramp(t, at(2, 0.7), at(2, 0.9)) * 0.6); gaze(rama, 0.5, 2.3, -7.4, 1);
+        reset(dasha); place(dasha, -0.7, -11.9, 0.3); express(dasha, "fear", ramp(t, at(2, 0.75), at(2, 1))); gaze(dasha, 0.5, 2.3, -7.4, 1);
       } },
     // 4 the king goes pale and pleads: close on his face, the light drains
     { t: B[3][0] - 0.3, z: 0, look: PALE, lookAt: (t) => mixLook(HALL, PALE, ramp(t, B[3][0], at(3, 0.3))), keyDir: KEY, cam: [[0.2, 2.4, -4.6], [0.15, 2.35, -5.6]], at: [[0, 2.1, -11.6], [0, 2.1, -11.6]], fov: 34, ease: E.out2,
@@ -151,7 +151,7 @@ export function createWorld({ aspect }) {
         show(visva, dasha, rama);
         reset(visva); place(visva, 0.9, -7.8, Math.PI - 0.2); express(visva, "anger", 1); arms(visva, 0.5, 0.25, 1.4, 0.1);
         reset(dasha); place(dasha, -0.6, -11.8, 0.2); express(dasha, "fear", 1); arms(dasha, 0.6, 0.5, 0.6, 0.5);
-        reset(rama); place(rama, 1.3, -12.2, -0.2); express(rama, "fear", 0.7);
+        reset(rama); place(rama, 1.3, -11.7, -0.2); express(rama, "fear", 0.7);
       } },
     // 7 and even the gods grow afraid: three gods in the clouds look down
     { t: at(5, 0.5), z: 2, look: HEAVEN, cam: [[0.3, 3.0, 8.6], [0.25, 2.9, 7.8]], at: [[0, 2.1, -1.6], [0, 2.05, -1.6]], fov: 36, ease: E.out2,
@@ -215,5 +215,5 @@ export function createWorld({ aspect }) {
     actors.forEach((a, k) => { if (a.root.visible) idle(a, t, k); });
     st.apply(s, u, s.lookAt ? s.lookAt(t) : undefined, t);
   }
-  return { scene: st.scene, camera: st.camera, poseAt };
+  return { scene: st.scene, camera: st.camera, poseAt, cast: [["Dasharatha", dasha], ["Vishvamitra", visva], ["Vasistha", vasi], ["Rama", rama], ["Lakshmana", laks], ["Maricha (rakshasa)", maricha], ["A god of heaven", gods[0]]] };
 }

@@ -113,6 +113,8 @@ function arm(side, skin, y) {
   const bangle = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.025, 6, 14), GOLD);
   bangle.rotation.x = Math.PI / 2;
   bangle.position.y = -0.5;
+  hand.userData.part = "hand";
+  a.userData.part = "arm";
   g.add(a, hand, bangle);
   g.rotation.z = side * 0.22;
   g.userData.rest = side * 0.22;
@@ -252,6 +254,8 @@ export function makeDoll(o) {
     ],
     o.upper ? lacquer(o.upper) : skin,
   );
+  lower.userData.part = "skirt";
+  torso.userData.part = "torso";
   squash.add(lower, hem, sash, torso);
 
   const necklace = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.045, 8, 22), GOLD);
@@ -274,7 +278,9 @@ export function makeDoll(o) {
   squash.add(neck);
   const head = new THREE.Group();
   neck.add(head);
-  head.add(ball(0.42, skin));
+  const skull = ball(0.42, skin);
+  skull.userData.part = "head";
+  head.add(skull);
   const hairMat = o.hair ? lacquer(o.hair) : INK;
   const hair = new THREE.Mesh(capGeo, hairMat);
   hair.scale.setScalar(0.44);
@@ -429,7 +435,7 @@ export function makeMonkey(o = {}) {
 // ears. idle() in stage.js sways the trunk and fans the ears a little, from the pose the shot set, and reset() puts
 // the trunk, the ears and the tusk back. The doll's own mouth is under the trunk, so it is put away: the eyes and
 // brows carry his moods. Options: skin, lower, upper (bare skin if not given), hem, band, sashAcross, tusk, scale.
-const TRUNK_N = 8, TRUNK_L = 0.128;
+const TRUNK_N = 14, TRUNK_L = 0.074;
 export function makeGanesha(o = {}) {
   const sk = o.skin || 0xf2a77a;
   const d = makeDoll({ skin: sk, hair: sk, lower: o.lower || C.vermilion, upper: o.upper || sk, hem: o.hem, band: o.band, sashAcross: o.sashAcross, tilak: "line", scale: o.scale || 1 });
@@ -449,40 +455,69 @@ export function makeGanesha(o = {}) {
     d.head.add(hinge);
     return hinge;
   });
-  // the tusks: ivory cones pointing forward and down from beside the trunk; the left one can lose its tip
+  // The face of an elephant, as in temple images (owner, 10 Dec 2026: the first trunk read as something it must never
+  // look like). The trunk grows out of a broad bridge between the eyes, hangs long and thick down over the chest, tapers
+  // the whole way and curls to his left at the tip. Skin colour only: no coloured rings, no ball on the tip. Two small
+  // curved ivory tusks come out at the sides of the trunk's root, pointing down and outward, never forward.
+  const bridge = ball(1, S, 0, -0.04, 0.33); bridge.scale.set(0.2, 0.24, 0.14);
+  d.head.add(bridge);
+  const lip = ball(1, lacquer(o.lip || 0xe58a72), 0, -0.3, 0.27); lip.scale.set(0.1, 0.045, 0.07); // lower lip under the trunk
+  d.head.add(lip);
   const tusks = {};
   for (const sx of [-1, 1]) {
     const g = new THREE.Group();
-    g.position.set(sx * 0.15, -0.2, 0.32);
-    g.rotation.set(-1.05, 0, sx * 0.3);
-    const stub = cyl(0.046, 0.056, 0.13, IV, 0, -0.065, 0, 12);
-    const tip = cyl(0.01, 0.046, 0.25, IV, 0, -0.255, 0, 12);
-    tip.rotation.x = -0.12;
-    const scar = ball(0.047, lacquer(0xe9dcc4), 0, -0.13, 0); scar.scale.y = 0.35; scar.visible = false;
-    g.add(stub, tip, scar);
+    g.position.set(sx * 0.14, -0.19, 0.36);
+    g.rotation.set(-1.05, 0, sx * 0.35); // forward and down, a little out: never sideways like horns, never into the chest
+    const root = ball(0.042, IV, 0, 0, 0);
+    const stub = cyl(0.04, 0.034, 0.08, IV, 0, -0.04, 0, 16);
+    const tip = cyl(0.034, 0.006, 0.12, IV, 0, -0.14, 0, 16);
+    const scar = ball(0.035, lacquer(0xe9dcc4), 0, -0.08, 0); scar.scale.y = 0.35; scar.visible = false;
+    g.add(root, stub, tip, scar);
     g.userData.part = "tusk";
     d.head.add(g);
     if (sx > 0) { tusks.L = g; tusks.tipL = tip; tusks.scarL = scar; } else tusks.R = g;
   }
-  // the trunk: a chain of turned segments, each hinged at the end of the one before
+  // four arms, as in his images: the two raised behind hold the noose (pasha) and the goad (ankusha)
+  const upper = [];
+  for (const sx of [-1, 1]) {
+    const a = arm(sx, S, 1.62);
+    a.position.z = -0.12;
+    a.rotation.set(-0.35, 0, sx * 1.05);
+    a.userData.rest = sx * 1.05;
+    if (sx > 0) {
+      const noose = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.018, 8, 24), lacquer(0xc98a3a)); noose.position.set(0, -0.74, 0.02);
+      a.add(noose);
+    } else {
+      const goad = new THREE.Group();
+      goad.add(cyl(0.018, 0.018, 0.5, GOLD, 0, 0, 0, 8));
+      const hook = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.016, 6, 14, Math.PI * 1.2), GOLD); hook.position.set(0.07, 0.25, 0);
+      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.12, 10), GOLD); spike.position.y = 0.3;
+      goad.add(hook, spike); goad.position.set(0, -0.7, 0.04);
+      a.add(goad);
+    }
+    d.squash.add(a);
+    upper.push(a);
+  }
+  // the trunk: a chain of tapering turned segments, each hinged at the end of the one before
   const trunk = [];
   let parent = d.head;
+  const rad = (k) => 0.135 - 0.1 * Math.pow(k / TRUNK_N, 0.85);
   for (let i = 0; i < TRUNK_N; i++) {
-    const r0 = 0.125 - 0.0095 * i, r1 = 0.125 - 0.0095 * (i + 1);
+    const r0 = rad(i), r1 = rad(i + 1);
     const j = new THREE.Group();
-    j.position.set(0, i === 0 ? -0.07 : -TRUNK_L, i === 0 ? 0.36 : 0);
-    j.add(ball(r0, S), cyl(r0, r1, TRUNK_L, S, 0, -TRUNK_L / 2, 0, 14));
-    if (i % 2 === 1) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r0 * 0.98, 0.008, 5, 16), PINK); ring.rotation.x = Math.PI / 2; ring.position.y = -TRUNK_L * 0.5; j.add(ring); }
+    j.position.set(0, i === 0 ? -0.1 : -TRUNK_L, i === 0 ? 0.37 : 0);
+    j.add(ball(r0, S), cyl(r0, r1, TRUNK_L, S, 0, -TRUNK_L / 2, 0, 16));
     j.userData.part = "trunk";
     parent.add(j);
     trunk.push(j);
     parent = j;
   }
-  parent.add(ball(0.05, PINK, 0, -TRUNK_L, 0.01));
+  parent.add(ball(rad(TRUNK_N) * 1.05, S, 0, -TRUNK_L, 0));
   // the pot belly
   const belly = ball(1, S, 0, 1.13, 0.15); belly.scale.set(0.48, 0.42, 0.4);
+  belly.userData.part = "belly";
   d.squash.add(belly);
-  Object.assign(d, { trunk, ears, tusks, belly, elephant: true });
+  Object.assign(d, { trunk, ears, tusks, belly, upperArms: upper, elephant: true });
   poseTrunk(d);
   fanEars(d, 0);
   return d;
@@ -494,10 +529,16 @@ export function makeGanesha(o = {}) {
 export function poseTrunk(d, lift = 0, curl = 0.5, side = 1, sway = 0) {
   if (!d.trunk) return;
   d.trunkPose = { lift, curl, side };
+  const N = d.trunk.length;
   d.trunk.forEach((j, i) => {
-    const w = i / (TRUNK_N - 1);
-    const rx = (i === 0 ? -0.32 : -0.03) - lift * (i < 4 ? 0.44 : 0.2) - curl * 0.62 * w * w;
-    const rz = side * (0.05 + 0.34 * curl) * w * w + sway * 0.09 * (0.3 + w);
+    // rest (owner, 10 Dec 2026: it must never pass into the belly): the root leans out and down at about 45 degrees
+    // for six segments, turns straight down in front of the pot belly, and the last four segments curl out to his
+    // left and up. The path clears the belly by the trunk's own thickness; the PHYSICS stage check proves it.
+    let rx = i === 0 ? -1.0 : i === 6 ? 0.88 : 0;
+    const tip = i >= N - 4 ? 1 : 0;
+    rx -= tip * curl * 0.42;
+    rx -= lift * (i === 0 ? 0.9 : i < 7 ? 0.18 : 0.12);
+    const rz = tip * side * curl * 0.62 + sway * 0.05 * (i < 6 ? 0.3 : 1);
     j.rotation.set(rx, 0, rz);
   });
 }
