@@ -40,7 +40,7 @@ def doctor():
         t = core.ENGINE / "themes" / f"{code}.mp3"
         gid = core.series(code)["theme_generation_id"]
         add(f"theme {code}", t.exists(), "ok" if t.exists() else "missing",
-            f"ElevenLabs creative_get_generations for generation {gid}, then curl the preview_url to {t}")
+            f"ElevenLabs creative_get_generations on flow PpQyq3UShj8WnoOMICOJ for generation {gid}, then curl the preview_url to {t}")
     rows_ = core.calendar_rows()
     add("calendar", len(rows_) == 3 * core.total_days(), f"{len(rows_)} rows, {sum(1 for r in rows_ if r['script'])} scripted", "restore data/calendar.json from git")
     F = core.folders()

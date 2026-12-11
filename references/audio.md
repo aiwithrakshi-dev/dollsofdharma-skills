@@ -48,7 +48,8 @@ Each series has one 60 s instrumental theme, reused every day so the series has 
 are not committed; `dod new` copies them into the day's audio folder as `<code>_score_raw.mp3`.
 
 If a theme file is missing: `creative_get_generations` on the generation id in `data/config.json`
-(`series.<code>.theme_generation_id`) gives a download link at no cost. Generate a new track (music node,
+(`series.<code>.theme_generation_id`), on the flow `PpQyq3UShj8WnoOMICOJ` ("Day 1 reels (4 Dec): narration and series
+themes", the tool needs the flow), gives a download link at no cost. Generate a new track (music node,
 `eleven_music_v2_5`, 60 s, instrumental, about 1,600 credits) only if that fails or the owner asked for new music.
 
 ## Mix

@@ -30,6 +30,10 @@ def plan(now, prog, start, total=400):
     build += [(n, "missed earlier day") for n in range(1, max(1, min(due, total + 1))) if not done(n)]
     if 1 <= due + 1 <= total and not done(due + 1):
         build.append((due + 1, "build ahead (posts the day after)"))
+    elif not build and 1 <= due + 2 <= total and not done(due + 2):
+        # Every nightly run makes one day's three reels (owner's task text). When the day after the due day is already
+        # made (a day built by hand, or a night that built ahead), build the next one, so a night is never idle.
+        build.append((due + 2, "build ahead (two days in hand: the day after is already made)"))
 
     def left(hour):
         return round((next5.replace(hour=hour) - now).total_seconds() / 3600, 2)

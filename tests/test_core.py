@@ -101,11 +101,34 @@ class Planner(unittest.TestCase):
         p = plan.plan(at(2026, 12, 4, 23, 38), {"1": {"status": "done"}, "2": {"status": "partial"}}, START)
         self.assertEqual([n for n, _ in p["build"]], [2, 3])
 
+    def test_a_night_is_never_idle(self):
+        """12 Dec 2026: Days 9 and 10 were made, so the 01:00 run builds Day 11 (two days in hand)."""
+        prog = {str(n): {"status": "done", "audit_sent": "x"} for n in range(1, 11)}
+        p = plan.plan(at(2026, 12, 12, 1, 0), prog, START)
+        self.assertEqual(p["due"], 9)
+        self.assertEqual([n for n, _ in p["build"]], [11])
+        prog["11"] = {"status": "done"}
+        p = plan.plan(at(2026, 12, 12, 1, 0), prog, START)
+        self.assertEqual(p["build"], [])
+
     def test_finished(self):
         prog = {str(n): {"status": "done"} for n in range(1, 401)}
         p = plan.plan(at(2028, 1, 7, 23, 38), prog, START)
         self.assertTrue(p["finished"])
         self.assertEqual(p["build"], [])
+
+
+class ProvisionalBeats(unittest.TestCase):
+    def test_lines_fill_the_reel_in_order(self):
+        """Before narration (pre-production sheets) the beats come from word counts and fit 0.25 s to 58.4 s."""
+        B = project.provisional_beats(["one two three", "four", "five six", "seven eight nine ten?"])
+        self.assertEqual(len(B), 4)
+        self.assertAlmostEqual(B[0][0], 0.25)
+        self.assertAlmostEqual(B[-1][1], 58.4, places=2)
+        for (a, b), (c, d) in zip(B, B[1:]):
+            self.assertLess(a, b)
+            self.assertLess(b, c)
+        self.assertGreater(B[3][1] - B[3][0], B[1][1] - B[1][0])
 
 
 class Day1(unittest.TestCase):

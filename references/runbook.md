@@ -14,6 +14,8 @@ the calls you took in the report. Do not stop between stages: the run is one pie
    generation id) until it says Ready. On a machine that has never rendered, `./dod selftest` proves the renderer works.
 3. `./dod tonight`: the due day (the one that posts at the next 05:00), what to build and in which order, hours left.
    Normally the due day was made last night and tonight builds the day after it.
+   When the day after the due day is already made too (a day built by hand, or a night that built ahead), `tonight`
+   lists the next one (two days in hand), so every run makes one day's three reels (12 Dec 2026).
    If it says a reel of a day is "already made and in Drive" (a reel made by hand in the owner's chat and recorded with
    `dod mark N reel --code C`), do not rebuild it: its `films.py` entry, story, research and Drive day folder are
    already in the repository. Build only the other reels (`dod lint N rm`, `dod pack N --video-copy --code rm`, ...),

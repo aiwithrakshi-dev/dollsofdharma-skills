@@ -12,6 +12,18 @@ import subprocess
 from . import core
 
 
+def provisional_beats(lines, start=0.25, end=58.4, rest=0.45):
+    """Beats for a reel that has no narration yet: each line gets time in proportion to its words, with a rest after it."""
+    words = [max(1, len(str(l).split())) for l in lines]
+    span = end - start - rest * (len(lines) - 1)
+    out, t = [], start
+    for w in words:
+        d = span * w / sum(words)
+        out.append([round(t, 3), round(t + d, 3)])
+        t += d + rest
+    return out
+
+
 def caption_times(F, B):
     """On-screen caption windows from the narration beats. Returns [{id, t0, t1, rows, kind}]."""
     caps = []
@@ -68,9 +80,16 @@ def run(n, code, audio=False):
         "dev": f"npx --yes hyperframes@{ver} preview", "check": f"npx --yes hyperframes@{ver} check", "render": f"npx --yes hyperframes@{ver} render"}})
     core.write_json(P / "meta.json", {"id": name, "name": name, "createdAt": core.post_date(day).isoformat() + "T00:00:00.000Z"})
     M = core.read_json(A + "mixinfo.json")
-    if M is None:
+    if M is None and audio:
         raise SystemExit(f"{A}mixinfo.json is missing: run `dod audio {n} {code}` first")
-    B = M["placed"]
+    if M is None:
+        # Pre-production (character sheet, visual sheet) comes before any narration (owner, 10-11 Dec 2026), so there
+        # is no mix yet: lay the lines out by their word counts between 0.25 s and 58.4 s, with short rests. The real
+        # beats replace these when `dod project N code --audio` runs after `dod audio`.
+        B = provisional_beats(F["lines"])
+        print(f"no mix yet: provisional beats from word counts (run `dod audio {n} {code}` and then `dod project {n} {code} --audio`)")
+    else:
+        B = M["placed"]
     if len(B) != len(F["lines"]):
         raise SystemExit(f"the mix has {len(B)} lines but films.py has {len(F['lines'])}: run `dod audio {n} {code}` again")
     caps = caption_times(F, B)
@@ -87,7 +106,7 @@ def run(n, code, audio=False):
         "// Title words drawn behind the subject (main.js).\nexport const BEHIND = " + json.dumps(behind) + ";\n", encoding="utf-8")
     (P / "assets/fonts").mkdir(parents=True, exist_ok=True)
     shutil.copy(core.ENGINE / "fonts/Anton-Regular.ttf", P / "assets/fonts/Anton-Regular.ttf")
-    if audio or not (P / "assets/audio/score.mp3").exists():
+    if M is not None and (audio or not (P / "assets/audio/score.mp3").exists()):
         for s_, d_ in (("score.wav", "score.mp3"), ("narration.wav", "narration.mp3")):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", A + s_, "-c:a", "libmp3lame", "-b:a", "192k", str(P / "assets/audio" / d_)], check=True)
     blocks, vars_, calls, nline = [], [], [], 0
@@ -125,7 +144,7 @@ def run(n, code, audio=False):
     (P / "compositions/titles.html").write_text(
         T.replace("__VARS__", json.dumps(vars_).replace("'", "&#39;")).replace("__BLOCKS__", "\n".join(blocks)).replace("__CALLS__", "\n      ".join(calls)),
         encoding="utf-8")
-    pts = [{"t": t, "v": min(1.0, v)} for t, v in M["points"]]
+    pts = [{"t": t, "v": min(1.0, v)} for t, v in M["points"]] if M else [{"t": 0, "v": 0.5}, {"t": 60, "v": 0.5}]
     I = (core.ENGINE / "templates/index.tpl.html").read_text(encoding="utf-8")
     (P / "index.html").write_text(
         I.replace("__TITLE__", html.escape("Day %d: %s" % (day, F["title"]))).replace("__BG__", F["bg"]).replace(

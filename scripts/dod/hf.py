@@ -210,23 +210,18 @@ def render(n, code, segs=None, force=False):
     OUT.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, HYPERFRAMES_NO_TELEMETRY="1", DO_NOT_TRACK="1")
     todo = [int(s) for s in segs] if segs else list(range(0, total, step))
-    for s in todo:
-        f = OUT / f"seg_{s:02d}.mp4"
-        if f.exists() and f.stat().st_size > 0 and not force:
-            print("skip", f.name)
-            continue
-        tmp = OUT / f"tmp_{s}.mp4"
-        print(f"=== {code} piece {s}-{s + step} s start {core.now_ist():%H:%M:%S}", flush=True)
-        r = subprocess.run(hf_cmd() + ["render", "--browser-gpu", "--quality", "delivery", "--start", str(s), "--end", str(s + step), "-o", str(tmp)],
-                           cwd=P, env=env, capture_output=True, text=True)
-        for line in (r.stdout + r.stderr).splitlines():
-            if any(k in line for k in ("rendered in", "✗", "Fix:", "rror")):
-                print("   ", line.strip()[:300])
-        if tmp.exists() and tmp.stat().st_size > 0:
-            os.replace(tmp, f)
-            print(f"=== {code} piece {s} done {core.now_ist():%H:%M:%S}", flush=True)
-        else:
-            print(f"=== {code} piece {s} FAILED", flush=True)
+    # The first piece of a render often fails at once ("capture aborted while a capture call was in flight (frame
+    # 0/...)", 11 and 12 Dec 2026) and goes through when tried again, so a failed piece is tried once more at the end.
+    failed = []
+    for attempt in (1, 2):
+        for s in (todo if attempt == 1 else failed[:]):
+            if attempt == 2:
+                failed.remove(s)
+                print(f"=== {code} piece {s} second try", flush=True)
+            if not _piece(code, s, step, P, OUT, env, force or attempt == 2):
+                failed.append(s)
+        if not failed:
+            break
     want = [OUT / f"seg_{s:02d}.mp4" for s in range(0, total, step)]
     missing = [f.name for f in want if not f.exists()]
     if missing:
@@ -271,3 +266,24 @@ def verify(n, code):
     print(f"{code} {'OK' if ok else 'NOT OK'}: {m.name}, {v.get('width')}x{v.get('height')}, {v.get('nb_frames')} frames, "
           f"{float(fmt.get('duration', 0)):.2f} s, {a.get('codec_name')}, {m.stat().st_size / 1e6:.1f} MB")
     return ok
+
+
+def _piece(code, s, step, P, OUT, env, force):
+    """Render one 10 s piece to out/<code>/seg_SS.mp4. True when the piece is there."""
+    f = OUT / f"seg_{s:02d}.mp4"
+    if f.exists() and f.stat().st_size > 0 and not force:
+        print("skip", f.name)
+        return True
+    tmp = OUT / f"tmp_{s}.mp4"
+    print(f"=== {code} piece {s}-{s + step} s start {core.now_ist():%H:%M:%S}", flush=True)
+    r = subprocess.run(hf_cmd() + ["render", "--browser-gpu", "--quality", "delivery", "--start", str(s), "--end", str(s + step), "-o", str(tmp)],
+                       cwd=P, env=env, capture_output=True, text=True)
+    for line in (r.stdout + r.stderr).splitlines():
+        if any(k in line for k in ("rendered in", "✗", "Fix:", "rror")):
+            print("   ", line.strip()[:300])
+    if tmp.exists() and tmp.stat().st_size > 0:
+        os.replace(tmp, f)
+        print(f"=== {code} piece {s} done {core.now_ist():%H:%M:%S}", flush=True)
+        return True
+    print(f"=== {code} piece {s} FAILED", flush=True)
+    return False
