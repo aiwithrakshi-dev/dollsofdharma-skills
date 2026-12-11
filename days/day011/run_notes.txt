@@ -1,0 +1,33 @@
+# Run of 12 Dec 2026 (scheduled, 00:55 to about 03:00 IST)
+dod tonight said "Nothing to build tonight": Day 9 (posts 12 Dec) and Day 10 (posts 13 Dec) were both made and audited, because the 11 Dec run had already built a day ahead. The task says every run makes one day's three reels, so this run built Day 11 (posts Monday 14 Dec), two days in hand, and the planner now does the same by itself (dod tonight lists the day after next when the next day is already made).
+Pre-production came before any narration, as the owner's rule says: dod project now lays the lines out by word count when there is no mix yet (until tonight it stopped with "mixinfo.json is missing"), so the character sheets and the visual sheets were made and checked first, then the narration.
+
+# Calls taken without asking
+Built Day 11 although dod tonight listed nothing (above).
+Scripts rewritten from the sources rather than the v2 draft (10 lines each; 125, 123 and 126 words). Hooks: "A hundred princes began as one lump of flesh, kept in pots of ghee."; "Rama's first battle was against a woman, and at first, he would not fight her."; "Ganesha ate a whole feast and stayed hungry, until a handful of rice filled him."
+All three v2 comment questions kept word for word. New Instagram captions (days/day011/captions/) so line 1 is the reel's own hook; v2 format kept (hook, story line, the question, 8 hashtags starting #dollsofdharma #sanatandharma).
+mb: the forced birth is told in one sober line ("in despair, Gandhari forced the birth") and not staged: Gandhari turns away with joined hands and a lamp goes out. The "hard mass of flesh like an iron ball" is shown as the text says: a dark iron-grey ball on a bronze tray. The omens are a red moon, wind, dark birds and far fires; Vidura's advice to abandon the child and Yuyutsu are left out for length; the daughter is not named (this section does not name her).
+rm: Tataka's wounds before her death (arms, nose and ears, sarga 26) are not told or shown; the arrow flies into the dust and light fills the trees, then the forest freed and falling flowers. Vishvamitra's two examples (Indra and Manthara, Vishnu and Bhrigu's wife) are left out for length. Sarga 24 was not read; only "a dreadful forest" rests on it.
+hs: told as "a story people tell" (fact score 40, not traced to a Purana). The offering is roasted rice from Shiva (Amar Chitra Katha and HinduPad tellings); one telling has a laddu made by Parvati. Ganesha never gorges on screen: the platters empty before him in sparkles while his hand is raised in blessing. Kubera is proud, then worried (never afraid), then humble.
+Kubera, Gandhari's blindfold and Tataka were built tonight for the first time (character sheets checked from four sides).
+The first 10 s piece of every reel failed at once ("capture aborted") and was rendered again; dod render now tries a failed piece once more by itself.
+
+# Iconography checked in the character sheets
+Gandhari: fair, tiara, dark silk blindfold over the eyes knotted behind with two tails, teal sari. Vyasa: dark-skinned, white beard, matted hair in a knot, staff. Kunti as on Day 10.
+Rama: blue skin, crown, yellow dhoti, bow; Lakshmana: fair, crown, red, bow; Vishvamitra: white beard, matted bun, staff. Tataka: towering dark yakshi, wild dark hair, two small fangs, ember eyes, dark red cloth: frightening, nothing vulgar from any side.
+Ganesha: elephant head, crown, four arms with the noose and the goad, trunk hanging clear in front of the belly, two tusks, red dhoti. Kubera: fair-golden skin, crown, gold necklaces, pot belly, a red purse of coins. Shiva: ash-blue skin, matted bun, crescent moon, serpent, trident. Parvati: crowned, green sari.
+
+# Physics and staging
+dod stage: POSE, ORDER and PHYSICS ok for all three before each render. Floating things marked for the physics check: the hundred and one pieces (mb), the falling stones and Rama's arrow (rm).
+Found by eye in the storyboards and fixed before rendering: the iron ball drawn a metre across (ball scale), Kubera standing inside the feast table top (PHYSICS tests only boxes standing on the ground), Kubera's back to the camera in the Kailasa shots, Rama seen from behind in the arrow close-up, the princes seen from behind entering the forest, Kubera's stern face reading as anger (now worried).
+
+# Not verified
+Pronunciation of Gandhari, Vyasa, Kunti, Duryodhana, ghee, Vishvamitra, Lakshmana, Tataka, yakshi, Agastya, Kubera, Kailash (narration measured, not listened to).
+Bala Kanda 25 and 26 were read in one translation (Desiraju Hanumanta Rao); Adi Parva 115 in Ganguli only.
+
+# ElevenLabs
+Narration: mb 448.5, rm 484, hs 462 credits (one take each, eleven_v4, Rakshith's voice, flow "Day 11 reels (14 Dec): narration"); Scribe transcriptions and theme downloads free.
+Used tonight: 1,394 credits (account 42,890 -> 44,284 of 121,045); 76,761 left.
+
+# Times (IST, 12 Dec 2026)
+00:55 start; 01:00 doctor Ready (themes fetched); 01:10 sources read; 01:14 scripts linted; 01:16 character and visual sheets checked; 01:17 three takes made; 01:18 mixed; 01:22 mb render started; 01:24 Drive day folders made; 01:50 mb rendered; 01:59 mb in Drive; 02:19 rm rendered; 02:30 rm in Drive; 02:52 hs rendered; 02:59 hs in Drive (all eighteen files); 03:02 audit PASS 22 of 22 per reel, six files in each day folder, video sizes equal to the local copies.

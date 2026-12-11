@@ -1,0 +1,374 @@
+{
+ "day": 11,
+ "date": "2026-12-14",
+ "weekday": "Monday",
+ "made_at": "2026-12-12T03:03:38+05:30",
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 0,
+ "films": {
+  "mb": {
+   "series": "Mahabharata",
+   "title": "A hundred sons from a lump of flesh",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 011 Mahabharata - A hundred sons from a lump of flesh.mp4, 119.5 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.3 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.3 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 92 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "10 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 27 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "125 spoken words (want 85 to 140), hook 14 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Would you have opened the jars early, or waited?"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "v2 format, 8 hashtags, 366 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Adi Parva (Sambhava), how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "12 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.27 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.990 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Checked frame by frame in the storyboard from the finished video: faces clear, captions clear of heads, nothing passes through anything; the forced birth is not staged (Gandhari turns away, a lamp goes out); the 'iron ball' is a dark iron-grey ball on a tray; omens are moon, wind, birds and far fires. Vyasa is seen in profile, half in frame, while he sprinkles the ball (35-36 s)."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "6 of 6 files: script 1, caption 1, video 1, character sheet 1, storyboard 1, visual sheet 1, video 7.27 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 011 - 14 Dec 2026",
+   "folder_id": "11RGJme60XGXgYOahlb_SOKQrhwrd3jJn"
+  },
+  "rm": {
+   "series": "Ramayana",
+   "title": "Tataka: Rama's first battle",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 011 Ramayana - Tataka Ramas first battle.mp4, 125.2 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.3 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.1 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 80 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "10 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 24 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "123 spoken words (want 85 to 140), hook 15 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Was Rama right to follow Vishvamitra's command?"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "v2 format, 8 hashtags, 335 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Bala Kanda, sargas 24 to 26, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "10 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.25 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.988 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Checked frame by frame in the storyboard from the finished video: no blow lands on screen (the arrow flies into the dust and light fills the trees); Tataka is dark and frightening, never vulgar; the hook shows Rama over the shoulder facing Tataka in the dust."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "6 of 6 files: script 1, caption 1, video 1, character sheet 1, storyboard 1, visual sheet 1, video 7.25 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 011 - 14 Dec 2026",
+   "folder_id": "1kUv2I_93sFlMahr4Q_shKsiXttUpU-1e"
+  },
+  "hs": {
+   "series": "Secret Stories",
+   "title": "The feast that could not fill Ganesha",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 011 Hidden story - The feast that could not fill Ganesha.mp4, 126.3 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.3 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.3 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 93 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "10 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 30 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "126 spoken words (want 85 to 140), hook 15 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Which would you offer Ganesha: a grand feast or a simple meal?"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "v2 format, 8 hashtags, 361 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 40%, source: Popular tradition, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "11 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.21 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.988 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Checked frame by frame in the storyboard from the finished video: Ganesha's trunk hangs clear in front of the belly in every frame, the dishes vanish in sparkles while his hand is raised in blessing; Kubera worried, never afraid; Kubera is cut at the left edge in the end card shot (meant: the heaped platter and the small bowl are the subject)."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "6 of 6 files: script 1, caption 1, video 1, character sheet 1, storyboard 1, visual sheet 1, video 7.21 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 011 - 14 Dec 2026",
+   "folder_id": "1KHc1AbHRFMlr0PfCKQaVIb4BLQt0tpI2"
+  }
+ }
+}

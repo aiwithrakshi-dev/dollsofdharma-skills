@@ -378,17 +378,17 @@ and fire, faces, an automatic staging check) is in [`learnings/LEARNINGS.md`](le
 ## Progress
 
 <!-- progress:start -->
-**10 of 400 days done** (30 of 1200 reels). Latest: Day 10, posting 13 Dec 2026.
+**11 of 400 days done** (33 of 1200 reels). Latest: Day 11, posting 14 Dec 2026.
 
 | Day | Posts | Mahabharata | Ramayana | Secret story | Audit |
 |---|---|---|---|---|---|
+| 11 | 14 Dec 2026 | A hundred sons from a lump of flesh | Tataka: Rama's first battle | The feast that could not fill Ganesha | PASS |
 | 10 | 13 Dec 2026 | Five sons from five gods | Two mantras against hunger and tiredness | The race around the world | PASS |
 | 9 | 12 Dec 2026 | The curse on King Pandu | Give me Rama for ten nights | Did Ganesha really write the Mahabharata? | - |
 | 8 | 11 Dec 2026 | Kunti's secret son | Four brothers are born | How Ganesha broke his tusk | PASS |
 | 7 | 10 Dec 2026 | Gandhari ties the blindfold | Why the gods became monkeys | The sage who gave his own bones | PASS |
 | 6 | 09 Dec 2026 | A blind prince, a pale prince and a wise one | The loophole in Ravana's boon | The demon who became dinner | PASS |
 | 5 | 08 Dec 2026 | Amba's revenge | A bowl of payasam and four princes | The sage who drank the ocean | PASS |
-| 4 | 07 Dec 2026 | Bhishma carries off three princesses | The sage who had never seen a woman | Why the moon grows and shrinks | PASS |
 <!-- progress:end -->
 
 ---
