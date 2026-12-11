@@ -41,6 +41,7 @@ export function createWorld({ aspect }) {
   const minig = new THREE.Group();
   minig.add(ball(0.32, lacquer(0x2a6fb8)), makeGlow(0xbfe0ff, 1.3));
   for (let k = 0; k < 6; k++) { const p = ball(0.12, lacquer(0x4a9a4a)); const a = k * 1.1, b = 0.9 * Math.sin(k * 2.3); p.position.set(0.27 * Math.cos(a) * Math.cos(b), 0.27 * Math.sin(b), 0.27 * Math.sin(a) * Math.cos(b)); p.scale.set(0.12, 0.06, 0.12); p.lookAt(p.position.clone().multiplyScalar(4)); p.rotateX(Math.PI / 2); minig.add(p); }
+  minig.children.forEach((o) => { if (o.isMesh && o.geometry && o.geometry.type !== "PlaneGeometry") o.userData.floats = "the small globe"; });
   zK.add(minig);
 
   // ---- the earth: a toy globe in the stars ----
