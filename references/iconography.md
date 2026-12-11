@@ -4,17 +4,22 @@ Owner's rule (10 Dec 2026, after the first v3 Ganesha): before narration, music 
 character is shown alone and checked against the deity's or figure's traditional image, and nothing may look like
 something it must never look like. These are sacred figures for the audience. A doll is simplified, never mocked.
 
-## The pre-production pack (stage 3b of every day, before narration)
+## The three sheets of every reel (owner, 10 and 11 Dec 2026)
 
-1. `./dod project N <code>` with any placeholder mix (or the real one), then:
-2. `./dod cast N <code>`: the character sheet, every character of the story alone in the red niche, front,
-   three-quarter, side, back and a face close-up (`work/dayNNN/audit/<code>_cast.jpg`). The story lists its cast as
-   `cast: [[name, doll], ...]` in what `createWorld` returns.
-3. `./dod storyboard N <code>` (after narration, when the beats exist): two labelled frames per spoken line
-   (`<code>_storyboard.jpg`).
-4. Look at both, line by line, against the checklist below. Fix, run them again, and only then go on.
-5. Both images go into the day's Drive folder beside the script, caption and video, and are named in the report, so
-   the owner sees the characters and the plan of every reel.
+Every reel gets three images, in this order. Each is looked at and fixed before the next step is spent, and all three
+go into the day's Drive folder beside the script, caption and video, and are sent with the night's report.
+
+| Sheet | Command | When | What it shows | What to check |
+|---|---|---|---|---|
+| Character sheet | `./dod cast N <code>` | stage 3b, before narration | every character alone in the red niche: front, three-quarter, side, back and the face (`<code>_cast.jpg`) | the checklist below, from every side: traditional form, colours, emblems, nothing that reads as vulgar or mocking |
+| Visual sheet | `./dod visuals N <code>` | stage 3b, before narration | the reel every 4 seconds with every doll hidden: sets, props, skies, light forms of the gods, floating symbols (`<code>_visuals.jpg`) | each place reads as what the line says; sacred objects and the light forms of gods are respectful; nothing stray, broken or floating by mistake |
+| Storyboard | `./dod storyboard N <code>` | stage 7: once before the render (frames from the scene), once after it (frames from the finished video) | two labelled frames per spoken line, with its words (`<code>_storyboard.jpg`) | the picture fits the line; faces clear; no body, trunk, limb or prop passing into another (`./dod stage` PHYSICS must also say ok); captions clear of heads |
+
+`./dod project N <code>` is needed first (no narration is needed for the character sheet and the visual sheet). The
+story lists its cast as `cast: [[name, doll], ...]` in what `createWorld` returns; the visual sheet hides exactly that
+list, so every doll must be in it. The storyboard needs the narration's beats, so it comes after stage 5.
+
+The storyboard that goes to Drive is the one made from the finished video: it is the audit of what was actually made.
 
 ## Checklist for every character, every shot
 

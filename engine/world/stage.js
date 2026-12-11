@@ -795,6 +795,65 @@ export function makeGaruda({ body = C.gold, wing = C.vermilion } = {}) {
   return { root, head, wings, flap };
 }
 
+// A peacock, Kartikeya's mount: faces +Z, stands on y = 0, back at y 1.25 and crest at about 2.2 at s = 1. Blue body
+// and neck, folded tan wings, a crest of five tipped plumes, and a train of `n` feathers with gold-ringed eyes.
+// fan(u): 0 = the train trails behind, low; 1 = raised into a half-wheel behind the body, eyes towards +Z.
+// step(phase, amt) walks the legs and bobs the neck; `seat` is the rider's y (a doll placed at y = seat - 0.75 * its
+// scale sits astride, skirt sunk into the back). `neck` and `head` can be turned.
+export function makePeacock({ s = 1, body = 0x1d5fb4, neckHex = 0x1f73d0, train = 0x2a8a4a, n = 17 } = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group();
+  rig.scale.setScalar(s); root.add(rig);
+  const B = lacquer(body), N = lacquer(neckHex), T = lacquer(train), W = lacquer(0xb07a3a), leg = lacquer(0xb8a080);
+  const trunk = ball(1, B, 0, 0.88, 0); trunk.scale.set(0.42, 0.37, 0.66);
+  const breast = ball(1, N, 0, 0.98, 0.42); breast.scale.set(0.3, 0.32, 0.3);
+  for (const sx of [-1, 1]) { const w = ball(1, W, sx * 0.33, 0.95, -0.12); w.scale.set(0.12, 0.26, 0.5); w.rotation.x = 0.2; rig.add(w); }
+  const legs = [-1, 1].map((sx) => {
+    const g = new THREE.Group(); g.position.set(sx * 0.14, 0.62, 0.02);
+    g.add(cyl(0.035, 0.03, 0.6, leg, 0, -0.3, 0, 8), box(0.16, 0.03, 0.2, leg, 0, -0.6, 0.05));
+    rig.add(g); return g;
+  });
+  const neck = new THREE.Group(); neck.position.set(0, 1.08, 0.5);
+  const col = cyl(0.075, 0.12, 0.72, N, 0, 0.36, 0, 12); col.rotation.x = 0.28; neck.add(col);
+  const head = new THREE.Group(); head.position.set(0, 0.74, 0.2);
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.17, 8), lacquer(0xd9c9a0)); beak.rotation.x = Math.PI / 2; beak.position.set(0, -0.02, 0.17);
+  head.add(ball(0.12, N), beak);
+  for (const sx of [-1, 1]) { const p = ball(1, lacquer(0xfdfaf2), sx * 0.075, 0.02, 0.06); p.scale.set(0.02, 0.035, 0.05); head.add(p, ball(0.022, lacquer(C.ink), sx * 0.085, 0.03, 0.07)); }
+  for (let k = 0; k < 5; k++) { const a = (k - 2) * 0.22; const st = cyl(0.008, 0.008, 0.22, N, Math.sin(a) * 0.11, 0.2, -0.02, 5); st.rotation.z = -a; head.add(st, ball(0.03, lacquer(0x2ec0d0), Math.sin(a) * 0.22, 0.31, -0.02)); }
+  neck.add(head);
+  const fanG = new THREE.Group(); fanG.position.set(0, 0.92, -0.5);
+  const ring = metal(C.gold, 0.35), mid = lacquer(0x1a8a9a), core = lacquer(0x1a2a7a);
+  const feathers = [];
+  for (let i = 0; i < n; i++) {
+    const f = new THREE.Group(), L = 1.55 + 0.25 * Math.cos(((i / (n - 1)) - 0.5) * Math.PI);
+    const vane = ball(1, T, 0, L * 0.5, 0); vane.scale.set(0.1, L * 0.5, 0.03);
+    const eye = new THREE.Group(); eye.position.set(0, L * 0.93, 0.03);
+    const e1 = new THREE.Mesh(new THREE.CircleGeometry(0.13, 18), ring), e2 = new THREE.Mesh(new THREE.CircleGeometry(0.09, 18), mid), e3 = new THREE.Mesh(new THREE.CircleGeometry(0.05, 14), core);
+    e2.position.z = 0.004; e3.position.z = 0.008; eye.add(e1, e2, e3);
+    f.add(vane, eye); f.userData.a = ((i / (n - 1)) - 0.5) * 2.6;
+    fanG.add(f); feathers.push(f);
+  }
+  rig.add(trunk, breast, neck, fanG);
+  const fan = (u) => feathers.forEach((f) => { f.rotation.set(lerp(-Math.PI / 2 - 0.22, -0.3, u), 0, -f.userData.a * lerp(0.1, 1, u)); });
+  const step = (phase, amt = 1) => {
+    legs[0].rotation.x = Math.sin(phase) * 0.5 * amt; legs[1].rotation.x = -Math.sin(phase) * 0.5 * amt;
+    neck.rotation.x = 0.12 * Math.sin(phase * 2) * amt; rig.position.y = 0.03 * Math.abs(Math.sin(phase)) * amt;
+  };
+  const rest = () => { legs.forEach((l) => l.rotation.set(0, 0, 0)); neck.rotation.set(0, 0, 0); head.rotation.set(0, 0, 0); rig.position.set(0, 0, 0); fan(0); };
+  fan(0);
+  return { root, rig, neck, head, legs, feathers, fan, step, rest, seat: 1.25 * s };
+}
+
+// Kartikeya's vel: a tall spear with a broad leaf-shaped gold blade, grip at the origin along +Y (about 2.3 long at
+// s = 1). In a hand at position (0, -0.66, 0.06) with rotation.x = PI / 2 it stands upright when the arm is forward.
+export function makeVel(s = 1) {
+  const g = new THREE.Group();
+  g.add(cyl(0.03, 0.03, 2.0 * s, lacquer(C.maroon), 0, 0.4 * s, 0, 8), cyl(0.05, 0.05, 0.08 * s, metal(C.gold, 0.3), 0, 1.38 * s, 0, 10));
+  const blade = ball(1, metal(C.gold, 0.28), 0, 1.66 * s, 0); blade.scale.set(0.15 * s, 0.32 * s, 0.035 * s);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.06 * s, 0.22 * s, 4), metal(C.gold, 0.28)); tip.position.y = 2.02 * s; tip.scale.z = 0.4;
+  g.add(blade, tip);
+  return g;
+}
+
 // ---- posing the dolls -------------------------------------------------------------------
 export function place(d, x, z, yaw = 0, y = 0) { d.root.position.set(x, y, z); d.root.rotation.y = yaw; }
 export function face(d, x, z) { d.root.rotation.y = Math.atan2(x - d.root.position.x, z - d.root.position.z); }

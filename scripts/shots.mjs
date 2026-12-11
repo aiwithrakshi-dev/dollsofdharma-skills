@@ -23,6 +23,8 @@ page.on("pageerror", (e) => { errs++; console.log("[pageerror]", (e.stack || e.m
 await page.goto(`http://localhost:${port}/index.html`, { waitUntil: "load" });
 const be = await page.evaluate(async () => { const r = window.__hf && window.__hf.buildReady; if (!r) return 'no buildReady'; try { await Promise.all(Object.values(r)); return null; } catch (e) { return String(e && e.stack || e); } });
 if (be) console.log('[build]', be.slice(0, 1200));
+// visual sheet (`dod visuals`): every doll of the story's cast hidden, to look at the sets alone
+if (process.env.DOD_NOCAST === "1") await page.evaluate(() => { window.__noCast = true; });
 // The on-screen captions live in a sub-composition that only the HyperFrames runtime loads. Load it here too, so the
 // sheet shows where the words sit over the picture (set DOD_SHEET_CAPTIONS=0 for the 3D picture alone).
 if (process.env.DOD_SHEET_CAPTIONS !== "0") {

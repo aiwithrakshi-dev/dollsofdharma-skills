@@ -281,6 +281,7 @@ function draw(time) {
   const t = Math.min(DURATION - 1 / 60, Math.max(0, time));
   if (t === shown) return;
   world.poseAt(t);
+  if (window.__noCast) for (const [, d] of world.cast || []) d.root.visible = false; // visual sheet: sets alone
   const cam = world.camera;
   common.near.value = cam.near;
   common.far.value = cam.far;

@@ -175,12 +175,20 @@ def run(n, drive_json=None, ssim=True):
             cp = [f for f in files if t(f).startswith(f"Day {n:03d} Instagram caption") and "document" in f.get("mimeType", "")]
             vd = [f for f in files if t(f).startswith(f"Day {n:03d} Video") and f.get("mimeType", "").startswith("video/")]
             size_ok = bool(vd) and meta and meta.get("copy_size") is not None and str(vd[0].get("fileSize")) == str(meta["copy_size"])
-            cs = [f for f in files if t(f).startswith(f"Day {n:03d} Character sheet")]
-            sb = [f for f in files if t(f).startswith(f"Day {n:03d} Storyboard")]
-            sup = [f for f in files if "superseded" in t(f)]  # earlier versions the owner keeps
-            ok = len(sc) == 1 and len(cp) == 1 and len(vd) == 1 and size_ok and len(cs) == 1 and len(sb) == 1 and len(files) - len(sup) == 5
+            img = lambda f: f.get("mimeType", "").startswith("image/")
+            cs = [f for f in files if t(f).startswith(f"Day {n:03d} Character sheet") and img(f)]
+            vs = [f for f in files if t(f).startswith(f"Day {n:03d} Visual sheet") and img(f)]
+            sb = [f for f in files if t(f).startswith(f"Day {n:03d} Storyboard") and img(f)]
+            sup = [f for f in files if "superseded" in t(f)]  # earlier versions the owner keeps (renamed, never trashed)
+            # what a day folder holds (owner, 10-11 Dec 2026): Days 1-8 three files (script, caption, video); Days 9-10
+            # five (plus the character sheet and the storyboard); from Day 11 six (plus the visual sheet)
+            want = 3 if n <= 8 else 5 if n <= 10 else 6
+            ok = (len(sc) == 1 and len(cp) == 1 and len(vd) == 1 and size_ok and len(files) - len(sup) == want
+                  and (want == 3 or (len(cs) == 1 and len(sb) == 1)) and (want < 6 or len(vs) == 1))
             rows.append(dict(check="Saved in Drive day folder", status="PASS" if ok else "FAIL",
-                             detail=f"{len(files)} files: script {len(sc)}, caption {len(cp)}, video {len(vd)}, character sheet {len(cs)}, storyboard {len(sb)}"
+                             detail=f"{len(files) - len(sup)} of {want} files: script {len(sc)}, caption {len(cp)}, video {len(vd)}"
+                             + (f", character sheet {len(cs)}, storyboard {len(sb)}" if want > 3 else "")
+                             + (f", visual sheet {len(vs)}" if want > 5 else "")
                              + (f", video {int(vd[0].get('fileSize', 0)) / 1e6:.2f} MB {'matches' if size_ok else 'does NOT match'} the local copy" if vd else "")))
         bad = [x for x in rows if x["status"] == "FAIL"]
         warn = [x for x in rows if x["status"] == "WARN"]

@@ -97,6 +97,41 @@ def cast(n, code):
     return out
 
 
+def visuals(n, code, every=4.0):
+    """Visual sheet: the sets, props, skies and divine light forms of the reel with every doll hidden, a frame every
+    `every` seconds, each labelled with its time, tiled four across. Made before narration, from the project alone
+    (`dod project N code`, no audio needed), so the look of each place is checked before any credit or render is spent.
+    Writes <work>/dayNNN/audit/<code>_visuals.jpg."""
+    import shutil
+    P = core.build(n) / code
+    if not (P / "index.html").exists():
+        raise SystemExit(f"{P} has no project: run `dod project {n} {code}` first")
+    times = [round(every / 2 + k * every, 2) for k in range(int(60 / every))]
+    out = core.build(n) / "audit" / f"{code}_visual"
+    shutil.rmtree(out, ignore_errors=True)
+    old = {k: os.environ.get(k) for k in ("DOD_NOCAST", "DOD_SHEET_CAPTIONS")}
+    os.environ.update(DOD_NOCAST="1", DOD_SHEET_CAPTIONS="0")
+    try:
+        sheets(n, code, times, cols=4, width=360, out=out)
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    tiles = sorted(out.glob("t*.jpg"))
+    args, filt = [], []
+    for i, (f, t) in enumerate(zip(tiles, times)):
+        args += ["-i", str(f)]
+        filt.append(f"[{i}:v]scale=360:-1,pad=360:680:0:0:color=0x140a0a,drawtext=text='{t:.0f} s  (dolls hidden)':x=10:y=648:fontsize=18:fontcolor=white[v{i}]")
+    layout = "|".join(f"{(i % 4) * 360}_{(i // 4) * 680}" for i in range(len(tiles)))
+    dest = core.build(n) / "audit" / f"{code}_visuals.jpg"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *args, "-filter_complex", ";".join(filt) + ";" + "".join(f"[v{i}]" for i in range(len(tiles))) +
+                    f"xstack=inputs={len(tiles)}:layout={layout}:fill=0x140a0a", "-q:v", "3", str(dest)], check=True)
+    print("visual sheet:", dest)
+    return dest
+
+
 def storyboard(n, code):
     """Storyboard: two frames for every spoken line (a third and four-fifths of the way through it), each labelled with
     its number and the words, tiled five across. Writes <work>/dayNNN/audit/<code>_storyboard.jpg."""

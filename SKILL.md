@@ -27,9 +27,10 @@ in headless Chrome); ffmpeg does audio and video. Start any session with:
 4. **Facts first:** read the story in its source before scripting; never state tradition as scripture. See `references/research-and-script.md`.
 5. **No harm on screen:** deaths, drownings and violence are staged by cutting away, light, silhouette or reaction.
 6. **Every shot is looked at** in a contact sheet before rendering, and every finished reel again in the audit.
-7. **Five files per Drive day folder:** script, Instagram caption, video, character sheet, storyboard. Nothing is called done until the audit lists them there.
+7. **Six files per Drive day folder (from Day 11):** script, Instagram caption, video, character sheet, visual sheet, storyboard (Days 9 and 10 have five, without the visual sheet). Nothing is called done until the audit lists them there.
 8. **Spend carefully:** one narration take per reel; reuse the series theme; never repeat a paid generation call as a retry.
 9. **Respect first:** every character is checked in a character sheet against its traditional image before narration or render is spent; nothing may read as vulgar from any angle; a deity the engine cannot build faithfully is shown as light or symbol. See `references/iconography.md`.
+11. **Physically correct:** no body, trunk, limb or prop passes into or squeezes through another, in any frame. `./dod stage` must say `PHYSICS ok`, and the storyboard from the finished video is looked at frame by frame before a reel is delivered.
 10. **Leave it better:** each run makes at least one engine upgrade, logs it in `learnings/LEARNINGS.md`, and commits.
 
 ## The stages of a day N
@@ -39,13 +40,13 @@ in headless Chrome); ffmpeg does audio and video. Start any session with:
 | 1 | Content research | `./dod info N`, then read each story in its source | `references/research-and-script.md` |
 | 2 | Fact checking | check the script line by line; write `days/dayNNN/research/<code>.txt` | same |
 | 3 | Script, hooks, captions | `./dod new N`; edit `days/dayNNN/films.py`; `./dod lint N` | same |
-| 3b | Pre-production: character sheet and storyboard | `./dod cast N <code>` (every character alone, four views and the face), check each against `references/iconography.md`, fix; after narration `./dod storyboard N <code>` | `references/iconography.md` |
+| 3b | Pre-production: character sheet and visual sheet | `./dod project N <code>`; `./dod cast N <code>` (every character alone, four views and the face); `./dod visuals N <code>` (the sets with the dolls hidden); check both against `references/iconography.md`, fix, make them again | `references/iconography.md` |
 | 4 | Audio generation | ElevenLabs narration to `work/dayNNN/audio/<code>_take1.mp3` | `references/audio.md` |
 | 5 | Music | `./dod audio N <code>` mixes voice and theme | same |
 | 6 | Backgrounds | build each shot's set in `days/dayNNN/stories/<code>.js` | `references/story-authoring.md` |
-| 7 | Video making | `./dod project N <code> --audio`, `./dod stage N <code>`, `./dod sheets N <code>`, fix, `./dod render N <code>` | same |
-| 8 | Save to Drive | `./dod pack N --video-copy`, create day folders, upload, `./dod folder N <code> <id>` | `references/drive.md` |
-| 9 | Audit and report | `./dod audit N`, look at sheets, list Drive folders, `./dod audit N --drive ...`, send report, `./dod mark N done` | `references/audit.md` |
+| 7 | Video making | `./dod project N <code> --audio`; `./dod stage N <code>` (POSE, ORDER and PHYSICS ok); `./dod storyboard N <code>` (from the scene), look, fix; `./dod render N <code>` (word captions burned in); `./dod storyboard N <code>` again (from the finished video), look; any fault: fix and render the piece again | `references/story-authoring.md` |
+| 8 | Save to Drive (last making stage) | `./dod pack N --video-copy`, create day folders, upload the six files, `./dod folder N <code> <id>` | `references/drive.md` |
+| 9 | Audit and report | `./dod audit N`, list Drive folders, `./dod audit N --drive ...`, send the report with the three sheets of each reel, `./dod mark N done` | `references/audit.md` |
 | 10 | Improve and commit | upgrade `engine/`, `./dod learn ...`, `./dod readme`, `python3 -m unittest discover -s tests`, commit, push | `references/runbook.md` |
 
 The full order of a night, with the clock rules, is `references/runbook.md`. Read it before an unattended run.

@@ -104,9 +104,11 @@ def run(n, video_copy=False, redo=False, codes=None):
             if dst.stat().st_size >= cfg["max_bytes"]:
                 raise SystemExit(f"{dst} is {dst.stat().st_size} bytes: over the Drive limit even at the lowest bitrate")
             items.append((f"Day {n:03d} Video - {F['title']}.mp4", "video/mp4 (disableConversionToGoogleType true)", dst))
-        # pre-production pack: the character sheet and the storyboard go in the day folder too (owner, 10 Dec 2026)
+        # pre-production pack (owner, 10-11 Dec 2026): the character sheet, the visual sheet (from Day 11) and the
+        # storyboard go in the day folder too
         A = core.build(n) / "audit"
-        for kind, name in (("cast", "Character sheet"), ("storyboard", "Storyboard")):
+        sheets_ = [("cast", "Character sheet"), ("visuals", "Visual sheet"), ("storyboard", "Storyboard")]
+        for kind, name in (sheets_ if n >= 11 else [sheets_[0], sheets_[2]]):
             src = A / f"{code}_{kind}.jpg"
             if not src.exists():
                 raise SystemExit(f"{code}: {src.name} is missing: run `dod {kind} {n} {code}` and check it first")

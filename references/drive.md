@@ -26,7 +26,7 @@ Month folders follow the posting date, so December 2026 holds days 1 to 28 (Day 
 ./dod pack N --video-copy
 ```
 
-prints, per series, the month folder id, the day folder name and three files with their `sha256:...:path` references.
+prints, per series, the month folder id, the day folder name and the files of the folder (three for Days 1-8; five for Days 9-10; from Day 11 six: script, caption, video, character sheet, visual sheet, storyboard) with their `sha256:...:path` references.
 
 1. In each series' month folder create the day folder: `create_file` with `title` = `Day NNN - DD Mon YYYY`,
    `contentMimeType` = `application/vnd.google-apps.folder`, `parentId` = the month folder id.

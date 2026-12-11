@@ -33,6 +33,15 @@ More emotion (owner, 10 Dec evening): two or three tags per line, sound tags whe
 [chuckles], [laughs softly]), [whispers] before a reveal, [shouting] or [furious] for anger, [voice breaking] for grief,
 ellipses for held beats, one word in capitals per line at most.
 
+## Word times and the bottom captions (v3.1, 11 Dec 2026)
+
+Right after a take is made, transcribe it: `creative_transcribe_audio` with `connect_from` the speech node, on the same
+flow (Scribe, no credits). Its `words_download_url` is the take's words with start and end times (audio tags appear in
+square brackets and are skipped). Save it as `work/dayNNN/audio/<code>_take1_words.json`. `./dod audio` uses it to
+cut the lines, and `./dod render` uses it to write `<code>_reel.ass` and burn Instagram-style captions into the reel
+as it joins the pieces: two or three words at a time near the bottom, the spoken word in gold, none under the CTA.
+Without the words file the captions follow each line's syllables (it says which).
+
 ## Music
 
 Each series has one 60 s instrumental theme, reused every day so the series has a sound. `engine/themes/<code>.mp3`

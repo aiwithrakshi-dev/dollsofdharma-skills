@@ -125,18 +125,19 @@ flowchart TD
 
 ---
 
-## The ten stages
+## The stages
 
 | # | Stage | What happens | Tool | What it leaves behind |
 |:---:|---|---|---|---|
 | 1 | **Content research** | Each story is read in its source text before a word is written | web search | notes: who, what, order, names |
 | 2 | **Fact checking** | Every script line is checked; the reel gets a fact score from 30 to 95 | web search | `days/dayNNN/research/<code>.txt` |
 | 3 | **Script and hooks** | 9 or 10 spoken lines, voice hook, text hook, visual hook, CTA, SEO caption | `dod new`, `dod lint` | `days/dayNNN/films.py`, `captions/` |
+| 3b | **Pre-production** | Character sheet (every doll from four sides and the face, checked against its traditional form) and visual sheet (the sets with the dolls hidden), before any credit is spent | `dod cast`, `dod visuals` | `<code>_cast.jpg`, `<code>_visuals.jpg` |
 | 4 | **Audio generation** | Narration in the owner's cloned voice, one take per reel | ElevenLabs | `<code>_take1.mp3` |
 | 5 | **Music and mix** | Lines are found, placed across 60 s and mixed over the series theme | `dod audio` | `<code>_mix.wav`, beats |
 | 6 | **Backgrounds** | Every shot gets a set: sky, light, ground, props, all built in code | `engine/world/stage.js` | zones in the story file |
-| 7 | **Video making** | Dolls are posed shot by shot; every shot is checked; the reel is rendered | `dod project`, `dod sheets`, `dod render` | master `.mp4` |
-| 8 | **Save to Drive** | A day folder per series with script, caption and video | `dod pack`, Drive connector | three files per folder |
+| 7 | **Video making** | Dolls are posed shot by shot; the stage check fails any body passing into another (PHYSICS); a storyboard before and after the render; word captions burned in | `dod project`, `dod stage`, `dod storyboard`, `dod render` | master `.mp4`, `<code>_storyboard.jpg` |
+| 8 | **Save to Drive** | A day folder per series with script, caption, video, character sheet, visual sheet and storyboard | `dod pack`, Drive connector | six files per folder (from Day 11) |
 | 9 | **Audit and report** | 22 checks per reel, a look at each reel, a listing of each Drive folder | `dod audit`, `dod mark` | report in chat and Drive |
 | 10 | **Improve and commit** | One upgrade to the visuals or the movement, logged and pushed | `dod learn`, `dod readme`, git | commits here |
 
@@ -377,17 +378,17 @@ and fire, faces, an automatic staging check) is in [`learnings/LEARNINGS.md`](le
 ## Progress
 
 <!-- progress:start -->
-**8 of 400 days done** (24 of 1200 reels). Latest: Day 8, posting 11 Dec 2026.
+**10 of 400 days done** (30 of 1200 reels). Latest: Day 10, posting 13 Dec 2026.
 
 | Day | Posts | Mahabharata | Ramayana | Secret story | Audit |
 |---|---|---|---|---|---|
+| 10 | 13 Dec 2026 | Five sons from five gods | Two mantras against hunger and tiredness | The race around the world | PASS |
+| 9 | 12 Dec 2026 | The curse on King Pandu | Give me Rama for ten nights | Did Ganesha really write the Mahabharata? | - |
 | 8 | 11 Dec 2026 | Kunti's secret son | Four brothers are born | How Ganesha broke his tusk | PASS |
 | 7 | 10 Dec 2026 | Gandhari ties the blindfold | Why the gods became monkeys | The sage who gave his own bones | PASS |
 | 6 | 09 Dec 2026 | A blind prince, a pale prince and a wise one | The loophole in Ravana's boon | The demon who became dinner | PASS |
 | 5 | 08 Dec 2026 | Amba's revenge | A bowl of payasam and four princes | The sage who drank the ocean | PASS |
 | 4 | 07 Dec 2026 | Bhishma carries off three princesses | The sage who had never seen a woman | Why the moon grows and shrinks | PASS |
-| 3 | 06 Dec 2026 | Bhishma's terrible vow | The king who had everything except a son | The boy who was meant to die at sixteen | PASS |
-| 2 | 05 Dec 2026 | Ganga drowns her seven sons | Is there a perfect man? | The boy who did not know his father's name | PASS |
 <!-- progress:end -->
 
 ---
