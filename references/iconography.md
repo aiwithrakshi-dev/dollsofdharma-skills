@@ -15,7 +15,8 @@ go into the day's Drive folder beside the script, caption and video, and are sen
 | Visual sheet | `./dod visuals N <code>` | stage 3b, before narration | the reel every 4 seconds with every doll hidden: sets, props, skies, light forms of the gods, floating symbols (`<code>_visuals.jpg`) | each place reads as what the line says; sacred objects and the light forms of gods are respectful; nothing stray, broken or floating by mistake |
 | Storyboard | `./dod storyboard N <code>` | stage 7: once before the render (frames from the scene), once after it (frames from the finished video) | two labelled frames per spoken line, with its words (`<code>_storyboard.jpg`) | the picture fits the line; faces clear; no body, trunk, limb or prop passing into another (`./dod stage` PHYSICS must also say ok); captions clear of heads |
 
-`./dod project N <code>` is needed first (no narration is needed for the character sheet and the visual sheet). The
+`./dod project N <code>` is needed first (no narration is needed for the character sheet and the visual sheet: before
+`dod audio` the project lays the lines out by their word counts, and `dod project N <code> --audio` replaces them). The
 story lists its cast as `cast: [[name, doll], ...]` in what `createWorld` returns; the visual sheet hides exactly that
 list, so every doll must be in it. The storyboard needs the narration's beats, so it comes after stage 5.
 
@@ -49,6 +50,9 @@ The storyboard that goes to Drive is the one made from the finished video: it is
   neck, tiger skin. Never comic.
 - **Parvati / Devi:** fair or golden, red sari, crown, calm. Durga: many arms, lion; show symbolically if the arms
   cannot be built.
+- **Gandhari:** fair, queen's tiara, and always her blindfold over the eyes after her marriage: `makeDoll({ blindfold: 0x3a2a4a })`.
+- **Kubera:** god of wealth: golden or fair skin, crown, heavy gold, a pot belly, a purse or pot of coins; dignified even when
+  worried (no `fear`).
 - **Rama:** dark blue-green, bow, crown or matted hair (in exile), yellow garment. **Lakshmana:** fair, bow.
   **Sita:** fair, red or yellow sari. **Hanuman:** orange-red, monkey face, mace, devotional pose.
 - **Krishna:** dark blue, peacock feather, flute, yellow garment.

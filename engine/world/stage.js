@@ -602,6 +602,34 @@ export function makeVessel(s = 1, { body = C.gold, lidHex = 0xdfe6ee, fill = 0xf
   root.scale.setScalar(s);
   return { root, lid };
 }
+// A gold platter heaped with food (v3.2, 12 Dec 2026): a feast, an offering, a plate that empties. About 0.9 across at
+// s 1; the heap's top is about y 0.32. `food` is a list of colours for the sweets (laddus, rice, fruit). `.set(u)` eats
+// it: u 1 full, 0 an empty shining plate (the heap shrinks from the top, every sweet by its own small delay, so the
+// plate empties like a meal and not like a light going out). `.sparkle` is a small glow to show at the moment it goes.
+export function makePlatter(s = 1, { food = [0xf2a020, 0xfff6e6, 0xe8612b, 0x9a2a3a, 0xf2d060], rim = C.gold } = {}) {
+  const root = new THREE.Group();
+  root.add(cyl(0.46, 0.34, 0.06, metal(rim, 0.3), 0, 0.03, 0, 32));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.025, 6, 32), metal(rim, 0.3));
+  ring.rotation.x = Math.PI / 2; ring.position.y = 0.06; root.add(ring);
+  const heap = new THREE.Group(); heap.position.y = 0.06; root.add(heap);
+  const items = [];
+  let k = 0;
+  for (const [n, r, y] of [[9, 0.28, 0.07], [6, 0.17, 0.16], [3, 0.08, 0.24], [1, 0, 0.31]]) {
+    for (let i = 0; i < n; i++, k++) {
+      const a = (i / n) * Math.PI * 2 + y * 7;
+      const b = ball(0.075, lacquer(food[k % food.length]), Math.cos(a) * r, y, Math.sin(a) * r);
+      b.userData.y = y; heap.add(b); items.push(b);
+    }
+  }
+  const sparkle = makeGlow(0xfff0b0, 0.9); sparkle.position.y = 0.3; sparkle.material.opacity = 0; root.add(sparkle);
+  const set = (u = 1) => {
+    items.forEach((b) => { const v = clamp((u - (b.userData.y / 0.32) * 0.45) / 0.55); b.visible = v > 0.02; b.scale.setScalar(0.075 * v); });
+    sparkle.material.opacity = 0.45 * Math.sin(Math.PI * clamp(1 - u)) * (u < 0.98 ? 1 : 0);
+  };
+  set(1);
+  root.scale.setScalar(s);
+  return { root, heap, items, sparkle, set };
+}
 // A fire altar (kunda) for a sacrifice: three square steps of brick with a pale line on each, about 0.75 high and
 // 3 across at scale 1. The hollow on top is at y 0.75: stand a makeFire() there.
 export function makeKunda(s = 1) {

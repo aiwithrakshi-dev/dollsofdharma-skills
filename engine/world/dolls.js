@@ -329,6 +329,20 @@ export function makeDoll(o) {
     head.add(ball(0.042, lacquer(C.vermilion), 0, 0.17, 0.385));
   }
   if (o.bun) head.add(ball(0.17, hairMat, 0, 0.47, -0.08));
+  if (o.blindfold) {
+    // Gandhari's blindfold (v3.2, 12 Dec 2026): a band of silk round the head over the eyes, knotted at the back with
+    // two short tails. o.blindfold is its colour. The eyes stay under it, so setEyes() and moods do not show through.
+    const silk = lacquer(o.blindfold);
+    const bf = new THREE.Group();
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.418, 0.06, 8, 30), silk);
+    band.rotation.x = Math.PI / 2; band.scale.set(1, 1, 1.7); band.position.y = 0.035;
+    const knot = ball(0.07, silk, 0, 0.04, -0.43);
+    bf.add(band, knot);
+    for (const sx of [-1, 1]) { const tail = cyl(0.035, 0.02, 0.36, silk, sx * 0.06, -0.13, -0.45, 8); tail.rotation.set(0.15, 0, sx * 0.25); bf.add(tail); }
+    bf.userData.part = "blindfold";
+    head.add(bf);
+    root.userData.blindfold = bf;
+  }
   if (o.beard) {
     const b = ball(1, lacquer(o.beard), 0, -0.27, 0.25);
     b.scale.set(0.27, 0.3, 0.2);
@@ -367,7 +381,7 @@ export function makeDoll(o) {
   root.userData.doll = true;
   head.userData.head = true;
   for (const [part, name] of [[root, "where it stands"], [tilt, "lean"], [squash, "squash"], [neck, "neck"], [head, "head"], [armL, "left arm"], [armR, "right arm"], [mouth, "mouth"], [gape, "open mouth"], [eyes[0], "eye"], [eyes[1], "eye"], [brows[0], "brow"], [brows[1], "brow"]]) part.userData.part = name;
-  const d = { root, tilt, squash, neck, head, armL, armR, crownSlot, scale: s, face: { lips, mouth, gape, inner, low, top, teeth, brows, eyes, base, now: null } };
+  const d = { root, tilt, squash, neck, head, armL, armR, crownSlot, scale: s, blindfold: root.userData.blindfold || null, face: { lips, mouth, gape, inner, low, top, teeth, brows, eyes, base, now: null } };
   setFace(d, base);
   return d;
 }

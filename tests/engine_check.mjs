@@ -5,7 +5,7 @@ import { E } from "../engine/world/kit.js";
 
 const fail = (m) => { console.log("FAIL " + m); process.exitCode = 1; };
 const need = (mod, names, where) => names.forEach((n) => typeof mod[n] === "function" || fail(`${where} does not export ${n}`));
-need(stage, ["makeStage", "makeTree", "makeRiver", "makeSea", "makeMotes", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "makeBasket", "makeHalo", "poseTrunk", "fanEars", "breakTusk", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset", "express"], "stage.js");
+need(stage, ["makePlatter", "makeStage", "makeTree", "makeRiver", "makeSea", "makeMotes", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "makeBasket", "makeHalo", "poseTrunk", "fanEars", "breakTusk", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset", "express"], "stage.js");
 need(dolls, ["makeDoll", "makeCrown", "makeBow", "makeArrow", "makeMace", "makeAxe", "makeTrident", "makeVajra", "makeWarrior", "makeMonkey", "addHeads", "setFace", "makeGanesha", "poseTrunk", "fanEars", "breakTusk"], "dolls.js");
 
 const d = dolls.makeDoll({ skin: 0xf1c08a, lower: 0xd8322a, scale: 1.2 });
@@ -32,6 +32,21 @@ const v = stage.makeVessel(1);
 if (!(v.lid && v.lid.position.y > 0.5)) fail("makeVessel: the lid is its own part");
 for (const f of [stage.makeKunda, stage.makeCradle, stage.makeRam, stage.makeGaruda, dolls.makeAxe, dolls.makeTrident]) { const o = f(); if (!(o.isObject3D || (o.root && o.root.isObject3D))) fail(f.name + " should return an object or { root }"); }
 stage.makeGaruda().flap(0.3);
+
+// v3.2: Gandhari's blindfold is part of the doll, and a platter empties and fills again from u alone
+const gd = dolls.makeDoll({ skin: 0xf6d2a8, female: true, lower: 0x1fa3a3, blindfold: 0x3a2a4a });
+if (!(gd.blindfold && gd.blindfold.parent === gd.head)) fail("makeDoll: blindfold puts a band on the head (d.blindfold)");
+if (dolls.makeDoll({ skin: 0xf1c08a, lower: 0xd8322a }).blindfold !== null) fail("makeDoll: no blindfold unless asked");
+// a canvas stand-in for the soft glow sprite (no browser here)
+globalThis.document ??= { createElement: () => ({ getContext: () => ({ createRadialGradient: () => ({ addColorStop() {} }), fillRect() {} }) }) };
+const pl = stage.makePlatter(1);
+pl.set(0);
+if (pl.items.some((b) => b.visible)) fail("makePlatter: set(0) is an empty plate");
+pl.set(1);
+if (!pl.items.every((b) => b.visible && Math.abs(b.scale.x - 0.075) < 1e-9)) fail("makePlatter: set(1) is a full heap, whatever came before");
+pl.set(0.5);
+const top = pl.items[pl.items.length - 1], low = pl.items[0];
+if (!(top.scale.x <= low.scale.x)) fail("makePlatter: the heap goes from the top first");
 
 // faces: a doll rests in its own face, express() changes it, reset() puts it back, and nothing else carries over
 const near = (x, y) => Math.abs(x - y) < 1e-9;

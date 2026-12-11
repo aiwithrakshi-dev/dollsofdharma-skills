@@ -124,9 +124,10 @@ Imports may only come from `./kit.js`, `./dolls.js`, `./stage.js` and `./beats.j
   mount, facing +Z: `.root`, `.fan(u)` 0 the train trails low, 1 a half-wheel of gold-eyed feathers behind the body;
   `.step(phase, amt)` walks; `.rest()`; `.seat` is the rider's height: a doll at y = seat - 0.78 sits astride. To fly
   him over a curve set `root.rotation.order = "ZYX"` and roll about Z, and reset the order in `poseAt`),
-  `makeVel(s)` (Kartikeya's spear: in a hand at (0, -0.66, 0.06) with `rotation.x = PI / 2`).
-- **Dolls** (`dolls.js`): `makeDoll({skin, lower, upper, hem, band, sashAcross, hair, beard, bun, female, tilak: "line"|"dot", stern, face, scale})`
-  returns `{root, tilt, squash, neck, head, armL, armR, crownSlot, scale, face}`. `face: "anger"` (any mood below) is
+  `makeVel(s)` (Kartikeya's spear: in a hand at (0, -0.66, 0.06) with `rotation.x = PI / 2`). `makePlatter(s, {food})` (a gold plate heaped
+  with sweets: `.root`, `.set(u)` 1 full to 0 an empty plate, emptying from the top of the heap, `.sparkle`; feasts and offerings).
+- **Dolls** (`dolls.js`): `makeDoll({skin, lower, upper, hem, band, sashAcross, hair, beard, bun, female, tilak: "line"|"dot", stern, face, blindfold, scale})`
+  returns `{root, tilt, squash, neck, head, armL, armR, crownSlot, scale, face, blindfold}` (`blindfold: hex` ties a silk band over the eyes, knotted behind: Gandhari). `face: "anger"` (any mood below) is
   the face the doll rests in; `stern: true` is the old way to ask for `face: "stern"`. Also `makeCrown`, `makeBow`, `makeArrow`,
   `makeMace`, `makeAxe`, `makeTrident`, `makeVajra(s)` (Indra's thunderbolt, grip at the origin along Y: in a hand at
   `position (0, -0.66, 0.06)` with `rotation.x = PI / 2` it stands upright when the arm is raised), `makeWarrior`, `makeHorse`, `makeMonkey({fur, face, lower, hem, scale})` (a doll
