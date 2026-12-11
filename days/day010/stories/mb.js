@@ -50,7 +50,7 @@ export function createWorld({ aspect }) {
   zH.add(fall.root);
   const wind = makeMotes({ n: 90, w: 10, h: 4, d: 6, hex: 0xd6f0ff, size: 0.09, rise: 0.05, sway: 1.4 });
   wind.root.position.set(0, 0.4, -2); zH.add(wind.root);
-  const vajra = makeVajra(1.6).root; zH.add(vajra);
+  const vajra = makeVajra(1.6).root; zH.add(vajra); vajra.traverse((o) => { if (o.isMesh) o.userData.floats = "the thunderbolt"; });
   const flash = makeGlow(0xfff2c8, 7); zH.add(flash);
 
   // ---- the rock ledge: a flat boulder, dark trees, two eyes in the dark ----
@@ -194,7 +194,7 @@ export function createWorld({ aspect }) {
       act: (t) => {
         nursery(t); cradles.forEach((k, i) => (k.root.visible = i === 2 || i === 1));
         godLight(2, t, B[6][0], at(6, 0.55));
-        vajra.visible = true; vajra.position.set(1.7, lerp(4.6, 2.9, ramp(t, B[6][0], at(6, 0.6), E.out2)), -1.6); vajra.rotation.set(0.2, t * 0.8, 0.35);
+        vajra.visible = true; vajra.scale.setScalar(0.6); vajra.position.set(1.7, lerp(2.9, 2.4, ramp(t, B[6][0], at(6, 0.6), E.out2)), -1.6); vajra.rotation.set(0.2, t * 0.8, 0.35);
         flash.visible = true; flash.scale.setScalar(7); flash.position.set(1.7, 5.5, -1.6); flash.material.opacity = 0.35 * win(t, B[6][0] - 0.3, B[6][0] + 0.6, 0.25);
       } },
     // 10 Kunti gives the mantra once to Madri: by the stream, Kunti's hands to Madri's, a small light passing between
@@ -256,7 +256,7 @@ export function createWorld({ aspect }) {
     beam.visible = beam2.visible = false;
     fall.tick(t, 0); wind.tick(t, 0); dust.tick(t, 0);
     fall.root.position.set(0, 0, 0);
-    vajra.visible = false; flash.visible = false; flash.scale.setScalar(7);
+    vajra.visible = false; vajra.scale.setScalar(1); flash.visible = false; flash.scale.setScalar(7);
     fire.root.visible = false; flight.intensity = 0;
     boulder.visible = false; baby.visible = false; babyGlow.visible = false;
     eyes.forEach((e) => (e.visible = false));
