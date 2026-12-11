@@ -101,8 +101,8 @@ export function createWorld({ aspect }) {
         petals.tick(t, 1); petals2.tick(t, 1);
         show(visva, rama, laks);
         reset(visva); place(visva, 0, lerp(-6.2, -2.6, w), 0); stride(visva, t * 5, 0.8, 0.04); express(visva, "calm", 1);
-        reset(rama); place(rama, 1.35, lerp(-7.4, -3.8, w), 0); stride(rama, t * 5 + 1, 1, 0.05); express(rama, "joy", 1);
-        reset(laks); place(laks, -1.35, lerp(-7.6, -4.0, w), 0); stride(laks, t * 5 + 2, 1, 0.05); express(laks, "joy", 1); gaze(laks, 0, 8, -3, 0.6);
+        reset(rama); place(rama, 1.0, lerp(-7.4, -3.8, w), 0); stride(rama, t * 5 + 1, 1, 0.05); express(rama, "joy", 1);
+        reset(laks); place(laks, -1.0, lerp(-7.6, -4.0, w), 0); stride(laks, t * 5 + 2, 1, 0.05); express(laks, "joy", 1); gaze(laks, 0, 8, -3, 0.6);
       } },
     // 2 a yojana and a half on, the Sarayu: wide on the bank at evening; the sage turns and calls Rama
     { t: B[2][0] - 0.4, z: 1, look: EVE, cam: [[3.4, 3.6, 12.6], [2.6, 3.3, 11.2]], at: [[-0.2, 2.0, -2.0], [-0.2, 2.0, -2.0]], fov: 36, ease: E.out2,
@@ -226,5 +226,5 @@ export function createWorld({ aspect }) {
     actors.forEach((a, k) => { if (a.root.visible) idle(a, t, k, Math.abs(a.root.rotation.z) < 0.1 ? 1 : 0); });
     st.apply(s, u, s.lookAt ? s.lookAt(t) : undefined, t);
   }
-  return { scene: st.scene, camera: st.camera, poseAt };
+  return { scene: st.scene, camera: st.camera, poseAt, cast: [["Vishvamitra", visva], ["Rama", rama], ["Lakshmana", laks]] };
 }
