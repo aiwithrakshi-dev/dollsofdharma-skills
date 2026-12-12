@@ -238,7 +238,7 @@ window.__cast = (i, v) => {
   castStudio = castStudio || makeCastStudio();
   const [name, d] = cast[i];
   const parent = d.root.parent, pos = d.root.position.clone(), rot = d.root.rotation.clone(), vis = d.root.visible;
-  reset(d); setEyes(d, 1);
+  if (d.rest) d.rest(); else if (d.tilt && d.squash) { reset(d); setEyes(d, 1); } // animals (an elephant, a crocodile) have rest()
   castStudio.add(d.root);
   d.root.position.set(0, 0, 0); d.root.rotation.set(0, VIEWS[v] || 0, 0); d.root.visible = true;
   d.root.updateMatrixWorld(true);
@@ -252,7 +252,7 @@ window.__cast = (i, v) => {
   const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
   if (v === 4) {
     // the face, close: the head and whatever hangs from it (a trunk, a beard), straight on
-    const hp = d.head.getWorldPosition(new THREE.Vector3()), s = d.scale || 1;
+    const hp = (d.head || d.root).getWorldPosition(new THREE.Vector3()), s = d.scale || d.s || 1;
     cam.position.set(0, hp.y - 0.15 * s, hp.z + 3.4 * s); cam.lookAt(0, hp.y - 0.15 * s, 0);
   } else {
     const dist = Math.max((size.y * 0.5) / Math.tan((15 * Math.PI) / 180), (size.x * 0.5) / (Math.tan((15 * Math.PI) / 180) * (W / H))) * 1.25;

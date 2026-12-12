@@ -958,3 +958,157 @@ export function express(d, mood, k = 1, from) {
 export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); if (d.face && d.face.now !== d.face.base) setFace(d, d.face.base); if (d.trunk) { poseTrunk(d); fanEars(d, 0); breakTusk(d, false); } }
 // Ganesha's trunk, ears and tusk (made in dolls.js), here too so a story imports its posing from one place.
 export { poseTrunk, fanEars, breakTusk };
+
+// An elephant (Gajendra, Airavata, a royal mount): faces +Z, stands on y = 0, about 3.1 tall at the crown of the head
+// at s = 1, 4 long. Grey lacquer, a domed head with two brow bosses, wide ears hinged at the head, two short ivory tusks
+// at the sides of the trunk's root pointing down and forward, and a trunk of ten turned segments that hangs straight
+// down in front of the face and curls a little at the tip. As in temple images, the trunk never touches the body.
+//   lift(u, curl): u 0 hangs, 1 raises the trunk high in front of the forehead, tip curled back (a cry, an offering).
+//   ears(u): 0 at rest against the head, 1 spread wide.   step(phase, amt): walks the legs (stepLegs works too).
+//   tip: a group at the end of the trunk to hold a lotus (it carries the tip's turn).  rest() puts all of it back.
+export function makeElephant({ s = 1, hex = 0x8a8f9a, inner = 0xe8a0a0, tusk = 0xfbf3e2, cloth = null, trim = C.gold } = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group();
+  rig.scale.setScalar(s); root.add(rig);
+  const G = lacquer(hex), P = lacquer(inner), IV = lacquer(tusk), INK = lacquer(C.ink), NAIL = lacquer(0xe9e2d0);
+  const tilt = new THREE.Group(); rig.add(tilt);
+  const body = ball(1, G, 0, 1.95, -0.1); body.scale.set(0.95, 0.88, 1.38);
+  const rump = ball(0.78, G, 0, 1.9, -0.95);
+  const chest = ball(0.8, G, 0, 1.95, 0.75);
+  tilt.add(body, rump, chest);
+  if (cloth != null) {                 // a caparison over the back, gold-edged
+    const c = ball(1, lacquer(cloth), 0, 2.25, -0.1); c.scale.set(0.98, 0.62, 0.9);
+    const edge = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.04, 6, 36), metal(trim, 0.35)); edge.rotation.x = Math.PI / 2; edge.position.set(0, 2.0, -0.1); edge.scale.set(1.04, 1.5, 1);
+    tilt.add(c, edge);
+  }
+  const legs = [];
+  for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+    const pv = new THREE.Group(); pv.position.set(sx * 0.52, 1.5, sz * 0.78);
+    pv.add(cyl(0.3, 0.27, 1.5, G, 0, -0.75, 0, 18), cyl(0.3, 0.3, 0.06, NAIL, 0, -1.47, 0.02, 18));
+    for (const nx of [-0.13, 0, 0.13]) pv.add(ball(0.06, NAIL, nx, -1.42, 0.25));
+    tilt.add(pv); legs.push(pv);
+  }
+  const tail = new THREE.Group(); tail.position.set(0, 2.1, -1.55);
+  const tl = cyl(0.03, 0.05, 0.9, G, 0, -0.45, -0.05, 8); tl.rotation.x = -0.12;
+  tail.add(tl, ball(0.07, INK, 0, -0.92, -0.1)); tilt.add(tail);
+  // the head
+  const head = new THREE.Group(); head.position.set(0, 2.45, 1.45); tilt.add(head);
+  const skull = ball(1, G, 0, 0.1, 0); skull.scale.set(0.62, 0.66, 0.56);
+  const bossL = ball(0.3, G, -0.22, 0.52, 0.18), bossR = ball(0.3, G, 0.22, 0.52, 0.18);
+  const face = ball(1, G, 0, -0.08, 0.32); face.scale.set(0.42, 0.5, 0.36);
+  head.add(skull, bossL, bossR, face);
+  for (const sx of [-1, 1]) head.add(ball(0.055, INK, sx * 0.3, 0.12, 0.5), ball(0.018, lacquer(0xffffff), sx * 0.31, 0.14, 0.545));
+  const ears = [-1, 1].map((sx) => {
+    const h = new THREE.Group(); h.position.set(sx * 0.5, 0.15, -0.05);
+    const e = ball(1, G, sx * 0.42, -0.1, 0); e.scale.set(0.5, 0.62, 0.06);
+    const ei = ball(1, P, sx * 0.42, -0.1, 0.035); ei.scale.set(0.38, 0.5, 0.03);
+    h.add(e, ei); h.userData.side = sx; head.add(h); return h;
+  });
+  for (const sx of [-1, 1]) {           // short tusks beside the trunk's root, down and a little forward
+    const t = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.55, 12), IV);
+    t.position.set(sx * 0.2, -0.48, 0.5); t.rotation.set(Math.PI - 0.55, 0, sx * 0.18); head.add(t);
+  }
+  // the trunk
+  const N = 10, L = 0.2, trunk = [];
+  const rad = (k) => 0.2 - 0.13 * Math.pow(k / N, 0.9);
+  let parent = head;
+  for (let i = 0; i < N; i++) {
+    const j = new THREE.Group();
+    j.position.set(0, i === 0 ? -0.32 : -L, i === 0 ? 0.52 : 0);
+    j.add(ball(rad(i), G), cyl(rad(i), rad(i + 1), L, G, 0, -L / 2, 0, 16));
+    parent.add(j); trunk.push(j); parent = j;
+  }
+  const tip = new THREE.Group(); tip.position.y = -L; parent.add(tip);
+  tip.add(ball(rad(N) * 1.1, G));
+  const api = { root, rig, tilt, head, ears, trunk, tip, legs, tail, s };
+  api.lift = (u = 0, curl = 0.5) => trunk.forEach((j, i) => {
+    // rest: hangs down, the root a little forward, the last segments curling forward. Raised: the bend is spread over
+    // the chain so the trunk climbs in front of the forehead and the tip turns back over it, clear of the face.
+    // (the bend sits at the root: spread evenly over the chain it rolled the trunk into a tight loop at the mouth)
+    const restX = i === 0 ? -0.18 : i >= N - 3 ? -0.14 * (0.5 + curl) : 0;
+    const upX = i === 0 ? -2.2 : i < N - 3 ? -0.1 : -0.12 - 0.22 * curl;
+    j.rotation.set(lerp(restX, upX, u), 0, 0);
+  });
+  api.ears = (u = 0) => ears.forEach((h) => h.rotation.set(0, -h.userData.side * (0.35 - 0.75 * u), 0));
+  api.earHinges = ears;
+  api.step = (phase, amt = 0.4) => { legs.forEach((l, i) => (l.rotation.x = Math.sin(phase + (i === 0 || i === 3 ? 0 : Math.PI)) * amt * 0.5)); tilt.rotation.z = Math.sin(phase) * 0.03 * amt; };
+  api.rest = () => { api.lift(0); api.ears(0); legs.forEach((l) => l.rotation.set(0, 0, 0)); tilt.rotation.set(0, 0, 0); head.rotation.set(0, 0, 0); tail.rotation.set(0, 0, 0); };
+  api.sway = (t, k = 0) => { tail.rotation.z = 0.25 * Math.sin(t * 1.7 + k); head.rotation.z = 0.03 * Math.sin(t * 0.9 + k); };
+  api.rest();
+  return api;
+}
+
+// A crocodile: faces +Z, lies on y = 0, about 4.4 long and 0.75 high at s = 1. Dark olive back with rows of raised
+// scutes, a pale belly, a long snout whose lower jaw hinges open, bumps for the eyes, a tail of five segments.
+//   open(u): 0 shut, 1 wide.  swish(t, amt): the tail sways.  The jaw's hinge is `jaw` (rotate about X).
+export function makeCrocodile({ s = 1, hex = 0x3d4a2c, belly = 0x9a9a6a, eye = 0xf2c84a } = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group();
+  rig.scale.setScalar(s); root.add(rig);
+  const K = lacquer(hex), Bl = lacquer(belly), Sc = lacquer(0x2c3820), IV = lacquer(0xf4ecd8), INK = lacquer(C.ink);
+  const body = ball(1, K, 0, 0.36, 0); body.scale.set(0.58, 0.3, 1.15);
+  const under = ball(1, Bl, 0, 0.26, 0); under.scale.set(0.5, 0.2, 1.05);
+  rig.add(body, under);
+  for (let i = 0; i < 7; i++) for (const sx of [-1, 1]) {
+    const sc = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.12, 4), Sc);
+    sc.position.set(sx * 0.16, 0.64 - 0.02 * Math.abs(i - 3), -0.8 + i * 0.26); rig.add(sc);
+  }
+  const legs = [];
+  for (const [sx, sz] of [[-1, 0.62], [1, 0.62], [-1, -0.6], [1, -0.6]]) {
+    const pv = new THREE.Group(); pv.position.set(sx * 0.5, 0.3, sz);
+    const up = cyl(0.08, 0.1, 0.42, K, sx * 0.18, -0.08, 0, 8); up.rotation.z = sx * 1.1;
+    const ft = ball(1, K, sx * 0.4, -0.22, 0.06); ft.scale.set(0.12, 0.05, 0.14);
+    pv.add(up, ft); rig.add(pv); legs.push(pv);
+  }
+  const head = new THREE.Group(); head.position.set(0, 0.4, 1.05); rig.add(head);
+  // a long, low, narrow snout (the first one was short and round and read as a frog's head)
+  const skull = ball(1, K, 0, 0.0, 0.05); skull.scale.set(0.27, 0.14, 0.3);
+  const snout = turned([[0.0, 0.0], [0.15, 0.02], [0.14, 0.4], [0.11, 0.8], [0.09, 0.98], [0.0, 1.02]], K, 20);
+  snout.rotation.x = Math.PI / 2; snout.scale.set(1, 1, 0.55); snout.position.set(0, -0.01, 0.12);
+  const nose = ball(1, K, 0, 0.04, 1.1); nose.scale.set(0.1, 0.06, 0.08);
+  head.add(skull, snout, nose);
+  for (const sx of [-1, 1]) {
+    head.add(ball(0.06, K, sx * 0.12, 0.12, 0.08), ball(0.035, lacquer(eye), sx * 0.12, 0.15, 0.11), ball(0.017, INK, sx * 0.12, 0.162, 0.138));
+    for (let k = 0; k < 6; k++) { const th = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.05, 6), IV); th.position.set(sx * (0.13 - k * 0.012), -0.065, 0.3 + k * 0.14); th.rotation.x = Math.PI; head.add(th); }
+  }
+  const jaw = new THREE.Group(); jaw.position.set(0, -0.07, 0.08); head.add(jaw);
+  const lower = ball(1, Bl, 0, -0.03, 0.55); lower.scale.set(0.12, 0.045, 0.58);
+  jaw.add(lower);
+  const tail = [];
+  let parent = rig;
+  for (let i = 0; i < 5; i++) {
+    const j = new THREE.Group(); j.position.set(0, i === 0 ? 0.36 : 0, i === 0 ? -1.0 : -0.42);
+    const r = 0.26 - i * 0.045;
+    const seg = ball(1, K, 0, 0, -0.21); seg.scale.set(r, r * 0.75, 0.3);
+    j.add(seg);
+    const sc = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.1, 4), Sc); sc.position.set(0, r * 0.75, -0.21); j.add(sc);
+    parent.add(j); tail.push(j); parent = j;
+  }
+  const api = { root, rig, head, jaw, tail, legs, s };
+  api.open = (u = 0) => (jaw.rotation.x = 0.55 * u);
+  api.swish = (t, amt = 1) => tail.forEach((j, i) => (j.rotation.y = 0.18 * amt * Math.sin(t * 2.2 - i * 0.7)));
+  api.rest = () => { api.open(0); tail.forEach((j) => j.rotation.set(0, 0, 0)); head.rotation.set(0, 0, 0); };
+  api.rest();
+  return api;
+}
+
+// A discus (the Sudarshana chakra of Vishnu, the discs among the celestial weapons): a gold ring with a toothed rim,
+// twelve spokes and a hub, facing +Z, radius r. spin(t, speed) turns it about its own axis; `glow` is the light behind.
+// It floats: mark it (userData.floats) in a story so the PHYSICS check keeps it out of every doll.
+export function makeChakra(r = 0.5, { hex = C.gold, flame = 0xffd27a, teeth = 16, glow = true } = {}) {
+  const root = new THREE.Group(), wheel = new THREE.Group(); root.add(wheel);
+  const M = metal(hex, 0.3);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.09, 8, 48), M);
+  const inner = new THREE.Mesh(new THREE.TorusGeometry(r * 0.45, r * 0.05, 6, 32), M);
+  wheel.add(ring, inner, cyl(r * 0.16, r * 0.16, r * 0.12, M, 0, 0, 0, 20));
+  wheel.children[2].rotation.x = Math.PI / 2;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2, sp = cyl(r * 0.03, r * 0.03, r * 0.9, M, Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, 0, 6);
+    sp.rotation.z = a - Math.PI / 2; wheel.add(sp);
+  }
+  for (let i = 0; i < teeth; i++) {
+    const a = (i / teeth) * Math.PI * 2, th = new THREE.Mesh(new THREE.ConeGeometry(r * 0.08, r * 0.22, 4), M);
+    th.position.set(Math.cos(a) * r * 1.12, Math.sin(a) * r * 1.12, 0); th.rotation.z = a - Math.PI / 2; wheel.add(th);
+  }
+  let g = null;
+  if (glow) { g = makeGlow(flame, r * 4.2); g.material.opacity = 0.35; g.position.z = -0.05; root.add(g); }
+  return { root, wheel, glow: g, spin: (t, speed = 2) => (wheel.rotation.z = -t * speed) };
+}

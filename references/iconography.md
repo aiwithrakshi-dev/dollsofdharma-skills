@@ -45,7 +45,9 @@ The storyboard that goes to Drive is the one made from the finished video: it is
 - **Brahma:** four faces, white beard, red or golden skin, Vedas and lotus, seated on a lotus. The engine has no
   four-faced doll: show him as light in a halo over his lotus, never as a one-headed doll.
 - **Vishnu:** dark blue, four arms (conch, discus, mace, lotus), crown, yellow garment. Show with four arms or as
-  light/symbol.
+  light/symbol. Day 12: a solid form of pale gold light (no face) with a tall gold crown and a ring of rays, his discus
+  (`makeChakra`) beside him, on Garuda. Additive glows alone vanish against a bright sky or a cloud: give a form of light a
+  solid core.
 - **Shiva:** pale ash-blue skin, matted hair with the crescent moon and Ganga, third eye, trident, damaru, snake at the
   neck, tiger skin. Never comic.
 - **Parvati / Devi:** fair or golden, red sari, crown, calm. Durga: many arms, lion; show symbolically if the arms

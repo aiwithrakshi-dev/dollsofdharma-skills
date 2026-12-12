@@ -5,7 +5,7 @@ import { E } from "../engine/world/kit.js";
 
 const fail = (m) => { console.log("FAIL " + m); process.exitCode = 1; };
 const need = (mod, names, where) => names.forEach((n) => typeof mod[n] === "function" || fail(`${where} does not export ${n}`));
-need(stage, ["makePlatter", "makeStage", "makeTree", "makeRiver", "makeSea", "makeMotes", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "makeBasket", "makeHalo", "poseTrunk", "fanEars", "breakTusk", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset", "express"], "stage.js");
+need(stage, ["makePlatter", "makeStage", "makeTree", "makeRiver", "makeSea", "makeMotes", "makeVessel", "makeKunda", "makeCradle", "makeRam", "makeGaruda", "makeBasket", "makeHalo", "makeElephant", "makeCrocodile", "makeChakra", "poseTrunk", "fanEars", "breakTusk", "place", "face", "arms", "pray", "bow", "walk", "stride", "gaze", "setEyes", "idle", "reset", "express"], "stage.js");
 need(dolls, ["makeDoll", "makeCrown", "makeBow", "makeArrow", "makeMace", "makeAxe", "makeTrident", "makeVajra", "makeWarrior", "makeMonkey", "addHeads", "setFace", "makeGanesha", "poseTrunk", "fanEars", "breakTusk"], "dolls.js");
 
 const d = dolls.makeDoll({ skin: 0xf1c08a, lower: 0xd8322a, scale: 1.2 });
@@ -122,3 +122,25 @@ globalThis.document = globalThis.document || { createElement: () => ({ width: 1,
 { const bk = stage.makeBasket({ skin: 0xe9b27a }); if (!(bk.root && bk.baby && bk.armour && bk.glow)) fail("makeBasket: { root, baby, armour, glow }");
   const h = stage.makeHalo({ r: 0.8, n: 12 }); if (!(h.root && h.rays && h.rays.children.length === 12)) fail("makeHalo: { root, rays } with n rays"); }
 console.log(process.exitCode ? "engine check failed" : "engine ok");
+
+// the elephant (Day 12): the trunk hangs at rest, rises above the head when lifted, and rest() puts it back
+{
+  const THREE = (await import("../engine/world/kit.js")).THREE;
+  const el = stage.makeElephant({ s: 1 });
+  const tipY = () => { el.root.updateMatrixWorld(true); return el.tip.getWorldPosition(new THREE.Vector3()).y; };
+  const headY = () => el.head.getWorldPosition(new THREE.Vector3()).y;
+  const hang = tipY();
+  if (!(hang < headY() - 1.2)) fail("makeElephant: at rest the trunk must hang well below the head, tip at " + hang.toFixed(2));
+  el.lift(1);
+  const up = tipY();
+  if (!(up > headY() + 0.6)) fail("makeElephant: lift(1) must raise the trunk tip above the head, got " + up.toFixed(2) + " vs head " + headY().toFixed(2));
+  // the raised trunk climbs in front of the face: no point of it may come back behind the forehead
+  el.root.updateMatrixWorld(true);
+  const headZ = el.head.getWorldPosition(new THREE.Vector3()).z;
+  if (!el.trunk.every((j) => j.getWorldPosition(new THREE.Vector3()).z > headZ + 0.1)) fail("makeElephant: lift(1) curls the trunk back into the head");
+  el.ears(1); el.step(1.0, 0.5); el.rest();
+  if (Math.abs(tipY() - hang) > 1e-9 || el.legs.some((l) => l.rotation.x !== 0)) fail("makeElephant: rest() must put the trunk and legs back");
+  const cr = stage.makeCrocodile({ s: 1 });
+  cr.open(1); if (!(cr.jaw.rotation.x > 0.4)) fail("makeCrocodile: open(1) opens the jaw");
+  cr.swish(2.0, 1); cr.rest(); if (cr.jaw.rotation.x !== 0 || cr.tail.some((j) => j.rotation.y !== 0)) fail("makeCrocodile: rest() shuts the jaw and straightens the tail");
+}
