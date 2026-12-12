@@ -1,0 +1,37 @@
+# Run of 13 Dec 2026 (scheduled, 00:55 IST onwards)
+dod tonight: Day 10 (posts 13 Dec) was finished and its report sent; Day 11 (posts 14 Dec) was already made, so this run built Day 12 (posts Tuesday 15 Dec), two days in hand.
+Fresh workspace: doctor wanted puppeteer-core (installed through the HyperFrames npx cache) and the three series themes (fetched from ElevenLabs by generation id, no credits). Then Ready.
+Order kept: research, script, story files with cast lists, character sheet and visual sheet looked at and fixed, then narration, mix, stage check, storyboard from the scene, render, storyboard from the video.
+
+# Calls taken without asking
+Scripts rewritten from the sources rather than the v2 draft (10 lines each; 131, 127 and 132 words). Hooks: "King Pandu embraced his wife Madri, and a sage's curse took his life."; "Divine weapons took form before Rama, and bowed to him."; "A crocodile held Gajendra for a thousand years, until the elephant cried out to Vishnu."
+All three v2 comment questions kept word for word; the v2 Instagram captions are kept as the calendar has them (they pass the v2 format: hook, story line, the question, 8 hashtags starting #dollsofdharma #sanatandharma).
+mb: told soberly. "Embraced" for the text's union; the picture is Pandu reaching towards Madri under a blossom tree while she turns away, afraid, as the text says she resisted. His death is not staged: a red flash, then Madri kneeling by his fallen staff and rudraksha beads while a pale light rises from the grass. Madri's death on his pyre is one sober line ("Madri followed him in death"); on screen only a small fire far up the dark slope and two lights rising while Kunti holds the twins. The journey to Hastinapura and the rites there are left out for length.
+rm: the weapons "in astral bodies" are shown as columns of light with their emblems (three discs, the thunderbolt, the trident, a mace, a noose, the Brahma weapon as a shining arrow); they bow by leaning. Lakshmana stands by but is not named (the sargas do not name him here).
+hs: Vishnu is shown as a form of pale gold light with a gold crown and a ring of rays on Garuda, his discus beside him; the engine has no faithful four-armed Vishnu. The discus never strikes on screen: it flashes down, light fills the frame, the crocodile is gone and a small light rises (Huhu freed). Gajendra's earlier life as Indradyumna is left out for length.
+The crocodile's snout was rebuilt after the character sheet (the first read as a frog's head); the hs narration was generated while that fix was being made, since the figures' identities were already right.
+A new elephant, crocodile and discus were built in the engine tonight (engine commit), checked from every side in the hs character sheet.
+
+# Iconography checked in the character sheets
+Pandu the king: pale skin, crown, indigo dhoti, bow. Pandu the ascetic: pale skin, matted hair in a knot, saffron cloth. Madri: fair, purple sari, tiara. Kunti: as on Day 10, red sari. The sage Kindama: grey beard and hair in a knot, brown-ochre cloth. The five boys: small dolls in distinct colours; Arjuna dark. The stag and doe: spotted deer side by side.
+Rama: blue skin, crown, yellow dhoti, bow; Lakshmana: fair, crown, red, bow; Vishvamitra: white beard, matted bun, staff (as on Day 11).
+Gajendra: grey elephant, domed head, wide ears, two short tusks, trunk hanging clear of the body and raised high in front of the forehead with a golden lotus; a red, gold-edged caparison and a gold forehead ornament for the king. His wives and a calf: plain grey. The crocodile: dark olive, long narrow snout, scutes; frightening only by its size, nothing vulgar from any side. Garuda: the engine's gold-and-red bird. Vishnu: as light (above).
+
+# Physics and staging
+dod stage: POSE, ORDER and PHYSICS ok for all three before each render. Floating things marked for the physics check: the weapons' bodies of light and emblems (rm), the discus and the form of light (hs).
+Found by eye in the sheets and storyboards and fixed before rendering: mb the twins standing inside Kunti's skirt (PHYSICS), the over-the-shoulder flashback filled with the back of Pandu's head, Pandu's face turned away in the hook, the couple at the edge of the wide spring shot, Kunti's head under the end card; rm the bodies of light washing out against a bright sky (the clearing is now a dark dawn), Rama standing in the campfire (the fire moved aside), Rama cut by the frame in the close shots; hs Gajendra seen from behind with his head out of frame in most shots, the crocodile hidden under the water and on the far leg, the raised trunk rolling into a loop at the mouth (engine fix), Vishnu's light invisible against a cloud (now a solid form), clouds from the sky set drifting over the lake, Garuda under the end card (in the last shot the Lord has gone and his light fades from the sky).
+
+# Not verified
+Pronunciation of Pandu, Madri, Kindama, Kunti, Vishvamitra, Tataka, Gajendra, Trikuta, Varuna, Garuda (narration measured, not listened to).
+Adi Parva 118 was read for Day 9 (mahabharataonline.com); 125 to 127 tonight in Ganguli only. Bala Kanda 28 in Shastri's translation only. Bhagavata 8.2-8.4 in the Bhaktivedanta translation only.
+
+# ElevenLabs
+Narration: mb 500, rm 497, hs 539 credits (one take each, eleven_v4, Rakshith's voice); Scribe transcriptions and theme downloads free.
+Used tonight: 1,536 credits (account 46,146 -> 47,682 of 121,045); 73,363 left. Credits reset on 6 Jan 2027.
+
+# Shipped with rough parts (named here so they can be judged)
+rm: the weapons' bodies of light read as pale frosted columns more than glowing figures; in the touch shot the discus sits in front of Rama's hand and skirt from the camera's side (not touching: PHYSICS ok).
+hs: the crocodile is small at water level, and the lake (a widened river surface) shows strong stripes; Garuda is the engine's round, friendly bird.
+
+# Times (IST)
+Narration done 01:20. Renders: mb 01:20 to 01:47 (its first piece failed at once and was redone by the second try), rm 01:48 to 02:17, hs 02:16 to 02:49. All 18 files in Drive by 02:55; Drive listings checked (six files per folder, video sizes equal to the local copies); audit PASS 22 of 22 for each reel at about 03:00.
