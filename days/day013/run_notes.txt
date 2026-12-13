@@ -1,0 +1,38 @@
+# Run of 14 Dec 2026 (scheduled, 00:55 IST onwards)
+dod tonight: Day 11 (posts 14 Dec) was finished and its report sent; Day 12 (posts 15 Dec) was already made, so this run built Day 13 (posts Wednesday 16 Dec), two days in hand.
+Fresh workspace: doctor wanted puppeteer-core (installed through the HyperFrames npx cache) and the three series themes (fetched from ElevenLabs by generation id, no credits). Then Ready.
+Order kept: research, script, story files with cast lists, character sheet and visual sheet looked at and fixed, then narration, mix, stage check, storyboard from the scene, render, storyboard from the video.
+
+# Calls taken without asking
+Scripts rewritten from the sources rather than the v2 draft (10 lines each; 128, 127 and 127 words). Hooks: "Duryodhana poisoned Bhima, bound him, and threw him into the Ganga."; "One arrow from Rama threw the demon Maricha a hundred yojanas, into the sea."; "Vishnu's own gatekeepers were born three times as his greatest enemies."
+All three v2 comment questions kept word for word. Instagram captions rewritten (days/day013/captions/): mb so its question is the CTA (the calendar's asked a different question); rm with the story line from the fact check; hs because the calendar's hook stated the later telling (the choice of births) as fact.
+mb: no harm on screen. The poison is a faint green glow over a plate of sweets; Bhima lies down and his eyes close; the binding is a coil of creeper cords on the bank and the throw is rings spreading on dark water under Duryodhana's silhouette. Under the river Bhima sinks gently, eyes shut, bound loosely in green cords; the serpents circle him and the poison leaves him as green motes (no bite shown close). The Kaurava boys of Bhima's rough games sit laughing on the grass; nobody is shown hurt. Fact score 85: the Naga drink and the eight days are in Ganguli (the vulgate), not in the critical edition. Vasuki, the family's search and Vidura's warning, and the second poisoning are left out for length.
+rm: the blood rain is a thin dark-red rain seen from afar. Maricha whirls away small over the clouds and floats senseless and breathing on the sea. Subahu's fall is an orange burst high in the clouds; the wind weapon is the dark clouds blown away. The golden deer line ("would one day return as a golden deer") is from Aranya Kanda, told as what was to come.
+hs: the choice of seven births as devotees or three as enemies is not in the Bhagavata; the narration says "Tradition adds a choice". Jaya and Vijaya are four-armed as the text describes them (engine's new addArms). The Kumaras, naked in the text, wear plain white cloth. Vishnu is a form of pale gold light with a crown, a ring of rays and his discus (no faithful four-armed Vishnu doll yet); Lakshmi, who came with him in 3.15, is left out. The three pairs' ends are not staged: a discus of light falls, light fills the frame, the pair is gone, two lights rise and come back to the gate.
+
+# Iconography checked in the character sheets
+Bhima: young, sturdy, maroon dhoti, hair in a knot, a mace (as in Day 12's colours). Duryodhana: crown, turmeric dhoti, maroon sash. Three Kaurava boys: small, distinct colours. Aryaka: a white-bearded Naga elder with a five-headed cobra hood above and behind his head (makeHood), teal and gold. Kunti: red sari, tiara (as before). Yudhishthira: white. The serpents: green cobras, hood spread only when they rear.
+Rama: blue, crown, yellow, bow; Lakshmana: fair, crown, red, bow; Vishvamitra: white beard, matted bun (as on Days 11 and 12). Maricha and Subahu: dark rakshasas with two ivory horns, angry faces; nothing obscene from any side. Two sages of the hermitage. The golden deer.
+Jaya and Vijaya: blue skin, four arms (conch and discus in the raised hands, a mace in the lower right), gold crowns, yellow dhoti. The four Kumaras: boy-sages in white with topknots. Hiranyaksha and Hiranyakashipu: crowned, dark, bearded, angry. Ravana: ten heads, crown. Kumbhakarna: a giant, dark, bearded. Shishupala and Dantavakra: crowned kings, angry.
+
+# Physics and staging
+dod stage: POSE, ORDER and PHYSICS ok for all three before each render. Floating things marked for the physics check: the serpents (mb), the discus and Vishnu's form of light (hs).
+Found by eye in the sheets and storyboards and fixed before rendering: mb the serpents first read as strings of beads and the hood as a leg (rebuilt as thirty close-set beads, the hood spread only when rearing), the house's pillar filling the throw shot, Bhima's back to the camera over the sweets and with Aryaka, Kunti's back to the camera at the homecoming, the closing serpent hidden behind the mace; rm Rama seen from behind in the hook and in the fire-and-wind shot, Maricha too close to the lens, Lakshmana standing in the altar (PHYSICS), a sage's hand in another sage (PHYSICS), the fire's flame turning between pieces (ORDER); hs the first gate's pillar across the gatekeepers, the seven lamp bowls left on the floor in every shot (an orange row), the barring and curse shots cut at the edges, the maces in front of the gatekeepers' faces when they join their palms, the three births cut at the frame's edges, a throne back floating.
+ORDER: an engine leak found tonight: reset() did not clear idle's breath and head drift, so a doll that a shot does not idle (lying, asleep) carried them over from another frame. reset() now clears them (engine commit).
+mb: Bhima's mace pointed straight at Kunti as he walked home in the first render (seen in the storyboard from the video): the mace is now carried upright and the 50-60 s piece was rendered again.
+
+# Shipped with rough parts (named here so they can be judged)
+mb: the Kaurava boys "tumbled" in Bhima's games read as standing small rather than sitting; the serpents are toy-like bead bodies.
+rm: Rama is in profile in the hook and Maricha is small at the top left of the frame; the rakshasas' storm clouds are white puffs on a dark sky.
+hs: the barring and the curse are seen from behind the four Kumaras, so their angry faces are not seen (the gatekeepers' faces are); the crossed maces barely cross.
+
+# Not verified
+Pronunciation of Duryodhana, Bhima, Pramanakoti, Kauravas, Aryaka, Naga; Vishvamitra, Maricha, Subahu, Lakshmana, yojanas, Manava; Jaya, Vijaya, Vaikuntha, Kumaras, Hiranyaksha, Hiranyakashipu, Ravana, Kumbhakarna, Shishupala, Dantavakra (narration measured, not listened to).
+Adi Parva 128-129 in Ganguli only (sacred-texts and mahabharataonline copies of the same translation). Bala Kanda 30 in one full translation (valmikiramayan.net) and a retelling. Bhagavata 3.16 and 7.1 in the Bhaktivedanta translation, 3.15 in Tagare's; 7.1.42-43 and 3.16.27-28 were read only through a summary of the chapter view.
+
+# ElevenLabs
+Narration: mb 524, rm 503, hs 544 credits (one take each, eleven_v4, Rakshith's voice); Scribe transcriptions and theme downloads free.
+Used tonight: 1,569 credits (account 47,682 -> 49,251 of 121,045); 71,794 left. Credits reset on 6 Jan 2027.
+
+# Times (IST)
+Research and scripts 01:00-01:12; stories, character and visual sheets 01:12-01:27; narration 01:26-01:28. Renders: mb 01:32-02:01 (its first piece failed at once and was redone by the second try; the 50-60 s piece redone 03:04-03:09), rm 02:01-02:31, hs 02:31-03:04. All 18 files in Drive by 03:18 (scripts, captions, character and visual sheets by 02:07); Drive listings checked (six files per folder, video sizes equal to the local copies).
