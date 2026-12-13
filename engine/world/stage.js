@@ -1,7 +1,7 @@
 // The shared stage for the daily reels: sky, light, ground, a few props, and small helpers for
 // posing the dolls. A story builds its sets into zones and lists its shots; apply() draws one frame.
 import { THREE, C, clamp, lerp, hash, lacquer, paint, metal, glowMat, turned, ball, box, cyl, group } from "./kit.js";
-import { MOODS, setFace, poseTrunk, fanEars, breakTusk } from "./dolls.js";
+import { MOODS, setFace, poseTrunk, fanEars, breakTusk, raiseArms } from "./dolls.js";
 
 export { MOODS };
 
@@ -955,7 +955,7 @@ export function express(d, mood, k = 1, from) {
   const round = a.open < 0.02 ? b.round : b.open < 0.02 ? a.round : m("round");
   setFace(d, { curve: m("curve"), width: m("width"), open: m("open"), round, brow: m("brow"), tilt, lift, eyes: m("eyes"), set: lerp(a.set || 0, b.set || 0, k) });
 }
-export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); if (d.face && d.face.now !== d.face.base) setFace(d, d.face.base); if (d.trunk) { poseTrunk(d); fanEars(d, 0); breakTusk(d, false); } }
+export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.tilt.position.set(0, 0, 0); if (d.neck) d.neck.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); if (d.face && d.face.now !== d.face.base) setFace(d, d.face.base); if (d.trunk) { poseTrunk(d); fanEars(d, 0); breakTusk(d, false); } if (d.armL2) raiseArms(d, 1); }
 // Ganesha's trunk, ears and tusk (made in dolls.js), here too so a story imports its posing from one place.
 export { poseTrunk, fanEars, breakTusk };
 
@@ -1111,4 +1111,71 @@ export function makeChakra(r = 0.5, { hex = C.gold, flame = 0xffd27a, teeth = 16
   let g = null;
   if (glow) { g = makeGlow(flame, r * 4.2); g.material.opacity = 0.35; g.position.z = -0.05; root.add(g); }
   return { root, wheel, glow: g, spin: (t, speed = 2) => (wheel.rotation.z = -t * speed) };
+}
+
+// A serpent (v3.3, 14 Dec 2026): the Nagas of the river's depths. A chain of tapering lacquer beads with a cobra's head,
+// faces +Z, about 3.2 long at s 1. Every frame is set from time: set(t, swim, rise, coil). swim 0 to 1 sends a wave down
+// the body; rise 0 to 1 lifts the front third into an upright column with the hood spread above it (a cobra standing);
+// coil 0 to 1 winds the body into a flat spiral round the root. rest() rears it, hood spread. `.head`, `.segs` the beads.
+// Mark its meshes userData.floats in a story so the PHYSICS check keeps it out of every doll.
+export function makeSerpent({ s = 1, hex = 0x2f6a4a, belly = 0xe6d8a0, hood = true, eye = 0xf2c84a } = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(s); root.add(rig);
+  const K = lacquer(hex), Bl = lacquer(belly), INKm = lacquer(C.ink);
+  // thirty close-set beads, so the body reads as one smooth length and not as a string of beads
+  const N = 30, GAP = 0.11, COL = 11, segs = [];
+  for (let i = 0; i < N; i++) { const u = i / (N - 1), r = 0.135 * (1 - 0.8 * u) + 0.025 + 0.02 * Math.sin(Math.min(1, u * 4) * Math.PI); const b = ball(r, K); rig.add(b); segs.push(b); }
+  const head = new THREE.Group(); rig.add(head);
+  const skull = ball(1, K, 0, 0, 0.04); skull.scale.set(0.12, 0.075, 0.19);
+  const snout = ball(1, K, 0, -0.01, 0.2); snout.scale.set(0.075, 0.05, 0.1);
+  head.add(skull, snout);
+  for (const sx of [-1, 1]) head.add(ball(0.03, lacquer(eye), sx * 0.085, 0.035, 0.1), ball(0.014, INKm, sx * 0.1, 0.04, 0.11));
+  // the hood spreads only when the cobra rears (rise); a serpent gliding flat has a narrow neck
+  const hoodG = new THREE.Group(); hoodG.position.set(0, -0.06, -0.08); head.add(hoodG);
+  if (hood) {
+    const h = ball(1, K, 0, 0, 0); h.scale.set(0.3, 0.34, 0.055);
+    const hb = ball(1, Bl, 0, -0.02, 0.035); hb.scale.set(0.2, 0.25, 0.035);
+    hoodG.add(h, hb);
+  }
+  const api = { root, rig, head, segs, s };
+  const flat = (i) => [0, 0.15, -i * GAP];
+  const column = (i) => (i < COL ? [0, 0.15 + (COL - i) * GAP, -COL * GAP + 0.02 * (COL - i)] : flat(i));
+  const spiral = (i) => { const a = i * 0.36, r = 0.22 + i * 0.034; return [Math.cos(a) * r, 0.15 + (N - i) * 0.004, Math.sin(a) * r]; };
+  api.set = (t = 0, swim = 0, rise = 0, coil = 0) => {
+    for (let i = 0; i < N; i++) {
+      const f = flat(i), c = column(i), sp = spiral(i);
+      const lift = i < COL ? rise : 0;
+      let x = lerp(lerp(f[0], c[0], lift), sp[0], coil), y = lerp(lerp(f[1], c[1], lift), sp[1], coil), z = lerp(lerp(f[2], c[2], lift), sp[2], coil);
+      x += swim * (1 - lift) * (1 - coil) * 0.26 * Math.sin(i * 0.4 - t * 4.2) * Math.min(1, 0.3 + i / 14);
+      segs[i].position.set(x, y, z);
+    }
+    const p0 = segs[0].position, up = rise * (1 - coil);
+    head.position.set(p0.x, p0.y + 0.05 + 0.06 * up, p0.z + lerp(0.12, 0.06, up));
+    head.rotation.set(-0.1 * up, swim * (1 - coil) * 0.3 * Math.sin(-t * 4.2), 0);
+    hoodG.visible = up > 0.35; hoodG.scale.set(lerp(0.4, 1, up), lerp(0.7, 1, up), 1);
+  };
+  api.rest = () => api.set(0, 0, 0.85, 0); // at rest a cobra rears, hood spread, as in temple images (and the character sheet)
+  api.rest();
+  return api;
+}
+
+// A Naga's hood (v3.3, 14 Dec 2026): five cobra heads fanned in an arc above and behind a doll's head, hoods spread, the
+// pale underside of each hood facing forward: the canopy of a Naga king (Aryaka, Vasuki). Hang `.root` on `d.head` at
+// (0, 0.2, -0.32). n heads (odd), hex the scales, belly the hood's face.
+export function makeHood({ n = 5, hex = 0x2f6a4a, belly = 0xe6d8a0, eye = 0xf2c84a } = {}) {
+  const root = new THREE.Group();
+  const K = lacquer(hex), Bl = lacquer(belly), INKm = lacquer(C.ink);
+  const neckGeo = new THREE.CylinderGeometry(0.06, 0.09, 0.7, 12);
+  for (let k = 0; k < n; k++) {
+    const a = (k - (n - 1) / 2) * 0.42;
+    const g = new THREE.Group();
+    const neck = new THREE.Mesh(neckGeo, K); neck.position.y = 0.3;
+    const hood = ball(1, K, 0, 0.72, 0); hood.scale.set(0.2, 0.26, 0.05);
+    const face = ball(1, Bl, 0, 0.7, 0.03); face.scale.set(0.13, 0.19, 0.03);
+    const skull = ball(1, K, 0, 0.94, 0.08); skull.scale.set(0.085, 0.06, 0.13);
+    g.add(neck, hood, face, skull);
+    for (const sx of [-1, 1]) g.add(ball(0.022, lacquer(eye), sx * 0.05, 0.97, 0.16), ball(0.011, INKm, sx * 0.052, 0.975, 0.18));
+    g.rotation.z = -a; g.position.set(Math.sin(a) * 0.1, 0, Math.abs(a) * -0.08);
+    root.add(g);
+  }
+  return { root };
 }

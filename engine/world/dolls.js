@@ -410,6 +410,46 @@ export function addHeads(d, { skin, hair = C.ink, stern = true, crown = true } =
   return out;
 }
 
+// A second pair of arms for a four-armed figure (v3.3, 14 Dec 2026): Vishnu's gatekeepers Jaya and Vijaya, and later
+// any deity whose images have four arms. The pair sits a little behind and above the doll's own arms and is raised out
+// to the sides, so its two hands rest beside the head and below the crown, the way temple images hold the conch and the
+// discus. Same skin and bangles as the doll; the hands carry part "hand", so the PHYSICS check probes them like any hand.
+// `left` and `right` are objects to hold (makeConch, makeChakra(...).root): they are set upright in the raised hands.
+// `raiseArms(d, u)` lowers them (0: hanging behind the first pair) or raises them (1, the rest); reset() puts them at 1.
+export function addArms(d, { skin, left = null, right = null } = {}) {
+  const sk = lacquer(skin);
+  const pair = [];
+  for (const sx of [1, -1]) {
+    const a = arm(sx, sk, 1.46);
+    a.position.set(sx * 0.47, 1.46, -0.16);
+    a.userData.part = sx > 0 ? "upper left arm" : "upper right arm";
+    const held = sx > 0 ? left : right;
+    if (held) { const hold = new THREE.Group(); hold.position.set(0, -0.68, 0.04); hold.rotation.z = -sx * 2.3; hold.add(held); a.add(hold); }
+    d.squash.add(a);
+    pair.push(a);
+  }
+  [d.armL2, d.armR2] = pair;
+  raiseArms(d, 1);
+  return pair;
+}
+export function raiseArms(d, u = 1) {
+  if (!d.armL2) return;
+  d.armL2.rotation.set(-0.25 * u, 0, 0.3 + 2.0 * u);
+  d.armR2.rotation.set(-0.25 * u, 0, -0.3 - 2.0 * u);
+}
+// A conch (shankha): a white spiral shell, its point up when held in a raised hand of addArms.
+export function makeConch(s = 1) {
+  const g = new THREE.Group();
+  const shell = turned([[0, -0.22], [0.08, -0.18], [0.13, -0.06], [0.12, 0.06], [0.08, 0.16], [0.03, 0.24], [0, 0.26]], lacquer(0xfbf6ea), 24);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.025, 6, 16), lacquer(0xf2c8b0));
+  lip.position.y = -0.12; lip.rotation.x = Math.PI / 2;
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.018, 6, 16), GOLD);
+  band.rotation.x = Math.PI / 2;
+  g.add(shell, lip, band);
+  g.scale.setScalar(s);
+  return g;
+}
+
 // A mace: grip at the origin, head up along +Y.
 export function makeMace(len = 1.2, headHex = C.gold) {
   const mace = new THREE.Group();

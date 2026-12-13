@@ -60,7 +60,10 @@ The storyboard that goes to Drive is the one made from the finished video: it is
 - **Krishna:** dark blue, peacock feather, flute, yellow garment.
 - **Sages (Vyasa, Vasistha, Vishvamitra, Valmiki):** long white or grey beard, matted hair in a knot, saffron or white
   cloth, rudraksha; Vyasa dark-skinned (Krishna Dvaipayana). A face must read: skin and beard in clearly different tones.
-- **Rakshasas:** dark, horned or fanged, angry; frightening, never obscene.
+- **Jaya and Vijaya (Vishnu's gatekeepers):** four arms, as the Bhagavata describes them (3.15: "four bluish arms", maces, diadems): `addArms` with the conch and the discus in the raised hands, the lower right hand on a mace; blue skin, yellow dhoti, gold crown. Day 13.
+- **The four Kumaras:** boy-sages of five or six years; the text says naked, the dolls wear plain white cloth (dignity); topknots, tilak, calm.
+- **Nagas:** a Naga elder (Aryaka) is a dignified doll with a five-headed cobra hood (`makeHood`) above and behind his head; serpents of the Naga world are `makeSerpent`, hood spread only when they rear. Never coiled round a doll's body.
+- **Rakshasas:** dark, horned or fanged, angry; frightening, never obscene. Horns: two ivory cones on the head, angled out (Day 13 Maricha and Subahu). Asura kings (Hiranyakashipu, Hiranyaksha): crowned, dark-skinned, bearded, angry, no horns.
 
 ## When in doubt
 

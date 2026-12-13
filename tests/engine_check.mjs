@@ -144,3 +144,25 @@ console.log(process.exitCode ? "engine check failed" : "engine ok");
   cr.open(1); if (!(cr.jaw.rotation.x > 0.4)) fail("makeCrocodile: open(1) opens the jaw");
   cr.swish(2.0, 1); cr.rest(); if (cr.jaw.rotation.x !== 0 || cr.tail.some((j) => j.rotation.y !== 0)) fail("makeCrocodile: rest() shuts the jaw and straightens the tail");
 }
+
+// v3.3 (14 Dec 2026): four arms, a conch, a serpent that swims, rises and coils from t alone, a Naga's hood
+{
+  const fd = dolls.makeDoll({ skin: 0x3a5aa8, lower: 0xf2c84a });
+  const pair = dolls.addArms(fd, { skin: 0x3a5aa8, left: dolls.makeConch(), right: stage.makeChakra(0.2).root });
+  if (!(pair.length === 2 && fd.armL2 && fd.armR2)) fail("addArms: a second pair as d.armL2 and d.armR2");
+  fd.armL2.rotation.set(0, 0, 0); stage.reset(fd);
+  if (!(fd.armL2.rotation.z > 2 && fd.armR2.rotation.z < -2)) fail("addArms: reset() raises the second pair again");
+  let hands = 0; fd.root.traverse((o) => { if (o.userData.part === "hand") hands++; });
+  if (hands !== 4) fail("addArms: four hands for the PHYSICS check, got " + hands);
+  const sp = stage.makeSerpent({ s: 1 });
+  sp.set(2.0, 1, 0, 0); const a = sp.segs[5].position.clone();
+  sp.set(9.0, 0, 0, 0); sp.set(2.0, 1, 0, 0);
+  if (sp.segs[5].position.distanceTo(a) > 1e-9) fail("makeSerpent: set() must depend only on its arguments");
+  sp.set(0, 0, 1, 0);
+  if (!(sp.head.position.y > 1.2)) fail("makeSerpent: rise lifts the head, got " + sp.head.position.y);
+  sp.set(0, 0, 0, 0);
+  if (!(sp.head.position.y < 0.4)) fail("makeSerpent: set(t, 0, 0, 0) lies flat");
+  sp.rest();
+  if (!(sp.head.position.y > 1.0)) fail("makeSerpent: rest() rears");
+  if (stage.makeHood({ n: 5 }).root.children.length !== 5) fail("makeHood: five heads");
+}

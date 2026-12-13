@@ -255,8 +255,10 @@ window.__cast = (i, v) => {
     const hp = (d.head || d.root).getWorldPosition(new THREE.Vector3()), s = d.scale || d.s || 1;
     cam.position.set(0, hp.y - 0.15 * s, hp.z + 3.4 * s); cam.lookAt(0, hp.y - 0.15 * s, 0);
   } else {
-    const dist = Math.max((size.y * 0.5) / Math.tan((15 * Math.PI) / 180), (size.x * 0.5) / (Math.tan((15 * Math.PI) / 180) * (W / H))) * 1.25;
-    cam.position.set(0, c.y + size.y * 0.04, c.z + dist); cam.lookAt(0, c.y, c.z);
+    // the widest the figure gets as it turns (a serpent or a crocodile is long in z), and the camera stands outside its box
+    const wide = Math.max(size.x, size.z);
+    const dist = Math.max((size.y * 0.5) / Math.tan((15 * Math.PI) / 180), (wide * 0.5) / (Math.tan((15 * Math.PI) / 180) * (W / H))) * 1.25;
+    cam.position.set(0, c.y + size.y * 0.04, c.z + Math.max(0, size.z * 0.5 - size.x * 0.5) + dist); cam.lookAt(0, c.y, c.z);
   }
   renderer.setRenderTarget(null);
   renderer.render(castStudio, cam);
