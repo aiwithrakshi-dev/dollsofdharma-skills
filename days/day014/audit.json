@@ -1,0 +1,374 @@
+{
+ "day": 14,
+ "date": "2026-12-17",
+ "weekday": "Thursday",
+ "made_at": "2026-12-15T03:17:00+05:30",
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 0,
+ "films": {
+  "mb": {
+   "series": "Mahabharata",
+   "title": "The stranger and the ball in the well",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 014 Mahabharata - The stranger and the ball in the well.mp4, 129.5 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.3 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.1 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 139 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "11 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 27 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "127 spoken words (want 85 to 140), hook 15 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Would you have guessed the stranger was Drona?"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "v2 format, 8 hashtags, 396 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Adi Parva (Sambhava), how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "12 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.24 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.990 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Hook reads at 0.2 s (Drona at the well, the glowing chain of grass, the boys behind); faces clear in every frame; the ball and the arrow never pass into anyone; word captions sit on bodies, never on faces; end card clean. Storyboard from the video looked at frame by frame."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "6 of 6 files: script 1, caption 1, video 1, character sheet 1, storyboard 1, visual sheet 1, video 7.24 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 014 - 17 Dec 2026",
+   "folder_id": "17x36a-6wCwjvmil2_LJC7Pbqp1aTYCxB"
+  },
+  "rm": {
+   "series": "Ramayana",
+   "title": "The place where Shiva burned the god of love",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 014 Ramayana - The place where Shiva burned the god of love.mp4, 146.0 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.4 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.0 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 137 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "10 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 24 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "123 spoken words (want 85 to 140), hook 12 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Which image stays with you: Kama's flower arrow or Shiva's third eye?"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "v2 format, 8 hashtags, 385 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Bala Kanda, sarga 23, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "13 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.24 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.989 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Hook reads at 0.2 s (Shiva in penance, third eye mark, title behind him); Kama's burning told only by a gold flash and the empty bow (no harm on screen); Shiva angry only on line 5; Parvati only in the later-tellings line; captions clear of faces. Storyboard from the video looked at frame by frame."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "6 of 6 files: script 1, caption 1, video 1, character sheet 1, storyboard 1, visual sheet 1, video 7.24 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 014 - 17 Dec 2026",
+   "folder_id": "1bWT_FtIAWeHvqOUkF0m_VhZkSvYZ-f6X"
+  },
+  "hs": {
+   "series": "Secret Stories",
+   "title": "The five-year-old who became a star",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 014 Hidden story - The five-year-old who became a star.mp4, 134.9 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.3 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.3 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 79 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "11 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 30 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "132 spoken words (want 85 to 140), hook 15 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "What stands out more: Dhruva's resolve or Vishnu's blessing?"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "v2 format, 8 hashtags, 397 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Bhagavata Purana, book 4; Vishnu Purana, book 1, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "14 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.26 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.989 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Hook reads at 0.2 s (the boy on the night path); Vishnu is a faceless form of gold light, never a doll; the king's silence shot was re-framed and its piece rendered again after the first storyboard from the video showed the word caption over his beard; now clear. Storyboard from the video looked at frame by frame."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "6 of 6 files: script 1, caption 1, video 1, character sheet 1, storyboard 1, visual sheet 1, video 7.26 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 014 - 17 Dec 2026",
+   "folder_id": "1Ds090L8S8VCTC00yQ71tQiClG2quoPIt"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+# Run of 15 Dec 2026 (scheduled, unattended), Day 14 (posts Thursday 17 Dec 2026); two days in hand
+Started 00:55 IST. Due day (Day 12, posts 15 Dec) was finished and its report sent; Day 13 was already made, so tonight built Day 14.
+Doctor: the three series themes were fetched again from ElevenLabs by generation id (no cost); puppeteer-core installed through the HyperFrames CLI; then Ready.
+# Calls taken without asking
+mb: the calendar said the ball came up "using only arrows"; Ganguli (CXXXIII) has a chain of mantra-charged grass blades for the ball and one arrow for the ring. Script, hook and caption follow the text.
+mb: the four princes shown are Yudhishthira, Bhima, Arjuna and Duryodhana as boys; Bhima throwing the ball into the well is staging, not text. Yudhishthira's offer of food for life and Drona's story of Drupada are left out for time.
+mb: line 8 carries two name captions (BHISHMA / KNEW HIM AT ONCE, then DRONA / THEIR FUTURE TEACHER at "It was Drona").
+rm: Valmiki's sarga 23 has no Parvati, no gods sending Kama and no flower arrow; they are given in one line as "later tellings" and the fact score is 90, not 95. The narration says Shiva's "eye" (Rudra's eye in the Sanskrit); the CTA keeps the calendar's "third eye", the traditional reading.
+rm: Kama's burning is told by light only: Shiva's eye opens, a gold flash fills the frame, then the empty sugarcane bow and flower arrows with sparks rising. Parvati appears only in the "later tellings" line, calm, in prayer.
+hs: Bhagavata 4.9.1 (Garuda) and 4.9.4 (the conch touching his cheek) could not be fetched, so Vishnu comes as a form of pale gold light without Garuda and the conch touch is not staged; the 36,000-year reign is not in the script.
+hs: "stood on one foot" is not shown literally (the dolls have no legs): he stands still, raised a little, a gold aura behind him.
+hs: Narada is beardless with a topknot and a veena, as in common calendar art (iconography.md says sages have white beards); Suniti wears soft lilac, not white, so she does not read as a widow.
+hs: line 3 carries two captions (SURUCHI / THE FAVOURED QUEEN, then THE KING / SAYS NOTHING over the king's lowered face).
+Engine: makeWell and makeGrassChain (v3.4) added and used in the Mahabharata reel; committed and pushed before the Day commit.
+The repository answered pushes with "This repository moved" to aiwithrakshi-dev/dollsofdharma-skills; pushes went through the redirect. The local remote still names the old address.
+# Iconography and physics checks
+Character sheets looked at before narration: Shiva (ash-blue, matted knot, crescent, third-eye mark, serpent at the neck, ochre cloth, trident planted beside him), Kama (golden-fair, crown, garland, green sugarcane bow, flower arrows), Rama (blue, crown, bow), Lakshmana (fair, bow), Vishvamitra and the hermitage sages (white beards on brown skin), Parvati (fair, red sari, crown, calm); Drona (dark, lean, grey beard and knot, white dhoti, sacred thread), the four boy princes, Bhishma (white beard, crown, white); Dhruva (child, white, topknot, beads), Uttama, Uttanapada, Suruchi, Suniti, Narada (veena). Nothing reads as vulgar from any side.
+Vishnu is never a doll: a faceless form of pale gold light with crown, rays, conch and discus.
+Visual sheets looked at before narration; the first well read as a wire cage at its edges and was rebuilt as a solid stone wall.
+./dod stage: POSE, ORDER and PHYSICS ok for all three reels on the final beats (the Mahabharata needed three fixes: the ball's arcs ended inside the boys' heads, a boy stood inside the well's frame post, and the end card stood the cast inside the well).
+Storyboards made from the scene before each render and from the finished video after it; all looked at frame by frame.
+# Not verified
+Pronunciation (measured, not listened to): Hastinapura, Kshatriya, Brahmana, Bhishma, Drona, Vishvamitra, Sarayu, Ananga, Anga, Parvati, Uttanapada, Suruchi, Suniti, Uttama, Narada, Madhuvana, Yamuna, and the mantra Om namo bhagavate vasudevaya.
+The Vishnu Purana text of Dhruva (book 1, 11-12) was not read tonight; the reel follows the Bhagavata.
+# ElevenLabs
+Three narration takes (eleven_v4, one take each, Rakshith's voice): 473 + 506 + 466 credits; three Scribe transcriptions at no cost; themes fetched at no cost. Used tonight 1,444 credits; left 70,350 of 121,045 this period.
+# Render
+The hs reel was rendered twice in parallel by mistake for its first four pieces (a second queue started it too); the duplicate was stopped at 02:27 and each piece is deterministic, so the output is the same. One shot (line 3b, the king's silence) was re-framed after the storyboard from the video showed the bottom word caption crossing the king's beard, and its 10-second piece rendered again.
+# Times (IST)
+00:55 start; 01:20 scripts linted; 01:22 Ramayana and Dhruva narration; 01:29 Mahabharata narration; 01:23-01:47 Ramayana render; 01:47-02:32 Dhruva render; 02:32-02:59 Mahabharata render; 02:59-03:08 Dhruva piece 20-30 again; 01:56, 03:05 and 03:10 uploads to Drive (all three day folders complete by 03:12); 03:16 audit PASS.
