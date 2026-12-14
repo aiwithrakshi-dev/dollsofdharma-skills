@@ -121,7 +121,6 @@ globalThis.document = globalThis.document || { createElement: () => ({ width: 1,
 // a basket for a child on the water, and a sun disc for a god's head
 { const bk = stage.makeBasket({ skin: 0xe9b27a }); if (!(bk.root && bk.baby && bk.armour && bk.glow)) fail("makeBasket: { root, baby, armour, glow }");
   const h = stage.makeHalo({ r: 0.8, n: 12 }); if (!(h.root && h.rays && h.rays.children.length === 12)) fail("makeHalo: { root, rays } with n rays"); }
-console.log(process.exitCode ? "engine check failed" : "engine ok");
 
 // the elephant (Day 12): the trunk hangs at rest, rises above the head when lifted, and rest() puts it back
 {
@@ -166,3 +165,18 @@ console.log(process.exitCode ? "engine check failed" : "engine ok");
   if (!(sp.head.position.y > 1.0)) fail("makeSerpent: rest() rears");
   if (stage.makeHood({ n: 5 }).root.children.length !== 5) fail("makeHood: five heads");
 }
+{ // v3.4 (Day 14): the well and the chain of grass
+  need(stage, ["makeWell", "makeGrassChain"], "stage.js");
+  const w = stage.makeWell({ r: 1.1 });
+  if (!(Math.abs(w.mouth.y - (w.h + 0.12)) < 1e-6)) fail("makeWell: the mouth sits just above the rim");
+  if (!w.frame || w.frame.visible !== true) fail("makeWell: the pulley frame shows by default");
+  if (stage.makeWell({ frame: false }).frame.visible !== false) fail("makeWell: frame: false hides the pulley");
+  const g = stage.makeGrassChain({ n: 6, len: 0.5 });
+  g.set(4, 0, 1);
+  if (!(Math.abs(g.end.position.y + 2.0) < 1e-3)) fail("makeGrassChain: four blades of 0.5 put the end 2.0 below the root, got " + g.end.position.y);
+  g.set(2.5, 0, 0);
+  if (!(Math.abs(g.end.position.y + 1.25) < 1e-3)) fail("makeGrassChain: a half blade grows the chain by half its length, got " + g.end.position.y);
+  let floats = 0; g.root.traverse((m) => { if (m.isMesh && m.userData.floats) floats++; });
+  if (floats !== 6) fail("makeGrassChain: every blade is marked as floating for PHYSICS");
+}
+console.log(process.exitCode ? "engine check failed" : "engine ok");

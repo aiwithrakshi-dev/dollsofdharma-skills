@@ -641,6 +641,74 @@ export function makeKunda(s = 1) {
   return g;
 }
 
+// A round stone well (v3.4, Day 14): a turned wall of dressed stone, about 0.95 high and `r` across, a ring of coping
+// stones, an open cylinder of a wall (no lathe seams), a dark shaft that reads as deep from any angle (a dark lining and a black floor just under the rim hide the
+// ground plane), and a wooden frame with a pulley that can be hidden (`.frame`). `.mouth` is the centre of the opening
+// at the rim's height: lower things into the well from there. `.depth(u)` 0 to 1 lifts a faint glint off the water
+// far below (for a thing glinting down there). The wall is an open shell, so PHYSICS treats it as scenery: keep hands
+// above the rim (stand a doll 0.25 back from it and lean with bow()).
+export function makeWell({ r = 1.1, h = 0.95, stone = 0x9a8f80, coping = 0xbdb3a2, frame = true } = {}) {
+  const root = new THREE.Group();
+  const t = 0.22, ri = r - t;
+  const wallM = paint(stone, 0.9), copeM = paint(coping, 0.85), dark = new THREE.MeshBasicMaterial({ color: 0x07090c });
+  const outer = new THREE.Mesh(new THREE.CylinderGeometry(r, r + 0.08, h, 36, 1, true), wallM); outer.position.y = h / 2; outer.castShadow = outer.receiveShadow = true; root.add(outer);
+  const top = new THREE.Mesh(new THREE.RingGeometry(ri, r, 36), wallM); top.rotation.x = -Math.PI / 2; top.position.y = h; root.add(top);
+  const lining = new THREE.Mesh(new THREE.CylinderGeometry(ri - 0.005, ri - 0.005, h - 0.1, 36, 1, true), new THREE.MeshBasicMaterial({ color: 0x15130f, side: THREE.BackSide }));
+  lining.position.y = (h + 0.1) / 2; root.add(lining);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(ri, 36), dark); floor.rotation.x = -Math.PI / 2; floor.position.y = 0.12; root.add(floor);
+  const glint = new THREE.Mesh(new THREE.CircleGeometry(ri * 0.55, 28), new THREE.MeshBasicMaterial({ color: 0x9fc4e8, transparent: true, opacity: 0, depthWrite: false }));
+  glint.rotation.x = -Math.PI / 2; glint.position.y = 0.13; root.add(glint);
+  const n = 14;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2, rm = r - t / 2;
+    const st = box(t + 0.08, 0.13, (2 * Math.PI * rm) / n - 0.03, copeM, Math.cos(a) * rm, h + 0.06, -Math.sin(a) * rm);
+    st.rotation.y = a; root.add(st);
+  }
+  for (let k = 0; k < 3; k++) { // three courses of stone joints round the outside
+    const y = 0.25 + 0.25 * k, j = new THREE.Mesh(new THREE.TorusGeometry(r + 0.08 * (1 - y / h) + 0.004, 0.01, 5, 48), paint(0x6a6258)); j.rotation.x = Math.PI / 2; j.position.y = y; root.add(j);
+  }
+  const fr = new THREE.Group(); root.add(fr);
+  const wood = lacquer(C.wood);
+  for (const sx of [-1, 1]) fr.add(cyl(0.07, 0.09, 1.9, wood, sx * (r + 0.12), h + 0.85, 0, 10));
+  const beam = cyl(0.06, 0.06, 2 * r + 0.5, wood, 0, h + 1.75, 0, 10); beam.rotation.z = Math.PI / 2; fr.add(beam);
+  const pulley = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.05, 8, 18), wood); pulley.position.set(0, h + 1.58, 0); fr.add(pulley);
+  fr.visible = frame;
+  const mouth = new THREE.Vector3(0, h + 0.12, 0);
+  return { root, frame: fr, mouth, r: ri, h, depth: (u) => { glint.material.opacity = 0.5 * clamp(u, 0, 1); } };
+}
+
+// A chain of blades of grass (v3.4, Day 14: Drona's mantra-charged grass). `n` blades, each `len` long, hang one from
+// the tip of the one before down the -Y axis from the root. `.set(count, sway, glow)`: how many blades are shown
+// (fractions grow the last one), a small sway in radians, and how bright the charge is (0 to 1). `.end` is a group at
+// the tip of the last shown blade: hang a ball or a ring on it. Every mesh is marked as floating for PHYSICS.
+export function makeGrassChain({ n = 9, len = 0.42, hex = 0xb4d84e, glowHex = 0xfff0a0 } = {}) {
+  const root = new THREE.Group(), blades = [], joints = [];
+  const m = lacquer(hex), gm = new THREE.MeshBasicMaterial({ color: glowHex, transparent: true, opacity: 0, depthWrite: false, fog: false, blending: THREE.AdditiveBlending });
+  let parent = root;
+  for (let k = 0; k < n; k++) {
+    const j = new THREE.Group(); parent.add(j); if (k) j.position.y = -len; joints.push(j);
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.036, len, 6), m); b.position.y = -len / 2; j.add(b);
+    const g = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, len, 6), gm); g.position.y = -len / 2; j.add(g);
+    b.userData.floats = "a blade of grass"; blades.push([b, g]); parent = j;
+  }
+  const end = new THREE.Group(); root.add(end);
+  const set = (count, sway = 0, glow = 0) => {
+    const c = clamp(count, 0, n), full = Math.floor(c), part = c - full;
+    joints.forEach((j, k) => {
+      const on = k < full || (k === full && part > 0.02);
+      j.visible = on; j.rotation.z = sway * Math.sin(k * 0.9 + sway * 7);
+      j.scale.y = k === full ? Math.max(part, 0.02) : 1;
+    });
+    gm.opacity = 0.5 * clamp(glow, 0, 1);
+    const last = Math.max(0, Math.ceil(c) - 1); joints[last].updateWorldMatrix(true, false);
+    root.updateWorldMatrix(true, true);
+    const tip = new THREE.Vector3(0, -len, 0); joints[last].localToWorld(tip); root.worldToLocal(tip);
+    end.position.copy(c > 0 ? tip : new THREE.Vector3());
+  };
+  set(0);
+  return { root, set, end, len, n };
+}
+
 // A cradle on a stand, about 1.25 high, with a swaddled baby looking out over the rim towards +Z. `rock` is the
 // part that rocks (rotate it about Z), `baby` can be hidden for an empty cradle. skin and cloth are the baby's colours.
 export function makeCradle(skin = C.skin, cloth = C.turmeric) {
