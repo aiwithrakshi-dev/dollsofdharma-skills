@@ -63,6 +63,9 @@ The storyboard that goes to Drive is the one made from the finished video: it is
 - **Jaya and Vijaya (Vishnu's gatekeepers):** four arms, as the Bhagavata describes them (3.15: "four bluish arms", maces, diadems): `addArms` with the conch and the discus in the raised hands, the lower right hand on a mace; blue skin, yellow dhoti, gold crown. Day 13.
 - **The four Kumaras:** boy-sages of five or six years; the text says naked, the dolls wear plain white cloth (dignity); topknots, tilak, calm.
 - **Nagas:** a Naga elder (Aryaka) is a dignified doll with a five-headed cobra hood (`makeHood`) above and behind his head; serpents of the Naga world are `makeSerpent`, hood spread only when they rear. Never coiled round a doll's body.
+- **Narasimha:** the man-lion avatar; the engine has no faithful lion-headed form, so he is `makeLightForm({ mane: true, halo: false })`: a crowned form of light with a mane of gold-orange flame, bursting from a split pillar (Day 15). The killing of Hiranyakashipu is never shown: the doorway at twilight fills with light, then the empty throne.
+- **Kapila:** "Vishnu in the semblance of a sage" (Valmiki 1.40): a sage doll, tawny skin, white beard and knot, saffron cloth, seated in meditation, a gold halo on the head; his wrath (the "hum") is a blaze of light, the princes' end is heaps of ash (Day 15).
+- **Prahlada:** a calm boy in yellow, topknot and tilak, always in prayer (Day 15).
 - **Rakshasas:** dark, horned or fanged, angry; frightening, never obscene. Horns: two ivory cones on the head, angled out (Day 13 Maricha and Subahu). Asura kings (Hiranyakashipu, Hiranyaksha): crowned, dark-skinned, bearded, angry, no horns.
 
 ## When in doubt

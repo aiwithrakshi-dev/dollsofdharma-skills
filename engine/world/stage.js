@@ -1247,3 +1247,74 @@ export function makeHood({ n = 5, hex = 0x2f6a4a, belly = 0xe6d8a0, eye = 0xf2c8
   }
   return { root };
 }
+
+// v3.5 (Day 15): a deity shown as light, not as a doll (iconography.md: a god the engine cannot build faithfully is
+// light or symbol). A solid core (a glow alone vanishes on a bright sky): a long robe, shoulders, a head, a gold sash
+// and a tall crown, in a translucent emissive material of its own; a soft aura behind; optionally a ring of rays
+// (`halo`) and a mane of flame (`mane`: tongues of gold-orange fire round the head, for Narasimha). About 2.8 tall at
+// s 1, standing on y = 0, facing +Z. Every mesh is marked floating, so PHYSICS keeps it out of every doll.
+// set(u, t): u 0..1 brings it in (opacity), t turns the rays and lets the flames flicker.
+export function makeLightForm({ s = 1, hex = 0xfff2cc, glow = 0xffd890, crown = true, halo = true, mane = false, maneHex = 0xffa040, name = "a form of light" } = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(s); root.add(rig);
+  const mat = new THREE.MeshStandardMaterial({ color: hex, emissive: glow, emissiveIntensity: 0.65, roughness: 0.35, transparent: true, opacity: 0.93, fog: false });
+  const robe = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.56, 0], [0.5, 0.3], [0.36, 0.95], [0.3, 1.08], [0, 1.08]].map(([x, y]) => new THREE.Vector2(x, y)), 28), mat);
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.42, 6, 16), mat); body.position.y = 1.36; body.scale.set(1.15, 1, 0.85);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.25, 20, 14), mat); head.position.y = 2.1;
+  const sash = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.05, 8, 26), metal(0xf2c84a, 0.35)); sash.rotation.x = Math.PI / 2; sash.position.y = 1.06;
+  rig.add(robe, body, head, sash);
+  const aura = makeGlow(glow, 3.4); aura.position.y = 1.4; aura.scale.set(1.9, 3.1, 1); aura.material.opacity = 0.75;
+  rig.add(aura);
+  let kirita = null;
+  if (crown) { kirita = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.48, 16), metal(C.gold, 0.3)); kirita.position.y = 2.56; rig.add(kirita); }
+  let ring = null;
+  if (halo) { ring = makeHalo({ r: 0.62, n: 20 }); ring.face.visible = false; ring.root.position.set(0, 2.15, -0.32); rig.add(ring.root); }
+  const flames = [];
+  let maneGlow = null;
+  if (mane) {
+    const fm = new THREE.MeshStandardMaterial({ color: maneHex, emissive: maneHex, emissiveIntensity: 0.9, roughness: 0.4, transparent: true, opacity: 0.95, fog: false });
+    const fan = new THREE.Group(); fan.position.set(0, 2.12, -0.12); rig.add(fan);
+    for (let i = 0; i < 22; i++) {
+      const a = (i / 22) * Math.PI * 2, long = i % 2 === 0;
+      const f = new THREE.Mesh(new THREE.ConeGeometry(0.1, long ? 0.75 : 0.5, 6), fm);
+      const r = long ? 0.58 : 0.48;
+      f.position.set(Math.cos(a) * r, Math.sin(a) * r * 1.1, 0); f.rotation.z = a - Math.PI / 2; f.userData.a = a; f.userData.r = r;
+      fan.add(f); flames.push(f);
+    }
+    maneGlow = makeGlow(maneHex, 2.2); maneGlow.position.set(0, 2.15, -0.2); maneGlow.material.opacity = 0.6; rig.add(maneGlow);
+  }
+  root.traverse((m) => { if (m.isMesh) m.userData.floats = name; });
+  const set = (u = 1, t = 0) => {
+    mat.opacity = 0.93 * u; aura.material.opacity = 0.75 * u; if (maneGlow) maneGlow.material.opacity = 0.6 * u;
+    flames.forEach((f, i) => { const k = 1 + 0.18 * Math.sin(t * 9 + i * 1.7); f.scale.set(1, k, 1); f.material.opacity = 0.95 * u; });
+    if (ring) { ring.rays.rotation.z = t * 0.3; ring.root.visible = u > 0.05; }
+    rig.visible = u > 0.001;
+  };
+  set(1, 0);
+  return { root, rig, mat, aura, head, halo: ring, flames, set };
+}
+
+// v3.5 (Day 15): a palace pillar that can split open. A turned stone column (base, shaft, capital) made of two halves
+// that part along X; `crack(u)` lights glowing seams down the shaft (0 none, 1 blazing), `split(u)` opens the halves
+// (each leans out a little) and shows the light inside. About h tall (6 by default), radius r. Standing prop: PHYSICS
+// sees it as a cylinder, so dolls stand at least r + 0.5 from its centre.
+export function makePillar({ h = 6, r = 0.48, stone = 0xd8c8a8, band = C.gold, light = 0xffd070 } = {}) {
+  const root = new THREE.Group(), stoneM = paint(stone), goldM = metal(band);
+  const halves = [-1, 1].map((sx) => {
+    const g = new THREE.Group();
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.08, h - 0.8, 24, 1, false, sx < 0 ? Math.PI : 0, Math.PI), stoneM);
+    shaft.position.y = h / 2; g.add(shaft);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.4, r * 1.1, 0.4, 24, 1, false, sx < 0 ? Math.PI : 0, Math.PI), stoneM); cap.position.y = h - 0.2; g.add(cap);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.2, r * 1.45, 0.4, 24, 1, false, sx < 0 ? Math.PI : 0, Math.PI), stoneM); base.position.y = 0.2; g.add(base);
+    for (const y of [1.1, h - 0.9]) { const b = new THREE.Mesh(new THREE.TorusGeometry(r * 1.04, 0.05, 6, 20, Math.PI), goldM); b.rotation.x = Math.PI / 2; b.rotation.z = sx < 0 ? Math.PI : 0; b.position.y = y; g.add(b); }
+    root.add(g); return g;
+  });
+  const seamM = new THREE.MeshBasicMaterial({ color: light, transparent: true, opacity: 0, fog: false });
+  const seam = new THREE.Mesh(new THREE.BoxGeometry(0.05, h - 0.6, r * 2.05), seamM); seam.position.y = h / 2; root.add(seam);
+  const zig = [];
+  for (let k = 0; k < 7; k++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.7, 0.02), seamM); c.position.set(Math.sin(k * 2.3) * r * 0.5, 0.9 + k * (h - 1.6) / 6, r * 1.02 + 0.01); c.rotation.z = Math.sin(k * 1.7) * 0.6; root.add(c); zig.push(c); }
+  const inner = makeGlow(light, h * 0.9); inner.position.y = h / 2; inner.scale.set(h * 0.45, h * 1.05, 1); inner.material.opacity = 0; root.add(inner);
+  const crack = (u = 0) => { seamM.opacity = Math.min(1, u * 1.2); inner.material.opacity = 0.55 * u; };
+  const split = (u = 0) => { halves.forEach((g, i) => { const sx = i ? 1 : -1; g.position.x = sx * u * r * 1.4; g.rotation.z = -sx * 0.12 * u; }); zig.forEach((c) => (c.visible = u < 0.2)); seam.visible = u < 0.25; };
+  crack(0); split(0);
+  return { root, halves, crack, split, inner };
+}

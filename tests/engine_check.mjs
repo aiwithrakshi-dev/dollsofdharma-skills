@@ -179,4 +179,19 @@ globalThis.document = globalThis.document || { createElement: () => ({ width: 1,
   let floats = 0; g.root.traverse((m) => { if (m.isMesh && m.userData.floats) floats++; });
   if (floats !== 6) fail("makeGrassChain: every blade is marked as floating for PHYSICS");
 }
+{ // v3.5 (Day 15): a deity as a form of light, and a pillar that splits
+  need(stage, ["makeLightForm", "makePillar"], "stage.js");
+  const lf = stage.makeLightForm({ mane: true, halo: false, name: "test light" });
+  let meshes = 0, marked = 0; lf.root.traverse((m) => { if (m.isMesh) { meshes++; if (m.userData.floats === "test light") marked++; } });
+  if (!(meshes > 20 && marked === meshes)) fail("makeLightForm: every mesh is marked floating (" + marked + " of " + meshes + ")");
+  if (lf.flames.length !== 22) fail("makeLightForm: a mane of 22 flames, got " + lf.flames.length);
+  lf.set(0, 0); if (lf.rig.visible !== false || lf.mat.opacity !== 0) fail("makeLightForm: set(0) hides it");
+  lf.set(1, 3.3); const k = lf.flames[3].scale.y; lf.set(0.5, 9); lf.set(1, 3.3);
+  if (Math.abs(lf.flames[3].scale.y - k) > 1e-9) fail("makeLightForm: set() depends only on its arguments");
+  if (stage.makeLightForm({ halo: false }).halo !== null) fail("makeLightForm: halo: false leaves the rays out");
+  const pl = stage.makePillar({ h: 6, r: 0.5 });
+  pl.split(1); if (!(pl.halves[1].position.x > 0.6 && pl.halves[0].position.x < -0.6)) fail("makePillar: split(1) parts the halves");
+  pl.split(0); pl.crack(0); if (pl.halves[1].position.x !== 0 || pl.inner.material.opacity !== 0) fail("makePillar: split(0) and crack(0) close it and put the light out");
+  pl.crack(1); if (!(pl.inner.material.opacity > 0.5)) fail("makePillar: crack(1) lights it from inside");
+}
 console.log(process.exitCode ? "engine check failed" : "engine ok");
