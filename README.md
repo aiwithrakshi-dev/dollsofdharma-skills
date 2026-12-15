@@ -378,17 +378,17 @@ and fire, faces, an automatic staging check) is in [`learnings/LEARNINGS.md`](le
 ## Progress
 
 <!-- progress:start -->
-**14 of 400 days done** (42 of 1200 reels). Latest: Day 14, posting 17 Dec 2026.
+**15 of 400 days done** (45 of 1200 reels). Latest: Day 15, posting 18 Dec 2026.
 
 | Day | Posts | Mahabharata | Ramayana | Secret story | Audit |
 |---|---|---|---|---|---|
+| 15 | 18 Dec 2026 | Drona and Drupada: a broken friendship | Sixty thousand princes turned to ash | The boon with no way in | PASS |
 | 14 | 17 Dec 2026 | The stranger and the ball in the well | The place where Shiva burned the god of love | The five-year-old who became a star | PASS |
 | 13 | 16 Dec 2026 | Bhima is poisoned | Maricha is thrown into the sea | The gatekeepers who became Vishnu's enemies | PASS |
 | 12 | 15 Dec 2026 | The death of Pandu | The weapons that bowed to Rama | The elephant who called for help | PASS |
 | 11 | 14 Dec 2026 | A hundred sons from a lump of flesh | Tataka: Rama's first battle | The feast that could not fill Ganesha | PASS |
 | 10 | 13 Dec 2026 | Five sons from five gods | Two mantras against hunger and tiredness | The race around the world | PASS |
 | 9 | 12 Dec 2026 | The curse on King Pandu | Give me Rama for ten nights | Did Ganesha really write the Mahabharata? | - |
-| 8 | 11 Dec 2026 | Kunti's secret son | Four brothers are born | How Ganesha broke his tusk | PASS |
 <!-- progress:end -->
 
 ---

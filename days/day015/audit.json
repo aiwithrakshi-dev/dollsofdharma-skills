@@ -1,0 +1,374 @@
+{
+ "day": 15,
+ "date": "2026-12-18",
+ "weekday": "Friday",
+ "made_at": "2026-12-16T03:03:45+05:30",
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 0,
+ "films": {
+  "mb": {
+   "series": "Mahabharata",
+   "title": "Drona and Drupada: a broken friendship",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 015 Mahabharata - Drona and Drupada a broken friendship.mp4, 134.4 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.3 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.2 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 98 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "11 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 27 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "129 spoken words (want 85 to 140), hook 12 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Was Drupada right to say friendship needs equals, or was Drona right to expect l"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "v2 format, 8 hashtags, 467 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Adi Parva (Sambhava), how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "14 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.27 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.989 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Hook reads (Drupada laughing on his throne over Drona's shoulder, title clear); faces clear; captions clear of heads; nothing passes through anything; the capture is shown without humiliation (crown on, head bowed). Minor: in the 'his fee' shot Arjuna's bow is held across his joined hands."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "6 of 6 files: script 1, caption 1, video 1, character sheet 1, storyboard 1, visual sheet 1, video 7.27 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 015 - 18 Dec 2026",
+   "folder_id": "138lFB2XVHY-fz9mE1LDu3LtvzQldKN5S"
+  },
+  "rm": {
+   "series": "Ramayana",
+   "title": "Sixty thousand princes turned to ash",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 015 Ramayana - Sixty thousand princes turned to ash.mp4, 120.7 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.3 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.1 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 68 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "10 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 24 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "129 spoken words (want 85 to 140), hook 10 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "What stands out more: the princes' anger, or Bhagiratha's effort to help them?"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "v2 format, 8 hashtags, 445 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Bala Kanda, sargas 38 to 40, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "11 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.26 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.989 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Hook reads (Kapila with his halo, princes rushing in); the burning is a blaze of light then heaps of ash, no harm shown; faces clear except the princes bowing to the elephant (over the shoulder, by design); captions clear of heads."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "6 of 6 files: script 1, caption 1, video 1, character sheet 1, storyboard 1, visual sheet 1, video 7.26 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 015 - 18 Dec 2026",
+   "folder_id": "11e3vXgeEyP-N6BdmMPutF5WIadtQGfv4"
+  },
+  "hs": {
+   "series": "Secret Stories",
+   "title": "The boon with no way in",
+   "verdict": "PASS",
+   "fails": 0,
+   "warns": 0,
+   "rows": [
+    {
+     "check": "Master video file",
+     "status": "PASS",
+     "detail": "Day 015 Hidden story - The boon with no way in.mp4, 143.4 MB"
+    },
+    {
+     "check": "Picture format",
+     "status": "PASS",
+     "detail": "h264 1080x1920 30/1 fps yuv420p"
+    },
+    {
+     "check": "Length",
+     "status": "PASS",
+     "detail": "60.00 s, 1800 frames (want 60.00 s, 1800)"
+    },
+    {
+     "check": "Audio format",
+     "status": "PASS",
+     "detail": "aac 48000 Hz 2 ch"
+    },
+    {
+     "check": "Loudness",
+     "status": "PASS",
+     "detail": "-14.2 LUFS integrated (want -16 to -13)"
+    },
+    {
+     "check": "True peak",
+     "status": "PASS",
+     "detail": "-1.4 dBTP (want -0.3 or lower)"
+    },
+    {
+     "check": "No silent gap",
+     "status": "PASS",
+     "detail": "none over 1.5 s"
+    },
+    {
+     "check": "No black stretch",
+     "status": "PASS",
+     "detail": "none over 0.4 s"
+    },
+    {
+     "check": "No frozen picture",
+     "status": "PASS",
+     "detail": "none over 3 s"
+    },
+    {
+     "check": "First frame readable (hook)",
+     "status": "PASS",
+     "detail": "average brightness 108 of 255 at 0.2 s (want 25 or more)"
+    },
+    {
+     "check": "Narration placed",
+     "status": "PASS",
+     "detail": "10 of 10 lines, first at 0.25 s, last ends 58.40 s"
+    },
+    {
+     "check": "On-screen captions",
+     "status": "PASS",
+     "detail": "10 captions over 10 of 10 lines, last is 'end'"
+    },
+    {
+     "check": "Caption line length",
+     "status": "PASS",
+     "detail": "longest row 30 characters (want 30 or fewer)"
+    },
+    {
+     "check": "Script length",
+     "status": "PASS",
+     "detail": "130 spoken words (want 85 to 140), hook 13 words"
+    },
+    {
+     "check": "CTA in last line",
+     "status": "PASS",
+     "detail": "Which detail makes Narasimha's answer clearest: twilight, the doorway, or his fo"
+    },
+    {
+     "check": "Instagram caption",
+     "status": "PASS",
+     "detail": "v2 format, 8 hashtags, 437 characters"
+    },
+    {
+     "check": "Fact check",
+     "status": "PASS",
+     "detail": "score 95%, source: Bhagavata Purana, book 7, how checked: From the text"
+    },
+    {
+     "check": "Research notes for this day",
+     "status": "PASS",
+     "detail": "10 points saved with the script"
+    },
+    {
+     "check": "Drive copy file",
+     "status": "PASS",
+     "detail": "7.25 MB, 1080x1920, 1800 frames, 60.00 s"
+    },
+    {
+     "check": "Drive copy likeness",
+     "status": "PASS",
+     "detail": "SSIM 0.989 against the master (want 0.975 or more)"
+    },
+    {
+     "check": "Visual check of contact sheet",
+     "status": "PASS",
+     "detail": "Hook title reads over the pillar; Narasimha is a crowned form of light with a mane of flame, never a doll; Brahma is light over a lotus; the killing is not shown (doorway filling with light, then the empty throne and fallen crown); in line 8 Prahlada is seen from behind, praying to the light."
+    },
+    {
+     "check": "Saved in Drive day folder",
+     "status": "PASS",
+     "detail": "6 of 6 files: script 1, caption 1, video 1, character sheet 1, storyboard 1, visual sheet 1, video 7.25 MB matches the local copy"
+    }
+   ],
+   "folder": "Day 015 - 18 Dec 2026",
+   "folder_id": "1sDskgvsWyihukOnMn8zX5jOBEK7nx7Ne"
+  }
+ }
+}

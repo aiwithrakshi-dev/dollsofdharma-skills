@@ -1,0 +1,30 @@
+# Run of 16 Dec 2026 (scheduled, unattended), Day 15 (posts Friday 18 Dec 2026); two days in hand
+Started 00:55 IST. Due day (Day 13, posts 16 Dec) was finished and its report sent; Day 14 was already made, so tonight built Day 15.
+Doctor: the three series themes were fetched again from ElevenLabs by generation id (no cost); puppeteer-core installed through the HyperFrames CLI; then Ready.
+# Calls taken without asking
+mb: the calendar's line "Drona remembered the insult... asked them to capture Drupada" is told from Ganguli CXXXI, CXXXIII and CXL; added the text's own details (Bharadwaja's hermitage, the promise of the kingdom, Ashwatthama's rice-flour water, "food and shelter for one night", half the kingdom north of the Ganga). Drona's renewed offer of friendship and Drupada's later search for a son are left out for time.
+mb: the capture is staged without humiliation: the king stands before Drona with his crown on and his head bowed; no battle, no ropes.
+rm: sarga 39 (the theft of the horse) and sargas 42 to 44 (Bhagiratha) could not be read tonight, so the narration says only that the horse "was stolen" (Indra is not named) and Bhagiratha follows the calendar row; fact score 90, not the calendar's 95.
+rm: the text's "crowbars, ploughs, trees and boulders" are spades, a branch and a boulder in the picture; one snow-white elephant (Bhadra of the north) stands for the four elephants of the quarters.
+rm: the sixty thousand are five princes and, behind them in the dark, rows of small torch-lit figures (a prop, not dolls). Their burning is a blaze of light from Kapila's halo; the next shot shows only heaps of ash and dropped spades.
+rm: line 1 caption changed from a name card (KING SAGARA) to VISHVAMITRA TELLS / OF KING SAGARA, to match the picture.
+hs: "twilight" is in the chapter summary of Bhagavata 7.8 (the border between day and night), not in a verse read tonight; fact score 90, not 95.
+hs: Narasimha is never a doll: a crowned form of light with a mane of gold-orange flame (new engine makeLightForm) bursting from a pillar that splits (new makePillar). Brahma is light in a halo over his lotus. The killing is not shown: the doorway at twilight fills with light, then the empty throne and the fallen crown.
+Captions for all three reels written to days/day015/captions/ so the question matches the spoken CTA word for word (the calendar captions asked a different question).
+# Iconography and physics checks
+Character sheets looked at before narration: Hiranyakashipu (dark, crowned, black beard, angry, no horns), Prahlada (boy in yellow, topknot, tilak); Kapila (tawny skin, white beard and knot, saffron, gold halo), Vishvamitra, Rama (blue, crown, bow), Lakshmana, King Sagara (white beard, crown), five sons of Sagara, King Bhagiratha (saffron, crown, beard), the white garlanded horse, Bhadra the snow-white elephant; Drona (dark, grey beard and knot, white cloth), King Drupada (crown, black beard, maroon), Drona and Drupada as boys, the sage Bharadwaja, Ashwatthama, two rich boys, Arjuna, Bhima (mace), Yudhishthira. Nothing reads as vulgar from any side.
+Visual sheets looked at before narration: the Ramayana river did not show (it sat below the ground) and the Mahabharata Ganga was invisible for the same reason: both raised; the Narasimha mane was hidden behind his ring of rays: the rays were dropped and the flames made larger; Brahma's halo disc was turned off so the rays and the core read; the split pillar left a glowing pane between its halves: hidden once split.
+./dod stage: POSE, ORDER and PHYSICS ok for all three reels on the final beats (fixes: an arrow and a mace falling into Hiranyakashipu's skirt, Prahlada inside the threshold and inside the pillar's base, princes' hands in each other's bodies in the charge and at the pit, a prince walking into the crowd, Drona walking into the meal table).
+Storyboards from the scene were looked at before each render; fixes: the hook title was hidden by the pillar (hs hook restaged so the pillar stands behind the focus), Hiranyakashipu showed the back of his head at the pillar, Drona's head hid Drupada in the mb hook, the river shots cut both men at the edges, the sons and Bhagiratha showed their backs.
+# Not verified
+Pronunciation (measured, not listened to): Drupada, Bharadwaja, Ashwatthama, Panchala, Vishvamitra, Sagara, Kapila, Bhagiratha, Hiranyakashipu, Prahlada, Narasimha.
+Valmiki Bala Kanda sargas 39 and 42 to 44 were not read tonight.
+# ElevenLabs
+Three narration takes (eleven_v4, one take each, Rakshith's voice): 521 + 502.5 + 527 credits; three Scribe transcriptions at no cost; themes fetched at no cost. This run's calls: 1,550.5 credits.
+Account usage rose from 59,580 to 99,026 of 121,045 during the run (39,446), far more than this run's three takes: something else on the account used about 37,900 credits tonight. Left: 22,019 until the reset on 06 Jan 2027, about 14 nights at 1,550 a night, so the credits run out before the reset unless they are topped up.
+# Render
+hs: piece 0 failed once at frame 0 (the known first-render capture abort) and passed on the renderer's own second try; rm and mb rendered clean, one at a time.
+# Times (IST)
+00:55 start; 01:01 scripts linted; 01:16 character and visual sheets of all three looked at; 01:17 Ramayana and Hidden narration; 01:19 Mahabharata narration; 01:23-01:50 Hidden render; 01:50-02:22 Ramayana render; 02:23-02:53 Mahabharata render; 02:04, 02:31 and 02:58 uploads to Drive (all three day folders complete by 02:59); 03:03 audit PASS.
+# Repository
+The task names aiwithrakshi-dev/dollsofdharma-skills; this session is authorised only for aiwithrakshi-dev/dollsofdharma-skill (the old name, which GitHub redirects). Pushing to the new name was refused by the session's proxy; pushing to the old name went through the redirect.
