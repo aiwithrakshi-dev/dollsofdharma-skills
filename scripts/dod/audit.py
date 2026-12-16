@@ -169,8 +169,10 @@ def run(n, drive_json=None, ssim=True):
         if drive is None:
             rows.append(dict(check="Saved in Drive day folder", status="WARN", detail="Drive not checked in this run"))
         else:
-            files = drive.get(code, [])
             t = lambda f: f.get("title", "")
+            files = drive.get(code, [])
+            sup = [f for f in files if "superseded" in t(f)]  # earlier versions the owner keeps (renamed, never trashed)
+            files = [f for f in files if "superseded" not in t(f)]  # the checks below count only the current versions
             sc = [f for f in files if t(f).startswith(f"Day {n:03d} Script") and "document" in f.get("mimeType", "")]
             cp = [f for f in files if t(f).startswith(f"Day {n:03d} Instagram caption") and "document" in f.get("mimeType", "")]
             vd = [f for f in files if t(f).startswith(f"Day {n:03d} Video") and f.get("mimeType", "").startswith("video/")]
@@ -179,14 +181,13 @@ def run(n, drive_json=None, ssim=True):
             cs = [f for f in files if t(f).startswith(f"Day {n:03d} Character sheet") and img(f)]
             vs = [f for f in files if t(f).startswith(f"Day {n:03d} Visual sheet") and img(f)]
             sb = [f for f in files if t(f).startswith(f"Day {n:03d} Storyboard") and img(f)]
-            sup = [f for f in files if "superseded" in t(f)]  # earlier versions the owner keeps (renamed, never trashed)
             # what a day folder holds (owner, 10-11 Dec 2026): Days 1-8 three files (script, caption, video); Days 9-10
             # five (plus the character sheet and the storyboard); from Day 11 six (plus the visual sheet)
             want = 3 if n <= 8 else 5 if n <= 10 else 6
-            ok = (len(sc) == 1 and len(cp) == 1 and len(vd) == 1 and size_ok and len(files) - len(sup) == want
+            ok = (len(sc) == 1 and len(cp) == 1 and len(vd) == 1 and size_ok and len(files) == want
                   and (want == 3 or (len(cs) == 1 and len(sb) == 1)) and (want < 6 or len(vs) == 1))
             rows.append(dict(check="Saved in Drive day folder", status="PASS" if ok else "FAIL",
-                             detail=f"{len(files) - len(sup)} of {want} files: script {len(sc)}, caption {len(cp)}, video {len(vd)}"
+                             detail=f"{len(files)} of {want} files" + (f" (and {len(sup)} superseded)" if sup else "") + f": script {len(sc)}, caption {len(cp)}, video {len(vd)}"
                              + (f", character sheet {len(cs)}, storyboard {len(sb)}" if want > 3 else "")
                              + (f", visual sheet {len(vs)}" if want > 5 else "")
                              + (f", video {int(vd[0].get('fileSize', 0)) / 1e6:.2f} MB {'matches' if size_ok else 'does NOT match'} the local copy" if vd else "")))
