@@ -815,7 +815,7 @@ export function makeShiva({ scale = 1.3, skin = 0x9fb8e0, lower = 0xc98a3a, hair
   };
   spread(0); water(0, 0);
   // reset() calls this through d.extraReset, so a story that calls reset(shiva) gets the locks down and the water off
-  d.extraReset = () => { spread(0); water(0, 0); eyeGlow.material.opacity = 0; };
+  d.extraReset = () => { spread(0); water(0, 0); eyeGlow.material.opacity = 0; trident.visible = true; };
   Object.assign(d, { trident, eyeGlow, eye3, moon, snake, jata: { root: lockRoot, locks, knot, spread, water } });
   return d;
 }
