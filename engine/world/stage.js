@@ -1023,7 +1023,7 @@ export function express(d, mood, k = 1, from) {
   const round = a.open < 0.02 ? b.round : b.open < 0.02 ? a.round : m("round");
   setFace(d, { curve: m("curve"), width: m("width"), open: m("open"), round, brow: m("brow"), tilt, lift, eyes: m("eyes"), set: lerp(a.set || 0, b.set || 0, k) });
 }
-export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.tilt.position.set(0, 0, 0); if (d.neck) d.neck.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); if (d.face && d.face.now !== d.face.base) setFace(d, d.face.base); if (d.trunk) { poseTrunk(d); fanEars(d, 0); breakTusk(d, false); } if (d.armL2) raiseArms(d, 1); }
+export function reset(d) { d.tilt.rotation.set(0, 0, 0); d.tilt.position.set(0, 0, 0); if (d.neck) d.neck.rotation.set(0, 0, 0); d.squash.scale.set(1, 1, 1); d.head.rotation.set(0, 0, 0); arms(d); if (d.face && d.face.now !== d.face.base) setFace(d, d.face.base); if (d.trunk) { poseTrunk(d); fanEars(d, 0); breakTusk(d, false); } if (d.armL2) raiseArms(d, 1); if (d.extraReset) d.extraReset(); }
 // Ganesha's trunk, ears and tusk (made in dolls.js), here too so a story imports its posing from one place.
 export { poseTrunk, fanEars, breakTusk };
 
@@ -1317,4 +1317,57 @@ export function makePillar({ h = 6, r = 0.48, stone = 0xd8c8a8, band = C.gold, l
   const split = (u = 0) => { halves.forEach((g, i) => { const sx = i ? 1 : -1; g.position.x = sx * u * r * 1.4; g.rotation.z = -sx * 0.12 * u; }); zig.forEach((c) => (c.visible = u < 0.2)); seam.visible = u < 0.25; };
   crack(0); split(0);
   return { root, halves, crack, split, inner };
+}
+
+// v3.6 (Day 16): a torrent: a river falling out of the sky (Ganga's descent, a waterfall, a cloudburst). It hangs down
+// -Y from `.root` (put the root in the clouds), `len` long, built of short open tubes of streaked water that sway and
+// widen as they fall, so PHYSICS can test each one as a floating thing (`name`); end it a little above whatever it
+// falls on. `.set(u, t)`: u 0 to 1 the water has come down that fraction of `len` (a fall beginning), t streams the
+// streaks; `.end` is a group at the head of the water (hang spray on it), `.spray` a glow there.
+export function makeTorrent({ len = 12, r = 0.5, n = 16, cA = 0x6fb0d8, cB = 0xffffff, name = "the falling river" } = {}) {
+  const root = new THREE.Group(), u = { uT: { value: 0 }, cA: { value: new THREE.Color(cA) }, cB: { value: new THREE.Color(cB) } };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: u, transparent: true, fog: false, side: THREE.FrontSide,
+    vertexShader: "varying vec2 vUv; varying vec3 vW; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+    fragmentShader: "uniform float uT; uniform vec3 cA; uniform vec3 cB; varying vec2 vUv; varying vec3 vW; void main(){ float s = sin(vUv.x*44.0 + sin(vW.y*0.7)*2.0)*0.5+0.5; float f = fract(vW.y*0.35 + uT*1.6 + s*0.3); float streak = smoothstep(0.45,1.0,s) * (0.5+0.5*f); float edge = pow(abs(sin(vUv.x*3.14159)), 0.6); vec3 c = mix(cA, cB, 0.2 + 0.8*streak); gl_FragColor = vec4(c, 0.9 * (0.75 + 0.25*edge)); }",
+  });
+  const segLen = len / n, segs = [];
+  for (let k = 0; k < n; k++) {
+    const rt = r * (1 + 0.5 * (k / n)), rb = r * (1 + 0.5 * ((k + 1) / n));
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, segLen * 1.04, 18, 1, true), mat);
+    m.position.y = -(k + 0.5) * segLen; m.userData.floats = name; m.renderOrder = 2;
+    root.add(m); segs.push(m);
+  }
+  const end = new THREE.Group(); root.add(end);
+  const spray = makeGlow(0xeaf6ff, r * 5); spray.material.opacity = 0.45; end.add(spray);
+  // foam where the water lands: a few soft white puffs that hide the open end of the last tube
+  const foamM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xcfe8f6, emissiveIntensity: 0.4, roughness: 0.6, transparent: true, opacity: 0.92 });
+  const foam = [[0, 0, 0, 1.25], [0.6, 0.15, 0.2, 0.8], [-0.6, 0.1, -0.1, 0.85], [0.1, 0.3, -0.5, 0.8], [-0.2, 0.25, 0.55, 0.75]].map(([x, y, z, k]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r * 0.75 * k, 14, 10), foamM); b.position.set(x * r * 1.2, y * r, z * r * 1.2); b.userData.floats = name; end.add(b); return b; });
+  const set = (f = 1, t = 0) => {
+    u.uT.value = t;
+    const reach = clamp(f, 0, 1) * len;
+    segs.forEach((m, k) => {
+      const top = k * segLen; m.visible = top < reach - 1e-3;
+      m.position.x = 0.06 * r * Math.sin(t * 2.1 + k * 0.7) * (k / n); m.position.z = 0.05 * r * Math.cos(t * 1.7 + k * 0.9) * (k / n);
+      const vis = clamp((reach - top) / segLen, 0, 1); m.scale.set(1, Math.max(vis, 0.001), 1); m.position.y = -top - (segLen * vis) / 2;
+    });
+    end.position.set(0, -reach + 0.1 * r, 0); spray.visible = f > 0.02; spray.material.opacity = 0.4 + 0.1 * Math.sin(t * 7);
+    foam.forEach((b, i) => { b.visible = f > 0.02; b.scale.setScalar(0.85 + 0.2 * Math.sin(t * 6 + i * 1.9)); });
+  };
+  set(1, 0);
+  return { root, segs, end, spray, foam, set, mat };
+}
+
+// v3.6 (Day 16): a parasol (chhatra) for a Brahmin boy, a king's attendant, a procession: a domed canopy of cloth on a
+// thin rod with a gold finial and a fringe of beads. Grip at the origin, rod up +Y, about 1.9 tall at s 1. Held in a hand at
+// (0, -0.66, 0.06) with rotation.x = PI / 2 it stands upright when the forearm points forward (arms(d, 1.5, ...)).
+export function makeChhatra(s = 1, { cloth = 0xf2e6c8, trim = C.gold, rod = 0x6e4426 } = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(s); root.add(rig);
+  rig.add(cyl(0.022, 0.022, 1.9, lacquer(rod), 0, 0.85, 0, 8));
+  const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.62, 28, 10, 0, Math.PI * 2, 0, Math.PI * 0.32), lacquer(cloth)); canopy.position.y = 1.32; canopy.scale.set(1, 0.9, 1);
+  canopy.material = canopy.material.clone(); canopy.material.side = THREE.DoubleSide; rig.add(canopy);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.535, 0.022, 6, 32), metal(trim, 0.3)); rim.rotation.x = Math.PI / 2; rim.position.y = 1.62; rig.add(rim);
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; rig.add(ball(0.03, metal(trim, 0.3), Math.cos(a) * 0.535, 1.56, Math.sin(a) * 0.535)); }
+  rig.add(ball(0.06, metal(trim, 0.3), 0, 1.92, 0));
+  return { root, canopy };
 }

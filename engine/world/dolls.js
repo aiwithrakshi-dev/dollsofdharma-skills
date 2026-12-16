@@ -757,3 +757,65 @@ export function makeHorse(hex = 0xfff6e6, clothHex = C.vermilion) {
   }
   return { root, tilt, legs, head: headG };
 }
+
+// v3.6 (Day 16): Shiva as one reusable doll, as the iconography sheet has him: pale ash-blue skin, matted locks (jata)
+// in a high knot, the crescent moon on the knot, a third eye on the brow (`eyeGlow` lights it), three lines of ash, a
+// green serpent at the neck, an ochre lower cloth with a dark tiger-striped band, and the trident (`trident`, in the left
+// hand; hide it or plant a second one in the set). `jata.spread(u)`: 0 the long locks hang down behind his shoulders,
+// 1 they fan out in a half wheel behind his head (Gangadhara, the river caught in his hair). `jata.water(u, t)`: rings
+// of white water whirl round the knot and through the spread locks (u 0 none, 1 full). Faces +Z like every doll. The
+// locks and water are worn, not body: PHYSICS does not probe them, so keep other dolls a step away.
+export function makeShiva({ scale = 1.3, skin = 0x9fb8e0, lower = 0xc98a3a, hair = 0x4a3a32, face = "calm", waterHex = 0xe8f6ff } = {}) {
+  const d = makeDoll({ skin, lower, hem: 0x3a2416, band: 0x3a2416, sashAcross: 0x3a3035, hair, bun: true, face, scale });
+  const HAIR = lacquer(hair), ASH = lacquer(0xf4f1e4);
+  // the knot of matted locks, higher than a sage's bun
+  const knot = new THREE.Group(); knot.position.set(0, 0.5, -0.04); d.head.add(knot);
+  for (let k = 0; k < 4; k++) { const b = ball(1, HAIR, 0, k * 0.11, 0); b.scale.set(0.2 - k * 0.03, 0.1, 0.18 - k * 0.025); knot.add(b); }
+  const coilT = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.035, 6, 18), HAIR); coilT.rotation.x = Math.PI / 2; coilT.position.y = 0.08; knot.add(coilT);
+  const moon = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.036, 6, 16, Math.PI), ASH); moon.position.set(0.17, 0.12, 0.08); moon.rotation.z = -0.6; knot.add(moon);
+  for (let k = 0; k < 3; k++) { const ln = box(0.3, 0.018, 0.02, ASH, 0, 0.235 + k * 0.045, 0.372 - k * 0.012); ln.rotation.x = -0.35 - 0.06 * k; d.head.add(ln); }
+  const eye3 = new THREE.Group();
+  const e3w = ball(1, lacquer(0xfff2dc), 0, 0, 0); e3w.scale.set(0.034, 0.068, 0.02); eye3.add(e3w);
+  const e3p = ball(1, lacquer(0xb3202a), 0, 0, 0.012); e3p.scale.set(0.017, 0.036, 0.014); eye3.add(e3p);
+  eye3.position.set(0, 0.2, 0.383); eye3.rotation.x = -0.3; d.head.add(eye3);
+  const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,0.9)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const eyeGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffb050, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
+  eyeGlow.scale.setScalar(0.5); eyeGlow.position.set(0, 0.2, 0.46); d.head.add(eyeGlow);
+  // the serpent at the neck
+  const snake = new THREE.Group();
+  const coil = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.055, 8, 26), lacquer(0x3a8a4a)); coil.rotation.x = Math.PI / 2 + 0.2; snake.add(coil);
+  const hood = ball(1, lacquer(0x3a8a4a), 0.3, 0.14, 0.22); hood.scale.set(0.1, 0.13, 0.06); snake.add(hood);
+  snake.position.set(0, 1.6, 0.03); d.squash.add(snake);
+  // tiger-striped band over the ochre cloth
+  const tiger = new THREE.Group();
+  const band = turned([[0.6, 0.3], [0.58, 0.36], [0.56, 0.44], [0.58, 0.5]], lacquer(0xd8902a)); tiger.add(band);
+  for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; const st = box(0.05, 0.16, 0.02, lacquer(0x2a1a10), Math.sin(a) * 0.585, 0.4, Math.cos(a) * 0.585); st.rotation.y = a; st.rotation.z = 0.3; tiger.add(st); }
+  d.squash.add(tiger);
+  const trident = makeTrident(2.4); trident.position.set(0, -0.66, 0.06); d.armL.add(trident);
+  // the long locks: hinged at the back of the knot; rest = hanging behind the shoulders, spread = a half wheel
+  const locks = [], N = 11, waterM = new THREE.MeshStandardMaterial({ color: waterHex, emissive: 0x9fd8f0, emissiveIntensity: 0.35, roughness: 0.2, transparent: true, opacity: 0.85 });
+  const lockRoot = new THREE.Group(); lockRoot.position.set(0, 0.42, -0.3); d.head.add(lockRoot);
+  // each lock is a wavy tube (an S of matted hair, curling the other way on alternate locks); every other lock carries
+  // a thinner wavy thread of water beside it, shown by water()
+  const wavy = (len, side, amp, r) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, 0.25, 0.5, 0.75, 1].map((f) => new THREE.Vector3(side * amp * Math.sin(f * Math.PI * 1.6) * f, f * len, 0.02 * Math.sin(f * 7)))), 16, r, 6, false);
+  for (let i = 0; i < N; i++) {
+    const piv = new THREE.Group(), len = 0.85 + 0.3 * Math.sin(i * 1.7) ** 2, side = i % 2 ? 1 : -1;
+    const strand = new THREE.Mesh(wavy(len, side, 0.12, 0.052), HAIR);
+    const root2 = ball(1, HAIR, 0, 0.02, 0); root2.scale.set(0.07, 0.07, 0.07);
+    const drop = new THREE.Mesh(wavy(len * 0.9, -side, 0.1, 0.026), waterM); drop.position.set(0.03 * side, 0.05, 0.07); drop.visible = i % 2 === 0;
+    piv.add(strand, root2, drop); piv.userData.fan = -1.45 + (2.9 * i) / (N - 1); piv.userData.rest = Math.PI + (i - (N - 1) / 2) * 0.09; piv.userData.drop = drop; piv.userData.wet = i % 2 === 0;
+    lockRoot.add(piv); locks.push(piv);
+  }
+  const rings = [0, 1, 2].map((k) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.26 + k * 0.16, 0.035, 6, 28, Math.PI * 1.6), waterM); r.rotation.x = Math.PI / 2 - 0.25; r.position.set(0, 0.62 + k * 0.05, -0.12); d.head.add(r); return r; });
+  const spread = (u = 0) => { for (const p of locks) { p.rotation.z = p.userData.rest + (p.userData.fan - p.userData.rest) * u; p.rotation.x = -0.25 * (1 - u) - 0.15 * u; } };
+  const water = (u = 0, t = 0) => {
+    waterM.opacity = 0.85 * Math.min(1, u * 1.5);
+    rings.forEach((r, k) => { r.visible = u > 0.02; r.rotation.z = t * (2.2 - 0.5 * k) * (k % 2 ? -1 : 1); r.scale.setScalar(0.7 + 0.3 * u); });
+    locks.forEach((p, i) => { p.userData.drop.visible = p.userData.wet && u > 0.02; p.userData.drop.scale.set(1, 0.4 + 0.6 * u * (0.85 + 0.15 * Math.sin(t * 5 + i)), 1); });
+  };
+  spread(0); water(0, 0);
+  // reset() calls this through d.extraReset, so a story that calls reset(shiva) gets the locks down and the water off
+  d.extraReset = () => { spread(0); water(0, 0); eyeGlow.material.opacity = 0; };
+  Object.assign(d, { trident, eyeGlow, eye3, moon, snake, jata: { root: lockRoot, locks, knot, spread, water } });
+  return d;
+}

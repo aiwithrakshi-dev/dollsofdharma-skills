@@ -194,4 +194,26 @@ globalThis.document = globalThis.document || { createElement: () => ({ width: 1,
   pl.split(0); pl.crack(0); if (pl.halves[1].position.x !== 0 || pl.inner.material.opacity !== 0) fail("makePillar: split(0) and crack(0) close it and put the light out");
   pl.crack(1); if (!(pl.inner.material.opacity > 0.5)) fail("makePillar: crack(1) lights it from inside");
 }
+{ // v3.6 (Day 16): Shiva with spreadable matted locks, a falling torrent, a parasol
+  need(dolls, ["makeShiva"], "dolls.js");
+  need(stage, ["makeTorrent", "makeChhatra"], "stage.js");
+  const sh = dolls.makeShiva({ scale: 1.3 });
+  if (!sh.trident || !sh.jata || sh.jata.locks.length !== 11) fail("makeShiva: a trident and eleven locks");
+  sh.jata.spread(1); const fan = sh.jata.locks.map((p) => p.rotation.z);
+  if (!(Math.min(...fan) < -1.3 && Math.max(...fan) > 1.3)) fail("makeShiva: spread(1) fans the locks into a half wheel");
+  sh.jata.water(1, 2.0); const wet = sh.jata.locks.filter((p) => p.userData.drop.visible).length;
+  if (wet !== 6) fail("makeShiva: water(1) shows a thread of water on every other lock, got " + wet);
+  stage.reset(sh);
+  if (!(Math.abs(sh.jata.locks[5].rotation.z - Math.PI) < 1e-6) || sh.jata.locks[0].userData.drop.visible) fail("makeShiva: reset() lets the locks down and turns the water off");
+  const tr = stage.makeTorrent({ len: 10, r: 0.4, n: 10, name: "test water" });
+  tr.set(0.5, 1); if (!(Math.abs(tr.end.position.y + 5 - 0.04) < 1e-6)) fail("makeTorrent: set(0.5) brings the water halfway down, end at " + tr.end.position.y);
+  if (tr.segs.filter((m) => m.visible).length !== 5) fail("makeTorrent: set(0.5) shows half the tubes");
+  let tf = 0; tr.root.traverse((m) => { if (m.isMesh && m.userData.floats === "test water") tf++; });
+  if (tf < 10) fail("makeTorrent: every tube of water is marked floating for PHYSICS");
+  tr.set(1, 7.7); const x7 = tr.segs[7].position.x; tr.set(0.3, 2); tr.set(1, 7.7);
+  if (Math.abs(tr.segs[7].position.x - x7) > 1e-9) fail("makeTorrent: set() depends only on its arguments");
+  const THREE = (await import("../engine/world/kit.js")).THREE;
+  const ch = stage.makeChhatra(1); const bb = new THREE.Box3().setFromObject(ch.root);
+  if (!(bb.max.y > 1.8 && bb.max.y < 2.1)) fail("makeChhatra: about 1.9 tall, got " + bb.max.y);
+}
 console.log(process.exitCode ? "engine check failed" : "engine ok");

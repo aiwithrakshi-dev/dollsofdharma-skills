@@ -50,6 +50,9 @@ The storyboard that goes to Drive is the one made from the finished video: it is
   solid core.
 - **Shiva:** pale ash-blue skin, matted hair with the crescent moon and Ganga, third eye, trident, damaru, snake at the
   neck, tiger skin. Never comic.
+- **Shiva as Gangadhara (Day 16):** `makeShiva`: the river caught in his spread matted locks (`jata.spread`, `jata.water`), calm, eyes closing; the trident planted beside him while his arms are open. Ganga herself is the river and a pale crowned form of light (`makeLightForm`) at the head of the fall, never a doll.
+- **Vamana and Trivikrama (Day 16):** Vamana is a small dark-blue Brahmin boy with a topknot, deerskin upper cloth, sacred thread, an umbrella (`makeChhatra`) and a waterpot. Trivikrama, the vast form, is never a doll and never a giant foot: a crowned form of pale gold light with a ring of rays; the steps are waves of gold light over the earth and through the heavens; the third step is a lotus of light resting above Bali's bowed head, touching nothing.
+- **Bali (Day 16):** a crowned king, dark gold skin, black beard, calm and generous (an asura king who keeps his word: no anger, no horns).
 - **Parvati / Devi:** fair or golden, red sari, crown, calm. Durga: many arms, lion; show symbolically if the arms
   cannot be built.
 - **Gandhari:** fair, queen's tiara, and always her blindfold over the eyes after her marriage: `makeDoll({ blindfold: 0x3a2a4a })`.
