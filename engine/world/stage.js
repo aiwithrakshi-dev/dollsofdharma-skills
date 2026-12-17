@@ -304,7 +304,7 @@ export function makeRiver(wid = 14, len = 140, cA = 0x2f7fb8, cB = 0x9fd4f0) {
     }),
   );
   m.rotation.x = -Math.PI / 2;
-  m.position.y = 0.03;
+  m.position.y = 0.07; // above the 0.045 top of a zone's ground box (at 0.03 to 0.04 the river vanished under it on Days 16 and 17)
   return { mesh: m, tick: (t) => (u.uT.value = t), tint: (a, b) => { u.cA.value.set(a); u.cB.value.set(b); } };
 }
 // A fire about 1.1 high: five tongues of flame drawn core-last so the bright heart shows through the red outside,
@@ -953,6 +953,11 @@ export function makeVel(s = 1) {
 // ---- posing the dolls -------------------------------------------------------------------
 export function place(d, x, z, yaw = 0, y = 0) { d.root.position.set(x, y, z); d.root.rotation.y = yaw; }
 export function face(d, x, z) { d.root.rotation.y = Math.atan2(x - d.root.position.x, z - d.root.position.z); }
+// v3.7 (Day 17): turn a doll part of the way towards a point, so its face stays towards the lens (+Z). k 1 is face();
+// k 0.45 leaves a doll talking to someone beside it in three-quarter view instead of profile. Two dolls face to face
+// were nearly always filmed in profile or from behind (Day 17's first Mahabharata storyboard showed Ekalavya's back
+// in seven of twenty frames); call it after place() and keep any gaze() at the other doll at 0.3 or less.
+export function turnTo(d, x, z, k = 0.45) { d.root.rotation.y = Math.atan2(x - d.root.position.x, z - d.root.position.z) * k; }
 // Arm angles: fwd swings the arm forward and up (1.5 = level, 2.9 = straight up), out lifts it sideways.
 export function arms(d, lFwd = 0, lOut = 0, rFwd = lFwd, rOut = lOut) { d.armL.rotation.set(-lFwd, 0, 0.22 + lOut); d.armR.rotation.set(-rFwd, 0, -0.22 - rOut); }
 export function pray(d, u = 1) { d.armL.rotation.set(-1.25 * u, 0, 0.22 - 0.62 * u); d.armR.rotation.set(-1.25 * u, 0, -0.22 + 0.62 * u); }
@@ -1370,4 +1375,198 @@ export function makeChhatra(s = 1, { cloth = 0xf2e6c8, trim = C.gold, rod = 0x6e
   for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; rig.add(ball(0.03, metal(trim, 0.3), Math.cos(a) * 0.535, 1.56, Math.sin(a) * 0.535)); }
   rig.add(ball(0.06, metal(trim, 0.3), 0, 1.92, 0));
   return { root, canopy };
+}
+
+// v3.7 (Day 17): a fish (Matsya, the fish that saves Manu): a side-flattened lacquer body with rows of gold scales, a
+// forked tail fin that swings, a dorsal fin, two side fins, round eyes and, when `horn` is set, a single ivory horn on
+// the crown of the head with a gold band at its foot (in the Shatapatha Brahmana Manu ties the ship's rope to it).
+// Faces +Z, about 1.6 long at s 1 (nose at z 0.8), centred on y 0. `.swim(t, amt)` swings the tail and the body,
+// `.rest()` holds it still, `.hornTip` is a group at the tip of the horn and `.hornBase` at its band (tie a rope
+// there), `.glow` an optional halo of light behind (`glow: hex`; set its opacity). Mark its meshes userData.floats in a
+// story so the PHYSICS check keeps it out of every doll (a fish held in cupped hands floats just above them).
+export function makeFish({ s = 1, hex = 0xf2a83a, belly = 0xfff0c8, fin = 0xe0602a, scale = 0xd88a20, horn = 0xfff4dc, eye = 0xffffff, glow = null } = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(s); root.add(rig);
+  const K = lacquer(hex), Bl = lacquer(belly), F = lacquer(fin), Sc = metal(scale, 0.35), INKm = lacquer(C.ink), W = lacquer(eye);
+  const body = new THREE.Group(); rig.add(body);
+  const trunk = ball(1, K, 0, 0, 0); trunk.scale.set(0.2, 0.3, 0.62); body.add(trunk);
+  const under = ball(1, Bl, 0, -0.08, 0.06); under.scale.set(0.17, 0.22, 0.5); body.add(under);
+  // rows of scales on both flanks: small flat gold discs that follow the curve of the body
+  for (const sx of [-1, 1]) for (let row = 0; row < 3; row++) for (let k = 0; k < 6; k++) {
+    const z = -0.34 + k * 0.13 + row * 0.04, y = 0.1 - row * 0.1;
+    const e = 1 - (z / 0.62) ** 2 - (y / 0.3) ** 2; if (e <= 0.05) continue;
+    const x = sx * 0.2 * Math.sqrt(e) * 0.98;
+    const d = ball(1, Sc, x, y, z); d.scale.set(0.012, 0.045, 0.05); d.rotation.y = sx * 0.15; body.add(d);
+  }
+  // the head: eyes high on each side, a small mouth at the nose
+  for (const sx of [-1, 1]) { body.add(ball(0.07, W, sx * 0.13, 0.08, 0.4)); body.add(ball(0.038, INKm, sx * 0.165, 0.085, 0.43)); }
+  const mouth = ball(1, F, 0, -0.04, 0.6); mouth.scale.set(0.06, 0.035, 0.04); body.add(mouth);
+  // fins: dorsal along the back, two at the sides behind the gills, a small one underneath
+  const dorsal = ball(1, F, 0, 0.3, -0.05); dorsal.scale.set(0.02, 0.14, 0.26); dorsal.rotation.x = 0.25; body.add(dorsal);
+  const sideFins = [-1, 1].map((sx) => { const g = new THREE.Group(); g.position.set(sx * 0.16, -0.08, 0.18); const f = ball(1, F, 0, -0.02, -0.1); f.scale.set(0.015, 0.06, 0.13); g.add(f); g.rotation.z = sx * 0.7; body.add(g); return g; });
+  const ventral = ball(1, F, 0, -0.27, -0.1); ventral.scale.set(0.015, 0.07, 0.12); body.add(ventral);
+  // the tail: a forked fan on a hinge at the back of the body
+  const tail = new THREE.Group(); tail.position.set(0, 0, -0.56); body.add(tail);
+  const stem = ball(1, K, 0, 0, -0.06); stem.scale.set(0.08, 0.11, 0.14); tail.add(stem);
+  for (const sy of [-1, 1]) { const lobe = ball(1, F, 0, sy * 0.13, -0.24); lobe.scale.set(0.018, 0.2, 0.12); lobe.rotation.x = -sy * 0.75; tail.add(lobe); }
+  // the horn: one ivory spike on the crown of the head, leaning forward, with a gold band at its foot
+  const hornBase = new THREE.Group(), hornTip = new THREE.Group();
+  if (horn) {
+    const hg = new THREE.Group(); hg.position.set(0, 0.25, 0.3); hg.rotation.x = 0.38; body.add(hg);
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.44, 14), lacquer(horn)); spike.position.y = 0.22; hg.add(spike);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.016, 6, 16), metal(C.gold, 0.3)); band.rotation.x = Math.PI / 2; band.position.y = 0.06; hg.add(band);
+    hornBase.position.y = 0.06; hg.add(hornBase); hornTip.position.y = 0.44; hg.add(hornTip);
+  }
+  let g = null;
+  if (glow) { g = makeGlow(glow, 2.4); g.position.z = -0.1; g.material.opacity = 0; rig.add(g); }
+  const api = { root, rig, body, tail, hornBase, hornTip, glow: g, s };
+  api.swim = (t = 0, amt = 1) => {
+    tail.rotation.y = 0.5 * amt * Math.sin(t * 6.5);
+    body.rotation.y = -0.07 * amt * Math.sin(t * 6.5 - 1.1);
+    sideFins.forEach((f, i) => (f.rotation.y = (i ? 1 : -1) * 0.4 * amt * Math.sin(t * 5 + i)));
+  };
+  api.rest = () => { tail.rotation.set(0, 0, 0); body.rotation.set(0, 0, 0); sideFins.forEach((f) => (f.rotation.y = 0)); if (g) g.material.opacity = 0; };
+  api.rest();
+  return api;
+}
+
+// v3.7 (Day 17): a tortoise (Kurma, the tortoise who bears Mount Mandara on his back): a high domed shell with raised
+// plates (a ring of eight round a row of three), a gold rim, a head on a short neck, four paddle feet and a short tail.
+// Faces +Z, about 2.9 long and 1.1 high at s 1; `.top` is the height of the top of the shell (set a mountain on it).
+// `.paddle(t, amt)` rows the feet and turns the head a little, `.rest()` holds it still; `glow: hex` adds a halo of
+// light under and behind it (`.glow`) for the god in the form of a tortoise. An animal: list it in the story's cast.
+export function makeTortoise({ s = 1, shell = 0x5e6e34, plate = 0x86984a, skin = 0x9aa26e, rim = C.gold, glow = null } = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(s); root.add(rig);
+  const Sh = lacquer(shell), Pl = lacquer(plate), Sk = lacquer(skin), INKm = lacquer(C.ink), Gd = metal(rim, 0.3);
+  const BASE = 0.28, RX = 1.0, RY = 0.78, RZ = 1.22;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), Sh); dome.scale.set(RX, RY, RZ); dome.position.y = BASE; rig.add(dome);
+  const belly = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.94, 0.12, 32), lacquer(0xd8c890)); belly.scale.set(RX, 1, RZ); belly.position.y = BASE - 0.04; rig.add(belly);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.045, 8, 40), Gd); band.rotation.x = Math.PI / 2; band.scale.set(RX, RZ, 1); band.position.y = BASE + 0.02; rig.add(band);
+  const onShell = (th, ph) => new THREE.Vector3(RX * Math.sin(th) * Math.cos(ph), BASE + RY * Math.cos(th), RZ * Math.sin(th) * Math.sin(ph));
+  const plates = [[0.0, 0], [0.42, Math.PI / 2], [0.42, -Math.PI / 2]];
+  for (let k = 0; k < 8; k++) plates.push([0.95, (k / 8) * Math.PI * 2 + Math.PI / 8]);
+  for (const [th, ph] of plates) {
+    const p = onShell(th, ph), n = new THREE.Vector3((p.x / RX) / RX, (p.y - BASE) / RY / RY, (p.z / RZ) / RZ).normalize();
+    const m = ball(1, Pl, p.x, p.y, p.z); m.scale.set(th === 0 ? 0.34 : 0.3, th === 0 ? 0.34 : 0.27, 0.06);
+    m.lookAt(p.clone().add(n)); rig.add(m);
+  }
+  // head and neck at the front, a little raised
+  const head = new THREE.Group(); head.position.set(0, BASE + 0.12, RZ - 0.05); rig.add(head);
+  const neck = cyl(0.17, 0.21, 0.5, Sk, 0, 0.06, 0.2, 16); neck.rotation.x = Math.PI / 2 - 0.35; head.add(neck);
+  const skull = ball(1, Sk, 0, 0.16, 0.5); skull.scale.set(0.22, 0.19, 0.27); head.add(skull);
+  for (const sx of [-1, 1]) { head.add(ball(0.05, lacquer(0xfff6e6), sx * 0.15, 0.22, 0.6)); head.add(ball(0.028, INKm, sx * 0.17, 0.225, 0.63)); }
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.01, 6, 16, Math.PI * 0.6), INKm); smile.rotation.set(0, 0, Math.PI * 1.2); smile.position.set(0, 0.11, 0.74); head.add(smile);
+  // four paddle feet on hinges under the rim, and a short tail
+  const legs = [];
+  for (const [sx, sz] of [[-1, 0.62], [1, 0.62], [-1, -0.62], [1, -0.62]]) {
+    const pv = new THREE.Group(); pv.position.set(sx * 0.78, BASE - 0.02, sz); rig.add(pv);
+    const f = ball(1, Sk, sx * 0.28, -0.08, sz > 0 ? 0.12 : -0.05); f.scale.set(0.32, 0.1, 0.2); f.rotation.y = sx * (sz > 0 ? -0.5 : 0.4); pv.add(f);
+    legs.push(pv);
+  }
+  const tl = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.32, 10), Sk); tl.rotation.x = -Math.PI / 2 - 0.3; tl.position.set(0, BASE - 0.02, -RZ - 0.1); rig.add(tl);
+  let g = null;
+  if (glow) { g = makeGlow(glow, 4.5); g.position.set(0, 0.6, -0.4); g.material.opacity = 0.35; rig.add(g); }
+  const api = { root, rig, head, legs, glow: g, s, top: (BASE + RY) * s };
+  api.paddle = (t = 0, amt = 1) => {
+    legs.forEach((l, i) => { const ph = t * 2.2 + (i === 0 || i === 3 ? 0 : Math.PI); l.rotation.y = 0.35 * amt * Math.sin(ph); l.rotation.z = (i % 2 ? -1 : 1) * 0.15 * amt * Math.cos(ph); });
+    head.rotation.y = 0.12 * amt * Math.sin(t * 0.9); head.rotation.x = 0.06 * amt * Math.sin(t * 0.7 + 1);
+  };
+  api.rest = () => { legs.forEach((l) => l.rotation.set(0, 0, 0)); head.rotation.set(0, 0, 0); };
+  api.rest();
+  return api;
+}
+
+// v3.7 (Day 17): a wooden ship (Manu's ship in the flood, a ferry, a merchant's boat): a deep round-bottomed hull with
+// a gold rail, a prow and a stern that curve up like a swan's neck, a plank deck, a mast with a square sail on a yard.
+// Faces +Z, about 4.8 long, 1.6 wide and 1.0 to the rail at s 1, the keel at y 0; `.deck` is the deck's height (a doll
+// stands at y = deck), `.prow` a group at the tip of the prow (tie a rope there), `.sail` the cloth (`.billow(u)` fills
+// it 0 to 1), `.rock(t, amt)` pitches and rolls the hull about its keel, `.rest()` sets it level.
+export function makeBoat({ s = 1, hull = 0x8a5630, rail = C.gold, sail = 0xf3e4c2, stripe = C.vermilion, mast = true } = {}) {
+  const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(s); root.add(rig);
+  const H = lacquer(hull), Hd = lacquer(0x6a3e20), G = metal(rail, 0.3);
+  const shellM = H.clone(); shellM.side = THREE.DoubleSide;
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), shellM); shell.scale.set(0.8, 1.0, 2.4); shell.position.y = 1.0; rig.add(shell);
+  const railR = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 8, 48), G); railR.rotation.x = Math.PI / 2; railR.scale.set(0.8, 2.4, 1); railR.position.y = 1.0; rig.add(railR);
+  const stripeR = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 6, 48), lacquer(stripe)); stripeR.rotation.x = Math.PI / 2; stripeR.scale.set(0.74, 2.25, 1); stripeR.position.y = 0.72; rig.add(stripeR);
+  const DECK = 0.42;
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.06, 32), lacquer(0xc89a62)); deck.scale.set(0.62, 1, 1.9); deck.position.y = DECK; rig.add(deck);
+  for (let k = -3; k <= 3; k++) { const p = box(1.2 * Math.sqrt(1 - (k / 4) ** 2), 0.012, 0.03, Hd, 0, DECK + 0.035, k * 0.48); rig.add(p); }
+  // prow and stern: a tapering neck that curves up and out, ending in a gold knob (front) or a scroll (back)
+  const neckUp = (front) => {
+    const g = new THREE.Group(); g.position.set(0, 0.92, front ? 2.3 : -2.3); rig.add(g);
+    let parent = g, tip = null;
+    for (let i = 0; i < 6; i++) {
+      const j = new THREE.Group(); j.position.y = i === 0 ? 0 : 0.2; j.rotation.x = (front ? 1 : -1) * (i < 3 ? 0.3 : -0.14); // lean out over the water first, then curl up
+      j.add(cyl(0.11 - i * 0.012, 0.12 - i * 0.012, 0.22, H, 0, 0.1, 0, 12)); parent.add(j); parent = j;
+    }
+    tip = new THREE.Group(); tip.position.y = 0.24; parent.add(tip);
+    tip.add(ball(front ? 0.1 : 0.08, G, 0, 0, 0));
+    return tip;
+  };
+  const prow = neckUp(true); neckUp(false);
+  let sailM = null, yard = null, cloth = null;
+  if (mast) {
+    rig.add(cyl(0.05, 0.065, 3.2, Hd, 0, DECK + 1.6, 0.2, 10));
+    yard = cyl(0.035, 0.035, 2.0, Hd, 0, DECK + 2.85, 0.24, 8); yard.rotation.z = Math.PI / 2; rig.add(yard);
+    sailM = lacquer(sail).clone(); sailM.side = THREE.DoubleSide;
+    const geo = new THREE.PlaneGeometry(1.85, 1.7, 8, 8);
+    cloth = new THREE.Mesh(geo, sailM); cloth.position.set(0, DECK + 1.95, 0.3); rig.add(cloth);
+    cloth.userData.base = Float32Array.from(geo.attributes.position.array);
+    const band = box(1.86, 0.12, 0.01, lacquer(stripe), 0, DECK + 2.2, 0.31); rig.add(band); cloth.userData.band = band;
+  }
+  const api = { root, rig, prow, sail: cloth, s, deck: DECK * s };
+  api.billow = (u = 0) => {
+    if (!cloth) return;
+    const pos = cloth.geometry.attributes.position, b = cloth.userData.base;
+    for (let i = 0; i < pos.count; i++) { const x = b[i * 3], y = b[i * 3 + 1]; pos.array[i * 3 + 2] = u * 0.35 * (1 - (x / 0.93) ** 2) * (0.6 + 0.4 * (1 - Math.abs(y) / 0.85)); }
+    pos.needsUpdate = true; cloth.userData.band.position.z = 0.31 + u * 0.3;
+  };
+  api.rock = (t = 0, amt = 1) => { rig.rotation.z = 0.06 * amt * Math.sin(t * 1.3); rig.rotation.x = 0.04 * amt * Math.sin(t * 1.05 + 1.2); rig.position.y = 0.06 * amt * Math.sin(t * 1.6) * s; };
+  api.rest = () => { rig.rotation.set(0, 0, 0); rig.position.y = 0; api.billow(0); };
+  api.rest();
+  return api;
+}
+
+// v3.7 (Day 17): a mountain peak (Mount Mandara, the northern mountain of the flood, Kailasa, a Himalayan ridge): a
+// rough rock cone turned on a lathe and then broken up by a repeatable noise (seed), with ledges, an optional cap of
+// snow (`snow: hex`) and an optional ring of small dark trees round its foot (`trees`). Base radius r, height h, foot at
+// y 0. It is a lathe, so PHYSICS does not treat it as a standing box or pillar: keep dolls off its slopes by eye.
+export function makeMountain({ h = 8, r = 4, rock = 0x7a6a5a, dark = 0x5a4c40, snow = null, trees = 0, seed = 1, leaf = 0x2f5a34, shoulders = 2 } = {}) {
+  const root = new THREE.Group();
+  const prof = [];
+  for (let i = 0; i <= 14; i++) { const u = i / 14; prof.push(new THREE.Vector2(r * Math.pow(1 - u, 1.15) * (1 + 0.06 * Math.sin(u * 19 + seed)) + 0.02, u * h)); }
+  prof[prof.length - 1].x = 0.001;
+  const geo = new THREE.LatheGeometry(prof, 36);
+  const pos = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i); const a = Math.atan2(v.z, v.x), y = v.y / h, rr = Math.hypot(v.x, v.z);
+    if (rr < 0.01) continue;
+    const n = 0.26 * Math.sin(a * 5 + seed * 1.7 + y * 6) + 0.16 * Math.sin(a * 11 - seed + y * 13) + 0.07 * Math.sin(a * 23 + y * 31 + seed) + 0.12 * (hash(Math.round(a * 20), Math.round(y * 40) + seed) - 0.5);
+    const k = 1 + n * (0.4 + 0.6 * y);
+    pos.setXYZ(i, v.x * k, v.y + 0.25 * h * 0.05 * Math.sin(a * 3 + seed), v.z * k);
+  }
+  geo.computeVertexNormals();
+  const body = new THREE.Mesh(geo, paint(rock, 0.95)); root.add(body);
+  // shoulders: lower, broken peaks leaning against the main one, so the outline reads as a mountain and not a cone
+  for (let k = 0; k < shoulders; k++) {
+    const a = seed * 2.1 + k * 2.4, sh = h * (0.5 - 0.12 * k), sr = r * (0.62 - 0.08 * k);
+    const sg = geo.clone(); sg.scale(sr / r, sh / h, sr / r);
+    const m = new THREE.Mesh(sg, paint(k % 2 ? dark : rock, 0.95)); m.position.set(Math.cos(a) * r * 0.55, 0, Math.sin(a) * r * 0.55); m.rotation.y = a + 1.3; root.add(m);
+  }
+  // ledges of darker rock that break the cone into terraces
+  for (let k = 0; k < 4; k++) {
+    const y = h * (0.18 + 0.17 * k), rr = r * Math.pow(1 - y / h, 1.15) * 1.02;
+    const l = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.12 + 0.04 * (3 - k), 5, 26), paint(dark, 0.95)); l.rotation.x = Math.PI / 2; l.position.y = y; l.scale.set(1, 1, 0.6); l.rotation.z = seed + k; root.add(l);
+  }
+  let cap = null;
+  if (snow) {
+    const cp = []; for (let i = 0; i <= 8; i++) { const u = i / 8, yy = h * (0.72 + 0.28 * u); cp.push(new THREE.Vector2((r * Math.pow(1 - yy / h, 1.15) + 0.02) * 1.06 + (i === 0 ? 0.05 : 0), yy)); }
+    cp[cp.length - 1].x = 0.001;
+    cap = new THREE.Mesh(new THREE.LatheGeometry(cp, 30), lacquer(snow)); root.add(cap);
+  }
+  // trees: dark cones round the foot and scattered up the lower slopes
+  for (let k = 0; k < trees; k++) {
+    const a = (k / trees) * Math.PI * 2 * 2.618 + seed, y = h * 0.42 * Math.pow(hash(k, seed + 7), 1.6), rr = r * Math.pow(1 - y / h, 1.15) * 1.02, th = 0.8 + 0.6 * hash(k, seed + 3);
+    const t = new THREE.Mesh(new THREE.ConeGeometry(0.32 * th, 1.1 * th, 8), lacquer(leaf)); t.position.set(Math.cos(a) * rr, y + 0.45 * th, Math.sin(a) * rr); root.add(t);
+  }
+  return { root, body, cap, h, r };
 }

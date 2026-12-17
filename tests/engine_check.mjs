@@ -216,4 +216,38 @@ globalThis.document = globalThis.document || { createElement: () => ({ width: 1,
   const ch = stage.makeChhatra(1); const bb = new THREE.Box3().setFromObject(ch.root);
   if (!(bb.max.y > 1.8 && bb.max.y < 2.1)) fail("makeChhatra: about 1.9 tall, got " + bb.max.y);
 }
+{ // v3.7 (Day 17): a horned fish, a tortoise that bears a mountain, a ship, a mountain peak
+  need(stage, ["makeFish", "makeTortoise", "makeBoat", "makeMountain"], "stage.js");
+  const THREE = (await import("../engine/world/kit.js")).THREE;
+  const fi = stage.makeFish({ s: 1 }); const fb = new THREE.Box3().setFromObject(fi.root);
+  if (!(fb.max.z > 0.6 && fb.max.z < 0.9 && fb.min.z < -0.7)) fail("makeFish: about 1.6 long, nose at +Z, got " + fb.min.z + ".." + fb.max.z);
+  fi.root.updateMatrixWorld(true); const hb = fi.hornBase.getWorldPosition(new THREE.Vector3()), ht = fi.hornTip.getWorldPosition(new THREE.Vector3());
+  if (!(ht.y > hb.y + 0.3 && hb.y > 0.2)) fail("makeFish: the horn rises from the crown of the head");
+  fi.swim(1.3, 1); const ty = fi.tail.rotation.y; fi.swim(4, 0.2); fi.swim(1.3, 1);
+  if (Math.abs(fi.tail.rotation.y - ty) > 1e-9 || ty === 0) fail("makeFish: swim() swings the tail and depends only on its arguments");
+  fi.rest(); if (fi.tail.rotation.y !== 0 || fi.body.rotation.y !== 0) fail("makeFish: rest() holds it still");
+  if (stage.makeFish({ horn: null }).hornTip.parent) fail("makeFish: horn: null leaves the horn out");
+  const to = stage.makeTortoise({ s: 2 }); const tb = new THREE.Box3().setFromObject(to.root);
+  if (!(Math.abs(tb.max.y - to.top) < 0.15)) fail("makeTortoise: .top is the top of the shell, got " + to.top + " vs " + tb.max.y);
+  to.paddle(2.0, 1); if (to.legs[0].rotation.y === 0) fail("makeTortoise: paddle() rows the feet");
+  to.rest(); if (to.legs.some((l) => l.rotation.y !== 0)) fail("makeTortoise: rest() holds it still");
+  const bo = stage.makeBoat({ s: 1 }); const bb2 = new THREE.Box3().setFromObject(bo.root);
+  if (!(bb2.max.z - bb2.min.z > 4.4 && bb2.min.y > -0.05)) fail("makeBoat: about 4.8 long, keel at y 0");
+  bo.root.updateMatrixWorld(true); if (!(bo.prow.getWorldPosition(new THREE.Vector3()).z > 2.2)) fail("makeBoat: .prow is at the front (+Z)");
+  bo.rock(1.7, 1); const rz = bo.rig.rotation.z; bo.rock(5, 0.3); bo.rock(1.7, 1);
+  if (Math.abs(bo.rig.rotation.z - rz) > 1e-9) fail("makeBoat: rock() depends only on its arguments");
+  bo.billow(1); const z1 = bo.sail.geometry.attributes.position.array[2 + 3 * 40]; bo.rest();
+  if (!(z1 > 0.05) || bo.sail.geometry.attributes.position.array[2 + 3 * 40] !== 0) fail("makeBoat: billow(1) fills the sail and rest() flattens it");
+  const mo = stage.makeMountain({ h: 9, r: 3, snow: 0xffffff, trees: 10, seed: 3 }); const mb2 = new THREE.Box3().setFromObject(mo.root);
+  if (!(mb2.max.y > 8 && mb2.max.y < 10.5 && mb2.min.y > -0.5)) fail("makeMountain: about h tall from y 0, got " + mb2.min.y + ".." + mb2.max.y);
+  if (!mo.cap) fail("makeMountain: snow: hex adds a cap of snow");
+  const m2 = stage.makeMountain({ h: 9, r: 3, seed: 3 }); const p1 = mo.body.geometry.attributes.position.array, p2 = m2.body.geometry.attributes.position.array;
+  if (p1.length !== p2.length || p1.some((v, i) => Math.abs(v - p2[i]) > 1e-9)) fail("makeMountain: the same seed gives the same mountain");
+}
+{ // v3.7: turnTo keeps a face towards the lens; makeRiver sits above a zone's ground box
+  need(stage, ["turnTo"], "stage.js");
+  const dd = (await import("../engine/world/dolls.js")).makeDoll({ skin: 0xe0b080, lower: 0xf2b01e, upper: 0xe0b080, hair: 0x2a1a12 });
+  stage.place(dd, -2, 0); stage.turnTo(dd, 2, 0, 0.5); if (Math.abs(dd.root.rotation.y - Math.PI / 4) > 1e-9) fail("turnTo: half way from facing the lens to facing +X is PI/4");
+  if (!(stage.makeRiver().mesh.position.y > 0.05)) fail("makeRiver: the water sits above the 0.045 top of a ground box");
+}
 console.log(process.exitCode ? "engine check failed" : "engine ok");
