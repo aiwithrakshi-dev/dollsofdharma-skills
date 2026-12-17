@@ -378,17 +378,17 @@ and fire, faces, an automatic staging check) is in [`learnings/LEARNINGS.md`](le
 ## Progress
 
 <!-- progress:start -->
-**16 of 400 days done** (48 of 1200 reels). Latest: Day 16, posting 19 Dec 2026.
+**17 of 400 days done** (51 of 1200 reels). Latest: Day 17, posting 20 Dec 2026.
 
 | Day | Posts | Mahabharata | Ramayana | Secret story | Audit |
 |---|---|---|---|---|---|
+| 17 | 20 Dec 2026 | Ekalavya's thumb | The churning of the ocean | The little fish and the great flood | PASS |
 | 16 | 19 Dec 2026 | I see only the bird | Shiva catches the Ganga in his hair | Three steps of land | PASS |
 | 15 | 18 Dec 2026 | Drona and Drupada: a broken friendship | Sixty thousand princes turned to ash | The boon with no way in | PASS |
 | 14 | 17 Dec 2026 | The stranger and the ball in the well | The place where Shiva burned the god of love | The five-year-old who became a star | PASS |
 | 13 | 16 Dec 2026 | Bhima is poisoned | Maricha is thrown into the sea | The gatekeepers who became Vishnu's enemies | PASS |
 | 12 | 15 Dec 2026 | The death of Pandu | The weapons that bowed to Rama | The elephant who called for help | PASS |
 | 11 | 14 Dec 2026 | A hundred sons from a lump of flesh | Tataka: Rama's first battle | The feast that could not fill Ganesha | PASS |
-| 10 | 13 Dec 2026 | Five sons from five gods | Two mantras against hunger and tiredness | The race around the world | PASS |
 <!-- progress:end -->
 
 ---
